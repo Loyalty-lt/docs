@@ -619,8 +619,8 @@ const MUST_EXIST = [
   '/en',
   '/partners',
   '/en/partners/shops',
-  '/till/customer',
-  '/en/till/customer',
+  '/staff/customer',
+  '/en/staff/customer',
 ];
 
 let bad = 0;
@@ -631,8 +631,15 @@ for (const p of MUST_EXIST) {
 
 // Tills up to 1.6.15 open the old Lithuanian address.
 const old = await fetch('https://docs.loyalty.lt/kasa/klientas', { redirect: 'manual' });
-if (old.status !== 308 || !old.headers.get('location')?.endsWith('/till/customer')) {
-  console.error(`    /kasa/klientas → ${old.status} ${old.headers.get('location')}, not 308 /till/customer`);
+if (old.status !== 308 || !old.headers.get('location')?.endsWith('/staff/customer')) {
+  console.error(`    /kasa/klientas → ${old.status} ${old.headers.get('location')}, not 308 /staff/customer`);
+  bad++;
+}
+
+// Tills up to 1.6.18 open /till (renamed to /staff on 2026-11-28).
+const tillOld = await fetch('https://docs.loyalty.lt/till/customer', { redirect: 'manual' });
+if (tillOld.status !== 308 || !tillOld.headers.get('location')?.endsWith('/staff/customer')) {
+  console.error(`    /till/customer → ${tillOld.status} ${tillOld.headers.get('location')}, not 308 /staff/customer`);
   bad++;
 }
 

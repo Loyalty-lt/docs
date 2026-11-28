@@ -12,7 +12,7 @@ const WAYS: Record<Lang, { title: string; lead: string; ways: Way[] }> = {
     lead: 'Pasirinkite, ką naudojate. Ieškoti galite visuose vadovuose iš karto – paieška viršuje.',
     ways: [
       { icon: Store, title: 'Partneriams', href: '/partners', text: 'Kaip tvarkyti parduotuves, korteles, klientus, kampanijas ir sąskaitas portale.', links: [['Pirmosios 30 minučių', '/partners/first-30-minutes'], ['Kas naujo', '/partners/whats-new'], ['Problemos', '/partners/troubleshooting']] },
-      { icon: MonitorSmartphone, title: 'Partnerio darbuotojui', href: '/till', text: 'Kaip parduoti, duoti taškus, taikyti nuolaidas ir grąžinti pinigus kasos programėlėje.', links: [['Naujam kasininkui', '/till/new-cashier'], ['Diegimas', '/till/install'], ['Problemos', '/till/troubleshooting']] },
+      { icon: MonitorSmartphone, title: 'Partnerio darbuotojui', href: '/staff', text: 'Kaip parduoti, duoti taškus, taikyti nuolaidas ir grąžinti pinigus kasos programėlėje.', links: [['Naujam kasininkui', '/staff/new-cashier'], ['Diegimas', '/staff/install'], ['Problemos', '/staff/troubleshooting']] },
       { icon: Plug, title: 'El. parduotuvėms', href: '/plugins', text: 'Kaip įdiegti ir prijungti WooCommerce, PrestaShop ir Shopify papildinius.', links: [['WooCommerce', '/plugins/woocommerce'], ['PrestaShop', '/plugins/prestashop'], ['Shopify', '/plugins/shopify']] },
       { icon: Code2, title: 'Programuotojams', href: '/docs', text: 'API, SDK ir integracijų vadovai (anglų kalba).', links: [['API Basics', '/docs/api-reference/overview'], ['API Reference', '/docs/loyalty-cards/getShopLoyaltyCards'], ['SDKs', '/docs/sdk/overview']] },
     ],
@@ -22,7 +22,7 @@ const WAYS: Record<Lang, { title: string; lead: string; ways: Way[] }> = {
     lead: 'Choose what you use. Search looks through all the guides at once – it is at the top.',
     ways: [
       { icon: Store, title: 'Partners', href: '/partners', text: 'How to manage shops, cards, customers, campaigns and invoices in the portal.', links: [['The first 30 minutes', '/partners/first-30-minutes'], ["What's new", '/partners/whats-new'], ['Troubleshooting', '/partners/troubleshooting']] },
-      { icon: MonitorSmartphone, title: 'Partner staff', href: '/till', text: 'How to sell, give points, apply discounts and refund in the till app.', links: [['New cashier', '/till/new-cashier'], ['Installing', '/till/install'], ['Troubleshooting', '/till/troubleshooting']] },
+      { icon: MonitorSmartphone, title: 'Partner staff', href: '/staff', text: 'How to sell, give points, apply discounts and refund in the till app.', links: [['New cashier', '/staff/new-cashier'], ['Installing', '/staff/install'], ['Troubleshooting', '/staff/troubleshooting']] },
       { icon: Plug, title: 'Online shops', href: '/plugins', text: 'How to install and connect the WooCommerce, PrestaShop and Shopify plugins.', links: [['WooCommerce', '/plugins/woocommerce'], ['PrestaShop', '/plugins/prestashop'], ['Shopify', '/plugins/shopify']] },
       { icon: Code2, title: 'Developers', href: '/docs', text: 'APIs, SDKs and integration guides for points, cards, games and offers.', links: [['API Basics', '/docs/api-reference/overview'], ['API Reference', '/docs/loyalty-cards/getShopLoyaltyCards'], ['SDKs', '/docs/sdk/overview']] },
     ],

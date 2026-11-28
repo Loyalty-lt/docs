@@ -16,5 +16,5 @@ export function GET(request: NextRequest) {
     }
   }
   const base = request.headers.get('x-forwarded-host') ? `https://${request.headers.get('x-forwarded-host')}` : request.nextUrl.origin;
-  return NextResponse.redirect(new URL(best?.url ?? href(lang, from.startsWith('till') ? '/till' : '/partners'), base), 307);
+  return NextResponse.redirect(new URL(best?.url ?? href(lang, from.startsWith('till') ? '/staff' : '/partners'), base), 307);
 }

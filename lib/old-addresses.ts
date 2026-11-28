@@ -55,7 +55,7 @@ export const OLD_ADDRESSES = {
     }
   ],
   "kasa": [
-    "till",
+    "staff",
     {
       "naujam-kasininkui": "new-cashier",
       "diegimas": "install",

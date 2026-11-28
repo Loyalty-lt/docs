@@ -1,4 +1,4 @@
-// The manual as PDFs: public/pdf/loyalty-lt-{partners,till}-{lt,en}.pdf, from the print pages
+// The manual as PDFs: public/pdf/loyalty-lt-{partners,staff}-{lt,en}.pdf, from the print pages
 // (app/print) of a running docs site.  npm run pdf [-- http://localhost:3098]
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -36,9 +36,9 @@ async function jpeg(webp) {
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 600_000 });
 try {
-  // PDF_ONLY=en/till makes one.
+  // PDF_ONLY=en/staff makes one.
   for (const lang of ['lt', 'en']) {
-    for (const section of ['partners', 'till']) {
+    for (const section of ['partners', 'staff']) {
       if (process.env.PDF_ONLY && process.env.PDF_ONLY !== `${lang}/${section}`) continue;
       const page = await browser.newPage();
       await page.setViewport({ width: 900, height: 1200, deviceScaleFactor: 2 });

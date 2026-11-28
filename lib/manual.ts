@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { i18n } from './i18n';
 
 // The manual for partners and cashiers (Lithuanian), next to the developers' docs of lib/source.ts:
-// content/manual/partners → /partners, content/manual/till → /till; page.en.mdx is the English
+// content/manual/partners → /partners, content/manual/staff → /staff; page.en.mdx is the English
 // page at /en/… (lib/i18n.ts).
 // screen: the screen of the program a page is about (portal: its path without the language, with
 // [id] for an id; till: till:<name>), for /go and for the coverage check.
