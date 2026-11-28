@@ -287,6 +287,25 @@ for repo in ${ALL_REPOS[@]+"${ALL_REPOS[@]}"}; do
   else
     echo "    $name: pushing $ahead commit(s)"
     run git -C "$repo" push origin main
+
+    # api.loyalty.lt CI pakelia VERSION atskiru `[skip ci]` commit'u ~minutę po push'o.
+    # Deployinant iš karto production gaudavo kodą be jo, o staging (deployinamas vėliau)
+    # - su juo: production likdavo viena versija žemiau (2026-11-28, du kartus per dieną).
+    if [[ "$name" == "api.loyalty.lt" ]] && ! (( DRY_RUN )); then
+      pushed=$(git -C "$repo" rev-parse HEAD)
+      echo "    $name: waiting for the auto-version commit"
+      for _ in $(seq 1 36); do
+        git -C "$repo" fetch --quiet origin main
+        [[ "$(git -C "$repo" rev-parse origin/main)" != "$pushed" ]] && break
+        sleep 5
+      done
+      if [[ "$(git -C "$repo" rev-parse origin/main)" == "$pushed" ]]; then
+        warn "$name: no VERSION bump after 3 min — deploying without it"
+      else
+        git -C "$repo" merge --ff-only --quiet origin/main
+        echo "    $name: VERSION $(git -C "$repo" show origin/main:VERSION)"
+      fi
+    fi
   fi
 done
 
@@ -623,15 +642,14 @@ if (/logout|game-sessions|points\/summary/.test(llms)) {
   bad++;
 }
 
-// Staging must not fall behind production, or the docs' "test here first" is a lie.
-// It may be a patch ahead: the auto-version workflow bumps VERSION after a deploy.
-const weight = (v) => (v ?? '0').split('.').map(Number).reduce((a, n) => a * 1000 + n, 0);
+// Staging and production run the same commit, or the docs' "test here first" is a lie.
+// The push step waits for the auto-version commit, so the versions must match exactly.
 const [prodHealth, stagingHealth] = await Promise.all([
   fetch('https://api.loyalty.lt/lt/shop/system/health').then((r) => r.json()),
   fetch('https://staging-api.loyalty.lt/lt/shop/system/health').then((r) => r.json()),
 ]);
-if (weight(stagingHealth.version) < weight(prodHealth.version)) {
-  console.error(`    staging is behind: ${stagingHealth.version} vs production ${prodHealth.version}`);
+if (stagingHealth.version !== prodHealth.version) {
+  console.error(`    versions differ: staging ${stagingHealth.version}, production ${prodHealth.version}`);
   bad++;
 }
 
