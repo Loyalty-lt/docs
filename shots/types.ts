@@ -52,6 +52,9 @@ export type Shot = {
   url: string
   // Alt text: what the picture shows.
   alt: string
+  // Portal: the brand the portal works in (the switcher at the top of its menu), by its id in the
+  // demo data, or 'all' for "all brands". Default: the company's first brand, the salon.
+  brand?: 'all' | number
   viewport?: [number, number]
   setup?: Step[]
   // What to keep: 'main' (default, the portal without its menu), 'page', 'viewport' (dialogs, the

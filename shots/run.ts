@@ -111,7 +111,10 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function main() {
   const shots: Shot[] = []
-  for (const f of readdirSync(path.join(here, 'specs')).filter((f) => f.endsWith('.ts')).sort()) {
+  // The portal's pictures first: the till's ones sign a cashier in again and again, and those
+  // sign-ins would push the seeded ones off the first page of the staff member's history.
+  const tillLast = (a: string, b: string) => Number(a.startsWith('kasa')) - Number(b.startsWith('kasa')) || a.localeCompare(b)
+  for (const f of readdirSync(path.join(here, 'specs')).filter((f) => f.endsWith('.ts')).sort(tillLast)) {
     shots.push(...((await import(path.join(here, 'specs', f))).default as Shot[]))
   }
   const ids = new Set<string>()
@@ -214,7 +217,8 @@ class Contexts {
   }
   private key(s: Shot) {
     // A phone's till is a till of its own (touch, its own layout).
-    return isTill(s.app) ? `${s.app}-${(s.viewport?.[0] ?? 1440) < 768 ? 'phone' : 'wide'}` : s.app
+    // A portal working in another brand is a browser of its own: the choice is kept in the browser.
+    return isTill(s.app) ? `${s.app}-${(s.viewport?.[0] ?? 1440) < 768 ? 'phone' : 'wide'}` : s.brand ? `${s.app}-brand-${s.brand}` : s.app
   }
   async page(s: Shot) {
     const key = this.key(s)
@@ -237,6 +241,7 @@ class Contexts {
         localStorage.setItem('token', token)
         localStorage.setItem('user', user)
       }, SESSION.owner.token, JSON.stringify(me.data))
+      if (s.brand) await page.evaluateOnNewDocument((brand: string) => localStorage.setItem('partner_brand', brand), String(s.brand))
     }
     this.pages.set(key, page)
     if (s.app === 'till') {

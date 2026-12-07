@@ -1,0 +1,147 @@
+import type { Shot } from '../types.ts'
+
+// The demo company runs two brands: the salon (id 1, every other page of the manual) and the café (id 2).
+const cafe = { app: 'portal' as const, url: '/lt/brands/2/edit', ready: 'text=Prekės ženklo informacija' }
+const add = { app: 'portal' as const, url: '/lt/brands/add', ready: 'text=Sukurti prekės ženklą' }
+
+const shots: Shot[] = [
+  {
+    id: 'zenklai-sarasas',
+    app: 'portal',
+    url: '/lt/brands',
+    ready: 'table >> text=Demo kavinė',
+    alt: 'Prekės ženklų sąrašas: Demo salonas ir Demo kavinė su parduotuvių skaičiumi, kortele, būsena programėlėje ir veiksmais.',
+    marks: [
+      { n: 1, target: 'main >> text=Pridėti prekės ženklą', label: 'Pridėti prekės ženklą', text: 'naujas prekės ženklas toje pačioje paskyroje.' },
+      { n: 2, target: 'starts=Aktyvių prekės ženklų', label: 'Kiek įeina į planą', text: 'kiek prekės ženklų turite ir kiek kainuoja papildomas.' },
+      { n: 3, target: 'table thead th:nth-child(4)', arrow: 'up', label: 'Lojalumo kortelė', text: 'atskira ar bendra su kitu prekės ženklu.' },
+      { n: 4, target: 'table thead th:nth-child(5)', arrow: 'up', label: 'Programėlėje', text: 'ar klientai jau mato prekės ženklą.' },
+      { n: 5, target: 'table tbody tr:nth-child(2) td:last-child', label: 'Veiksmai', text: 'pieštukas – nustatymai, rodyklės – dirbti šiame prekės ženkle.' },
+    ],
+  },
+  {
+    id: 'zenklai-perjungiklis',
+    app: 'portal',
+    url: '/lt/shops',
+    ready: 'text=Demo salonas – Centras',
+    alt: 'Atidarytas prekės ženklo perjungiklis meniu viršuje: Demo salonas, Demo kavinė, „Visi prekės ženklai“ ir „Pridėti prekės ženklą“.',
+    setup: [{ click: 'button[aria-label^="Dabartinis prekės ženklas"]' }, { wait: '[role=menu]' }],
+    clip: 'viewport',
+    marks: [
+      { n: 1, target: 'text=Dabartinis prekės ženklas', label: 'Dabartinis prekės ženklas', text: 'kurio prekės ženklo duomenis dabar tvarkote.' },
+      { n: 2, target: '[role=menu] >> text=Demo kavinė', label: 'Prekės ženklai', text: 'spauskite kitą – portalas persijungia.' },
+      { n: 3, target: '[role=menu] >> text=Visi prekės ženklai', label: 'Visi prekės ženklai', text: 'visų prekės ženklų duomenys kartu, tik peržiūrai.' },
+      { n: 4, target: '[role=menu] >> text=Pridėti prekės ženklą', label: 'Pridėti prekės ženklą', text: 'naujas prekės ženklas.' },
+    ],
+  },
+  {
+    id: 'zenklai-visi',
+    app: 'portal',
+    brand: 'all',
+    url: '/lt/customers',
+    ready: 'table tbody tr',
+    alt: 'Klientų sąrašas pasirinkus „Visi prekės ženklai“: pranešimas, kad tai peržiūra, ir stulpelis „Ženklas“.',
+    clip: 'main h1',
+    clipTo: 'table tbody tr:nth-child(4)',
+    pad: 34,
+    marks: [
+      { n: 1, target: 'starts=Peržiūrite visų prekės ženklų duomenis', label: 'Tik peržiūra', text: 'norėdami keisti, pasirinkite konkretų prekės ženklą.' },
+      { n: 2, target: 'table thead th:nth-child(2)', label: 'Ženklas', text: 'kuriam prekės ženklui priklauso klientas.' },
+    ],
+  },
+  {
+    id: 'zenklai-pasirinkite',
+    app: 'portal',
+    brand: 'all',
+    url: '/lt/shops',
+    ready: 'text=Pasirinkite prekės ženklą',
+    alt: 'Puslapis „Pasirinkite prekės ženklą“ su dviem mygtukais: Demo salonas ir Demo kavinė.',
+    clip: 'main div.max-w-xl',
+    pad: 30,
+    marks: [],
+  },
+  {
+    id: 'zenklai-naujas',
+    ...add,
+    alt: 'Naujo prekės ženklo forma: pavadinimas, aprašymas, kategorija, svetainė ir kontaktai klientams.',
+    clip: 'text=Prekės ženklo informacija',
+    clipTo: 'starts=Šie kontaktai rodomi klientams',
+    pad: 40,
+    marks: [
+      { n: 1, target: 'label=Prekės ženklo pavadinimas *', label: 'Prekės ženklo pavadinimas', text: 'taip prekės ženklą matys klientai.' },
+      { n: 2, target: '[id=description]', label: 'Aprašymas', text: 'trumpai, ką siūlote.' },
+      { n: 3, target: '[id=business_type]', label: 'Kategorija', text: 'pagal ją klientai filtruoja partnerius.' },
+      { n: 4, target: '[id=contact_phone]', to: '[id=contact_email]', label: 'Kontaktai klientams', text: 'rodomi programėlėje.' },
+    ],
+  },
+  {
+    id: 'zenklai-nauja-kortele',
+    ...add,
+    alt: 'Naujo prekės ženklo formos apačia: lojalumo kortelės pasirinkimas ir mygtukas „Sukurti prekės ženklą“.',
+    setup: [{ click: '[id=card_shared]' }, { wait: '[id=share_card_with]' }],
+    clip: 'text=Atskira kortelė',
+    clipTo: 'form >> text=Sukurti prekės ženklą',
+    pad: 44,
+    marks: [
+      { n: 1, target: 'text=Atskira kortelė', label: 'Atskira kortelė', text: 'savi taškai ir lygiai.' },
+      { n: 2, target: 'text=Bendra kortelė su kitu prekės ženklu', label: 'Bendra kortelė su kitu prekės ženklu', text: 'klientas turi vieną kortelę abiem prekės ženklams.' },
+      { n: 3, target: '[id=share_card_with]', label: 'Naudoti šio prekės ženklo kortelę', text: 'kurio prekės ženklo kortelę naudosite.' },
+      { n: 4, target: 'form >> text=Sukurti prekės ženklą', label: 'Sukurti prekės ženklą', text: 'išsaugo. Programėlėje atsiras po mūsų peržiūros.' },
+    ],
+  },
+  {
+    id: 'zenklai-informacija',
+    ...cafe,
+    alt: 'Prekės ženklo nustatymai: skirtukai Informacija, Stilius ir Lojalumo kortelė, jungiklis „Prekės ženklas aktyvus“.',
+    marks: [
+      { n: 1, target: 'main [role=tablist]', label: 'Skirtukai', text: 'informacija, stilius ir lojalumo kortelė.' },
+      { n: 2, target: 'text=Dirbti šiame prekės ženkle', label: 'Dirbti šiame prekės ženkle', text: 'perjungia portalą į šį prekės ženklą.' },
+      { n: 3, target: 'text=Prekės ženklas aktyvus', label: 'Prekės ženklas aktyvus', text: 'išjungto prekės ženklo klientai nemato.' },
+      { n: 4, target: 'starts=Valdo:', label: 'Valdo', text: 'įmonė, kurią klientai mato prekės ženklo puslapio apačioje.' },
+    ],
+  },
+  {
+    id: 'zenklai-stilius',
+    ...cafe,
+    url: '/lt/brands/2/edit?tab=branding',
+    ready: 'text=Prekės ženklo peržiūra',
+    alt: 'Prekės ženklo skirtukas „Stilius“: logotipas, dvi spalvos ir peržiūra.',
+    marks: [
+      { n: 1, target: 'text=Įkelti logotipą', nth: 1, label: 'Įkelti logotipą', text: 'PNG, JPG ar GIF, iki 2 MB.' },
+      { n: 2, target: 'label=Pagrindinė spalva', to: 'label=Papildoma spalva', label: 'Spalvos', text: 'naudojamos programėlėje.' },
+      { n: 3, target: 'text=Prekės ženklo peržiūra', label: 'Prekės ženklo peržiūra', text: 'kaip spalvos atrodys.' },
+    ],
+  },
+  {
+    id: 'zenklai-kortele',
+    ...cafe,
+    url: '/lt/brands/2/edit?tab=card',
+    ready: 'main >> text=Sujungti korteles',
+    alt: 'Prekės ženklo skirtukas „Lojalumo kortelė“: Demo kavinės kortelė, žyma „Atskira kortelė“ ir blokas „Sujungti korteles“.',
+    clip: 'main [role=tablist]',
+    clipTo: 'main button:has(svg.lucide-link-2)',
+    pad: 40,
+    marks: [
+      { n: 1, target: 'main >> text=Atskira kortelė', label: 'Atskira kortelė', text: 'prekės ženklas turi savo taškus ir lygius.' },
+      { n: 2, target: 'text=Kortelės nustatymai', label: 'Kortelės nustatymai', text: 'taškų taisyklės ir dizainas.' },
+      { n: 3, target: '[id=join_with]', label: 'Naudoti šio prekės ženklo kortelę', text: 'pasirinkite prekės ženklą, kurio kortelę naudosite.' },
+      { n: 4, target: 'main button:has(svg.lucide-link-2)', label: 'Sujungti korteles', text: 'pirma parodo, kas pasikeis.' },
+    ],
+  },
+  {
+    id: 'zenklai-sujungti',
+    ...cafe,
+    url: '/lt/brands/2/edit?tab=card',
+    ready: 'main >> text=Sujungti korteles',
+    alt: 'Patvirtinimo langas „Sujungti korteles?“: kiek klientų gaus bendrą kortelę, kiek turi abi korteles ir kiek taškų perkeliama.',
+    setup: [{ click: '[id=join_with]' }, { click: '[role=option] >> text=Demo salonas' }, { click: 'main >> text=Sujungti korteles', nth: 2 }, { wait: '[role=dialog]' }],
+    clip: '[role=dialog]',
+    pad: 30,
+    marks: [
+      { n: 1, target: '[role=dialog] ul', label: 'Kas pasikeis', text: 'klientų ir taškų skaičiai prieš jums patvirtinant.' },
+      { n: 2, target: 'text=Prieš patvirtindami', closest: 'div[role=alert]', label: 'Prieš patvirtindami', text: 'atskyrus taškai atgal nedalinami.' },
+      { n: 3, target: '[role=dialog] >> text=Sujungti korteles', label: 'Sujungti korteles', text: 'patvirtina. „Atšaukti“ nieko nekeičia.' },
+    ],
+  },
+]
+export default shots

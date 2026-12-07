@@ -81,8 +81,8 @@ const shots: Shot[] = [
   ], { viewport: [1200, 1760] }),
   till('kasa-spausdintuvas', 'Spausdintuvo nustatymai be pridėtų spausdintuvų: mygtukai „Pridėti spausdintuvą“ ir „Ieškoti spausdintuvų“.', [{ click: 'text=Nustatymai' }, { wait: 'starts=Spausdintuvo nustatymai' }, { click: 'starts=Spausdintuvo nustatymai' }, { wait: 'starts=Pridėti spausdintuvą' }, { pause: 1200 }], [], { viewport: [1100, 900] }),
   till('kasa-klavisai', 'Klavišų trumpinių sąrašas.', [{ press: 'F1' }, { wait: 'text=Klavišų trumpiniai' }, { pause: 600 }], [], { clip: 'text=Klavišų trumpiniai', clipTo: 'text=Uždaryti', pad: 70 }),
-  till('kasa-parduotuve', 'Parduotuvės pasirinkimas: paieška ir dvi parduotuvės.', [{ click: 'text=Nustatymai' }, { wait: 'starts=Keisti parduotuvę' }, { click: 'starts=Keisti parduotuvę' }, { pause: 2500 }], [
-    { n: 1, target: 'starts=Demo salonas – Centras', label: 'Parduotuvė', text: 'pasirinkite tą, kurioje dirbate. Kasa ją įsimena.' },
+  till('kasa-parduotuve', 'Parduotuvės pasirinkimas: paieška ir parduotuvės, sugrupuotos pagal prekės ženklą.', [{ click: 'text=Nustatymai' }, { wait: 'starts=Keisti parduotuvę' }, { click: 'starts=Keisti parduotuvę' }, { pause: 2500 }], [
+    { n: 1, target: 'starts=Demo salonas – Centras', label: 'Parduotuvė', text: 'pasirinkite tą, kurioje dirbate. Virš parduotuvių – jų prekės ženklas.' },
   ], { viewport: [1100, 900] }),
 ]
 export default shots
