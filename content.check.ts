@@ -50,6 +50,9 @@ test('every page is in its menu, and the menu has no dead entries', () => {
     const there = [...new Set(readdirSync(dir).filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/(\.en)?\.mdx$/, '')))]
     assert.deepEqual([...listed].sort(), there.sort(), path.relative(here, meta))
   }
+  // The top menu lists the sections. A name that is no folder drops that section from the printed guide.
+  const sections = readdirSync(CONTENT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
+  assert.deepEqual([...(json(path.join(CONTENT, 'meta.json')).pages as string[])].sort(), sections.sort(), 'content/manual/meta.json')
 })
 
 test('every screenshot a page shows has a spec and has been made', async () => {
