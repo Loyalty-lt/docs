@@ -3,6 +3,7 @@
   "pages": [
     "overview",
     "authentication",
+    "brands",
     "plan-limits",
     "realtime",
     "addresses",
