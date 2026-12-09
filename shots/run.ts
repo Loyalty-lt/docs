@@ -282,7 +282,8 @@ async function signInTill(page: Page) {
   }
   await page.keyboard.press('Enter')
   // Two shops: the till asks which one this device is in.
-  await clickAt(page, 'starts=Demo salonas – Centras', 1)
+  // With one shop to work in the till does not ask (a run against other data, see TILL_SHOP).
+  await clickAt(page, `starts=${process.env.TILL_SHOP ?? 'Demo salonas – Centras'}`, 1).catch((e) => { if (!process.env.TILL_SHOP) throw e })
   // The till offers quick sign-in on a new device: keep the PIN this person already has.
   await waitFor(page, 'text=Naudoti turimą PIN', undefined, 20_000)
   await clickAt(page, 'text=Naudoti turimą PIN')
