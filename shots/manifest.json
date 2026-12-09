@@ -186,7 +186,7 @@
  "api-raktas-naujas": {
   "file": "api-raktas-naujas.webp",
   "w": 1132,
-  "h": 786,
+  "h": 876,
   "alt": "Naujo API rakto forma: pavadinimas, aplinka, IP adresai ir pastabos.",
   "marks": [
    {
@@ -214,7 +214,7 @@
  "api-raktas-naujas.en": {
   "file": "api-raktas-naujas.en.webp",
   "w": 1132,
-  "h": 786,
+  "h": 876,
   "alt": "The new API key form: name, environment, IP addresses and notes.",
   "marks": [
    {
@@ -318,7 +318,7 @@
  "atsiskaitymai-apzvalga": {
   "file": "atsiskaitymai-apzvalga.webp",
   "w": 1132,
-  "h": 999,
+  "h": 1039,
   "alt": "Atsiskaitymų apžvalga: numatoma suma, neapmokėtos sąskaitos, naudojimas ir naujausios sąskaitos.",
   "marks": [
    {
@@ -346,7 +346,7 @@
  "atsiskaitymai-apzvalga.en": {
   "file": "atsiskaitymai-apzvalga.en.webp",
   "w": 1132,
-  "h": 979,
+  "h": 1019,
   "alt": "The billing overview: estimate, unpaid invoices, usage and the latest invoices.",
   "marks": [
    {
@@ -575,7 +575,7 @@
  "darbuotojai-vienas.en": {
   "file": "darbuotojai-vienas.en.webp",
   "w": 1392,
-  "h": 660,
+  "h": 612,
   "alt": "A staff member's page: details, till PIN, devices and the buttons at the top.",
   "marks": [
    {
@@ -605,6 +605,52 @@
    }
   ]
  },
+ "darbuotojai-zenklai": {
+  "file": "darbuotojai-zenklai.webp",
+  "w": 1132,
+  "h": 657,
+  "alt": "Naujo darbuotojo skirtukas „Priskirtos parduotuvės“: prekės ženklų pasirinkimas ir pažymėto prekės ženklo parduotuvės.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Visi prekės ženklai",
+    "text": "išjungus pasirenkate, kuriuos prekės ženklus darbuotojas mato."
+   },
+   {
+    "n": 2,
+    "label": "Prekės ženklai",
+    "text": "pažymėkite, su kuriais darbuotojas dirba."
+   },
+   {
+    "n": 3,
+    "label": "Parduotuvės",
+    "text": "rodomos tik pažymėtų prekės ženklų parduotuvės."
+   }
+  ]
+ },
+ "darbuotojai-zenklai.en": {
+  "file": "darbuotojai-zenklai.en.webp",
+  "w": 1132,
+  "h": 657,
+  "alt": "The “Assigned Shops” tab of a new staff member: the choice of brands and the shops of the ticked brand.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "All brands",
+    "text": "switch it off to choose which brands the staff member sees."
+   },
+   {
+    "n": 2,
+    "label": "Brands",
+    "text": "tick the ones the staff member works with."
+   },
+   {
+    "n": 3,
+    "label": "Shops",
+    "text": "only the shops of the ticked brands are listed."
+   }
+  ]
+ },
  "darbuotojas-prisijungimai": {
   "file": "darbuotojas-prisijungimai.webp",
   "w": 1132,
@@ -615,25 +661,25 @@
  "darbuotojas-prisijungimai.en": {
   "file": "darbuotojas-prisijungimai.en.webp",
   "w": 1132,
-  "h": 617,
+  "h": 543,
   "alt": "A staff member's sign-in history: time, method, device, shop and IP address.",
   "marks": []
  },
  "imone-duomenys": {
   "file": "imone-duomenys.webp",
   "w": 1132,
-  "h": 1138,
+  "h": 1036,
   "alt": "Įmonės informacijos puslapis: pavadinimai, kodai, adresas, kontaktai.",
   "marks": [
    {
     "n": 1,
     "label": "Skirtukai",
-    "text": "duomenys, bankas, prekės ženklas."
+    "text": "įmonės duomenys ir bankas."
    },
    {
     "n": 2,
-    "label": "Rodomas pavadinimas",
-    "text": "jį mato klientai."
+    "label": "Paskyros pavadinimas",
+    "text": "taip paskyra vadinama portale."
    },
    {
     "n": 3,
@@ -650,18 +696,18 @@
  "imone-duomenys.en": {
   "file": "imone-duomenys.en.webp",
   "w": 1132,
-  "h": 1138,
+  "h": 1036,
   "alt": "The company information page: names, codes, address, contacts.",
   "marks": [
    {
     "n": 1,
     "label": "Tabs",
-    "text": "details, bank, brand."
+    "text": "company details and bank."
    },
    {
     "n": 2,
-    "label": "Display name",
-    "text": "customers see it."
+    "label": "Account name",
+    "text": "what the account is called in the portal."
    },
    {
     "n": 3,
@@ -672,52 +718,6 @@
     "n": 4,
     "label": "Billing email",
     "text": "where we send invoices."
-   }
-  ]
- },
- "imone-zenklas": {
-  "file": "imone-zenklas.webp",
-  "w": 1132,
-  "h": 1276,
-  "alt": "Prekės ženklo skirtukas: logotipas, spalvos ir peržiūra.",
-  "marks": [
-   {
-    "n": 1,
-    "label": "Įkelti logotipą",
-    "text": "PNG, JPG ar GIF, iki 2 MB."
-   },
-   {
-    "n": 2,
-    "label": "Spalvos",
-    "text": "naudojamos programėlėje."
-   },
-   {
-    "n": 3,
-    "label": "Prekės ženklo peržiūra",
-    "text": "kaip spalvos atrodys."
-   }
-  ]
- },
- "imone-zenklas.en": {
-  "file": "imone-zenklas.en.webp",
-  "w": 1132,
-  "h": 1276,
-  "alt": "The brand tab: logo, colours and preview.",
-  "marks": [
-   {
-    "n": 1,
-    "label": "Upload logo",
-    "text": "PNG, JPG or GIF, up to 2 MB."
-   },
-   {
-    "n": 2,
-    "label": "Colours",
-    "text": "used in the app."
-   },
-   {
-    "n": 3,
-    "label": "Branding preview",
-    "text": "how the colours will look."
    }
   ]
  },
@@ -818,7 +818,7 @@
  },
  "kasa-grazinimas.en": {
   "file": "kasa-grazinimas.en.webp",
-  "w": 678,
+  "w": 685,
   "h": 556,
   "alt": "The refund window: the parts of the purchase with ticks and amounts.",
   "marks": [
@@ -1347,12 +1347,12 @@
   "file": "kasa-parduotuve.webp",
   "w": 1100,
   "h": 900,
-  "alt": "Parduotuvės pasirinkimas: paieška ir dvi parduotuvės.",
+  "alt": "Parduotuvės pasirinkimas: paieška ir parduotuvės, sugrupuotos pagal prekės ženklą.",
   "marks": [
    {
     "n": 1,
     "label": "Parduotuvė",
-    "text": "pasirinkite tą, kurioje dirbate. Kasa ją įsimena."
+    "text": "pasirinkite tą, kurioje dirbate. Virš parduotuvių – jų prekės ženklas."
    }
   ]
  },
@@ -1360,12 +1360,12 @@
   "file": "kasa-parduotuve.en.webp",
   "w": 1100,
   "h": 900,
-  "alt": "Choosing the shop: search and two shops.",
+  "alt": "Choosing the shop: search and the shops, grouped by brand.",
   "marks": [
    {
     "n": 1,
     "label": "Shop",
-    "text": "choose the one you work in. The till remembers it."
+    "text": "choose the one you work in. Above the shops – their brand."
    }
   ]
  },
@@ -1440,7 +1440,7 @@
  },
  "kasa-prisijungti.en": {
   "file": "kasa-prisijungti.en.webp",
-  "w": 619,
+  "w": 623,
   "h": 720,
   "alt": "Sign-in screen: a field for the staff code, keyboard and camera buttons, “Sign in”, the device code at the bottom.",
   "marks": [
@@ -1889,7 +1889,7 @@
  "kasos-irenginiai.en": {
   "file": "kasos-irenginiai.en.webp",
   "w": 1132,
-  "h": 978,
+  "h": 538,
   "alt": "The till devices list: code, app, shop and who can sign in with a PIN.",
   "marks": [
    {
@@ -2248,7 +2248,7 @@
  "klientai-vienas": {
   "file": "klientai-vienas.webp",
   "w": 1132,
-  "h": 1807,
+  "h": 1856,
   "alt": "Kliento puslapis: kontaktai, lygis ir taškai, kortelė su QR kodu, sutikimai ir pirkimai.",
   "marks": [
    {
@@ -2426,7 +2426,7 @@
  "korteles-dizainas": {
   "file": "korteles-dizainas.webp",
   "w": 1132,
-  "h": 970,
+  "h": 950,
   "alt": "Kortelės dizaino skirtukas: logotipas, fono nuotrauka, spalvos ir suliejimas.",
   "marks": [
    {
@@ -4399,7 +4399,7 @@
  "planas": {
   "file": "planas.webp",
   "w": 1132,
-  "h": 1720,
+  "h": 1768,
   "alt": "Plano puslapis: dabartinis planas, limitų panaudojimas ir kiti planai.",
   "marks": [
    {
@@ -4422,7 +4422,7 @@
  "planas.en": {
   "file": "planas.en.webp",
   "w": 1132,
-  "h": 1720,
+  "h": 1768,
   "alt": "The plan page: the current plan, limit usage and other plans.",
   "marks": [
    {
@@ -5271,6 +5271,11 @@
    },
    {
     "n": 3,
+    "label": "Dabartinis prekės ženklas",
+    "text": "kurio prekės ženklo duomenis tvarkote."
+   },
+   {
+    "n": 4,
     "label": "Skiltys",
     "text": "programa, klientai, marketingas, administravimas."
    }
@@ -5280,7 +5285,7 @@
   "file": "skydelis-meniu.en.webp",
   "w": 1440,
   "h": 900,
-  "alt": "The portal's menu on the left: search, sections, help, language and notifications.",
+  "alt": "The portal's menu on the left: search, the current brand, sections, help, language and notifications.",
   "marks": [
    {
     "n": 1,
@@ -5294,6 +5299,11 @@
    },
    {
     "n": 3,
+    "label": "Current brand",
+    "text": "the brand whose data you are working with."
+   },
+   {
+    "n": 4,
     "label": "Sections",
     "text": "programme, customers, marketing, administration."
    }
@@ -7677,6 +7687,494 @@
     "n": 4,
     "label": "View detailed statistics",
     "text": "players and prizes."
+   }
+  ]
+ },
+ "zenklai-informacija": {
+  "file": "zenklai-informacija.webp",
+  "w": 1132,
+  "h": 927,
+  "alt": "Prekės ženklo nustatymai: skirtukai Informacija, Stilius ir Lojalumo kortelė, jungiklis „Prekės ženklas aktyvus“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Skirtukai",
+    "text": "informacija, stilius ir lojalumo kortelė."
+   },
+   {
+    "n": 2,
+    "label": "Dirbti šiame prekės ženkle",
+    "text": "perjungia portalą į šį prekės ženklą."
+   },
+   {
+    "n": 3,
+    "label": "Prekės ženklas aktyvus",
+    "text": "išjungto prekės ženklo klientai nemato."
+   },
+   {
+    "n": 4,
+    "label": "Valdo",
+    "text": "įmonė, kurią klientai mato prekės ženklo puslapio apačioje."
+   }
+  ]
+ },
+ "zenklai-informacija.en": {
+  "file": "zenklai-informacija.en.webp",
+  "w": 1132,
+  "h": 927,
+  "alt": "The brand settings: the Information, Style and Loyalty card tabs, and the “Brand is active” switch.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Tabs",
+    "text": "information, style and loyalty card."
+   },
+   {
+    "n": 2,
+    "label": "Work in this brand",
+    "text": "switches the portal to this brand."
+   },
+   {
+    "n": 3,
+    "label": "Brand is active",
+    "text": "customers do not see a switched-off brand."
+   },
+   {
+    "n": 4,
+    "label": "Managed by",
+    "text": "the company customers see at the bottom of the brand's page."
+   }
+  ]
+ },
+ "zenklai-kortele": {
+  "file": "zenklai-kortele.webp",
+  "w": 1156,
+  "h": 458,
+  "alt": "Prekės ženklo skirtukas „Lojalumo kortelė“: Demo kavinės kortelė, žyma „Atskira kortelė“ ir blokas „Sujungti korteles“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Atskira kortelė",
+    "text": "prekės ženklas turi savo taškus ir lygius."
+   },
+   {
+    "n": 2,
+    "label": "Kortelės nustatymai",
+    "text": "taškų taisyklės ir dizainas."
+   },
+   {
+    "n": 3,
+    "label": "Naudoti šio prekės ženklo kortelę",
+    "text": "pasirinkite prekės ženklą, kurio kortelę naudosite."
+   },
+   {
+    "n": 4,
+    "label": "Sujungti korteles",
+    "text": "pirma parodo, kas pasikeis."
+   }
+  ]
+ },
+ "zenklai-kortele.en": {
+  "file": "zenklai-kortele.en.webp",
+  "w": 1156,
+  "h": 458,
+  "alt": "The “Loyalty card” tab of a brand: the Demo café card, the “Own card” badge and the “Join cards” block.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Own card",
+    "text": "the brand has its own points and tiers."
+   },
+   {
+    "n": 2,
+    "label": "Card settings",
+    "text": "the points rules and the design."
+   },
+   {
+    "n": 3,
+    "label": "Use the card of this brand",
+    "text": "choose the brand whose card you will use."
+   },
+   {
+    "n": 4,
+    "label": "Join cards",
+    "text": "first shows what will change."
+   }
+  ]
+ },
+ "zenklai-nauja-kortele": {
+  "file": "zenklai-nauja-kortele.webp",
+  "w": 1106,
+  "h": 408,
+  "alt": "Naujo prekės ženklo formos apačia: lojalumo kortelės pasirinkimas ir mygtukas „Sukurti prekės ženklą“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Atskira kortelė",
+    "text": "savi taškai ir lygiai."
+   },
+   {
+    "n": 2,
+    "label": "Bendra kortelė su kitu prekės ženklu",
+    "text": "klientas turi vieną kortelę abiem prekės ženklams."
+   },
+   {
+    "n": 3,
+    "label": "Naudoti šio prekės ženklo kortelę",
+    "text": "kurio prekės ženklo kortelę naudosite."
+   },
+   {
+    "n": 4,
+    "label": "Sukurti prekės ženklą",
+    "text": "išsaugo. Programėlėje atsiras po mūsų peržiūros."
+   }
+  ]
+ },
+ "zenklai-nauja-kortele.en": {
+  "file": "zenklai-nauja-kortele.en.webp",
+  "w": 1106,
+  "h": 408,
+  "alt": "The bottom of the new brand form: the choice of loyalty card and the “Create brand” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Own card",
+    "text": "its own points and tiers."
+   },
+   {
+    "n": 2,
+    "label": "A card shared with another brand",
+    "text": "the customer has one card for both brands."
+   },
+   {
+    "n": 3,
+    "label": "Use the card of this brand",
+    "text": "the brand whose card you will use."
+   },
+   {
+    "n": 4,
+    "label": "Create brand",
+    "text": "saves it. It appears in the app after our review."
+   }
+  ]
+ },
+ "zenklai-naujas": {
+  "file": "zenklai-naujas.webp",
+  "w": 1122,
+  "h": 584,
+  "alt": "Naujo prekės ženklo forma: pavadinimas, aprašymas, kategorija, svetainė ir kontaktai klientams.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Prekės ženklo pavadinimas",
+    "text": "taip prekės ženklą matys klientai."
+   },
+   {
+    "n": 2,
+    "label": "Aprašymas",
+    "text": "trumpai, ką siūlote."
+   },
+   {
+    "n": 3,
+    "label": "Kategorija",
+    "text": "pagal ją klientai filtruoja partnerius."
+   },
+   {
+    "n": 4,
+    "label": "Kontaktai klientams",
+    "text": "rodomi programėlėje."
+   }
+  ]
+ },
+ "zenklai-naujas.en": {
+  "file": "zenklai-naujas.en.webp",
+  "w": 1122,
+  "h": 584,
+  "alt": "The new brand form: name, description, category, website and contacts for customers.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Brand name",
+    "text": "what customers will see the brand as."
+   },
+   {
+    "n": 2,
+    "label": "Description",
+    "text": "briefly, what you offer."
+   },
+   {
+    "n": 3,
+    "label": "Category",
+    "text": "customers filter partners by it."
+   },
+   {
+    "n": 4,
+    "label": "Contacts for customers",
+    "text": "shown in the app."
+   }
+  ]
+ },
+ "zenklai-pasirinkite": {
+  "file": "zenklai-pasirinkite.webp",
+  "w": 636,
+  "h": 304,
+  "alt": "Puslapis „Pasirinkite prekės ženklą“ su dviem mygtukais: Demo salonas ir Demo kavinė.",
+  "marks": []
+ },
+ "zenklai-pasirinkite.en": {
+  "file": "zenklai-pasirinkite.en.webp",
+  "w": 636,
+  "h": 304,
+  "alt": "The “Select a brand” page with two buttons: Demo salonas and Demo kavinė.",
+  "marks": []
+ },
+ "zenklai-perjungiklis": {
+  "file": "zenklai-perjungiklis.webp",
+  "w": 1440,
+  "h": 900,
+  "alt": "Atidarytas prekės ženklo perjungiklis meniu viršuje: Demo salonas, Demo kavinė, „Visi prekės ženklai“ ir „Pridėti prekės ženklą“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Dabartinis prekės ženklas",
+    "text": "kurio prekės ženklo duomenis dabar tvarkote."
+   },
+   {
+    "n": 2,
+    "label": "Prekės ženklai",
+    "text": "spauskite kitą – portalas persijungia."
+   },
+   {
+    "n": 3,
+    "label": "Visi prekės ženklai",
+    "text": "visų prekės ženklų duomenys kartu, tik peržiūrai."
+   },
+   {
+    "n": 4,
+    "label": "Pridėti prekės ženklą",
+    "text": "naujas prekės ženklas."
+   }
+  ]
+ },
+ "zenklai-perjungiklis.en": {
+  "file": "zenklai-perjungiklis.en.webp",
+  "w": 1440,
+  "h": 900,
+  "alt": "The brand switcher open at the top of the menu: Demo salonas, Demo kavinė, “All brands” and “Add a brand”.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Current brand",
+    "text": "the brand whose data you are working with."
+   },
+   {
+    "n": 2,
+    "label": "Brands",
+    "text": "press another one – the portal switches."
+   },
+   {
+    "n": 3,
+    "label": "All brands",
+    "text": "the data of every brand together, for viewing only."
+   },
+   {
+    "n": 4,
+    "label": "Add a brand",
+    "text": "a new brand."
+   }
+  ]
+ },
+ "zenklai-sarasas": {
+  "file": "zenklai-sarasas.webp",
+  "w": 1132,
+  "h": 366,
+  "alt": "Prekės ženklų sąrašas: Demo salonas ir Demo kavinė su parduotuvių skaičiumi, kortele, būsena programėlėje ir veiksmais.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Pridėti prekės ženklą",
+    "text": "naujas prekės ženklas toje pačioje paskyroje."
+   },
+   {
+    "n": 2,
+    "label": "Kiek įeina į planą",
+    "text": "kiek prekės ženklų turite ir kiek kainuoja papildomas."
+   },
+   {
+    "n": 3,
+    "label": "Lojalumo kortelė",
+    "text": "atskira ar bendra su kitu prekės ženklu."
+   },
+   {
+    "n": 4,
+    "label": "Programėlėje",
+    "text": "ar klientai jau mato prekės ženklą."
+   },
+   {
+    "n": 5,
+    "label": "Veiksmai",
+    "text": "pieštukas – nustatymai, rodyklės – dirbti šiame prekės ženkle."
+   }
+  ]
+ },
+ "zenklai-sarasas.en": {
+  "file": "zenklai-sarasas.en.webp",
+  "w": 1132,
+  "h": 366,
+  "alt": "The list of brands: Demo salonas and Demo kavinė with the number of shops, the card, the status in the app and actions.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Add a brand",
+    "text": "a new brand in the same account."
+   },
+   {
+    "n": 2,
+    "label": "Included in the plan",
+    "text": "how many brands you have and what an extra one costs."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty card",
+    "text": "its own or shared with another brand."
+   },
+   {
+    "n": 4,
+    "label": "In the app",
+    "text": "whether customers already see the brand."
+   },
+   {
+    "n": 5,
+    "label": "Actions",
+    "text": "the pencil – settings, the arrows – work in this brand."
+   }
+  ]
+ },
+ "zenklai-stilius": {
+  "file": "zenklai-stilius.webp",
+  "w": 1132,
+  "h": 1276,
+  "alt": "Prekės ženklo skirtukas „Stilius“: logotipas, dvi spalvos ir peržiūra.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Įkelti logotipą",
+    "text": "PNG, JPG ar GIF, iki 2 MB."
+   },
+   {
+    "n": 2,
+    "label": "Spalvos",
+    "text": "naudojamos programėlėje."
+   },
+   {
+    "n": 3,
+    "label": "Prekės ženklo peržiūra",
+    "text": "kaip spalvos atrodys."
+   }
+  ]
+ },
+ "zenklai-stilius.en": {
+  "file": "zenklai-stilius.en.webp",
+  "w": 1132,
+  "h": 1276,
+  "alt": "The “Style” tab of a brand: the logo, two colours and a preview.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Upload logo",
+    "text": "PNG, JPG or GIF, up to 2 MB."
+   },
+   {
+    "n": 2,
+    "label": "Colours",
+    "text": "used in the app."
+   },
+   {
+    "n": 3,
+    "label": "Branding preview",
+    "text": "how the colours will look."
+   }
+  ]
+ },
+ "zenklai-sujungti": {
+  "file": "zenklai-sujungti.webp",
+  "w": 572,
+  "h": 430,
+  "alt": "Patvirtinimo langas „Sujungti korteles?“: kiek klientų gaus bendrą kortelę, kiek turi abi korteles ir kiek taškų perkeliama.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Kas pasikeis",
+    "text": "klientų ir taškų skaičiai prieš jums patvirtinant."
+   },
+   {
+    "n": 2,
+    "label": "Prieš patvirtindami",
+    "text": "atskyrus taškai atgal nedalinami."
+   },
+   {
+    "n": 3,
+    "label": "Sujungti korteles",
+    "text": "patvirtina. „Atšaukti“ nieko nekeičia."
+   }
+  ]
+ },
+ "zenklai-sujungti.en": {
+  "file": "zenklai-sujungti.en.webp",
+  "w": 572,
+  "h": 450,
+  "alt": "The “Join the cards?” confirmation: how many customers get the shared card, how many hold both cards and how many points are moved.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "What will change",
+    "text": "the numbers of customers and points before you confirm."
+   },
+   {
+    "n": 2,
+    "label": "Before you confirm",
+    "text": "after separating, points are not divided back."
+   },
+   {
+    "n": 3,
+    "label": "Join cards",
+    "text": "confirms. “Cancel” changes nothing."
+   }
+  ]
+ },
+ "zenklai-visi": {
+  "file": "zenklai-visi.webp",
+  "w": 1150,
+  "h": 1016,
+  "alt": "Klientų sąrašas pasirinkus „Visi prekės ženklai“: pranešimas, kad tai peržiūra, ir stulpelis „Ženklas“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Tik peržiūra",
+    "text": "norėdami keisti, pasirinkite konkretų prekės ženklą."
+   },
+   {
+    "n": 2,
+    "label": "Ženklas",
+    "text": "kuriam prekės ženklui priklauso klientas."
+   }
+  ]
+ },
+ "zenklai-visi.en": {
+  "file": "zenklai-visi.en.webp",
+  "w": 1134,
+  "h": 1004,
+  "alt": "The customer list with “All brands” selected: a notice that it is for viewing, and the “Brand” column.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "View only",
+    "text": "to change anything, select a specific brand."
+   },
+   {
+    "n": 2,
+    "label": "Brand",
+    "text": "the brand the customer belongs to."
    }
   ]
  }

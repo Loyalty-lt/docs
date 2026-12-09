@@ -1,0 +1,112 @@
+---
+title: "Brands"
+description: "One company, several brands: what a key belongs to and what changes in the answers"
+---
+
+# Brands
+
+A partner is the company with the contract. A **brand** is what customers know it by: a
+name, a logo, shops, offers, a loyalty card. Most partners have one brand. Some run
+several under one account, and in the app each brand is shown as a partner of its own.
+
+If the partner you integrate has one brand, nothing changes for you: the brand was created
+from the partner's name and logo, and the keys you already have belong to it.
+
+## A key belongs to one brand
+
+API credentials are created inside a brand in the Partners Portal, and stay there. Nothing
+in a request moves a key to another brand of the same company.
+
+```bash
+curl -X POST "https://api.loyalty.lt/lt/shop/validate-credentials" \
+  -H "X-API-Key: $LOYALTY_API_KEY" \
+  -H "X-API-Secret: $LOYALTY_API_SECRET"
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "partner_id": 2,
+    "partner_name": "HOMEIRA",
+    "partner_brand": {
+      "id": 1009,
+      "name": "HOMEIRA",
+      "slug": "homeira",
+      "logo": "https://…/homeira.png",
+      "primary_color": "#19352D",
+      "secondary_color": "#E6FD5A"
+    }
+  }
+}
+```
+
+- `partner_id` is the company. It is the same for every brand of that company.
+- `partner_name` is the **brand's** name, the one to show a customer.
+- `partner_brand` is the brand the key works in. Shops, loyalty cards and card lookups
+  carry the same object.
+
+Show `partner_brand.name` and `partner_brand.logo` wherever you used to show the partner.
+
+## What a key reaches
+
+| A key of a brand | Answer |
+|---|---|
+| A shop of its own brand in `shop_id` | Works |
+| A shop of another brand of the same company | `422` on a purchase |
+| A customer's card of another brand | `404` — to this key the card does not exist |
+| Coupons, games, offers | Only the brand's own |
+
+`order_id` is unique within a brand. The same order number sent with keys of two brands
+is two orders; sent twice with one key, the second is the `409` duplicate.
+
+Marketing consent sent with a key is consent to that brand, not to the company.
+
+## Brands that share a loyalty card
+
+Each brand uses one loyalty card. Two brands of a company can use the same one: the
+customer then has a single card, and points earned in either brand land on it.
+
+With a shared card, the keys of both brands find the same card and the same balance.
+`partner_brand` still names the brand of the key you called with.
+
+A partner can join the cards of two brands, or separate them again, in the portal. Card
+numbers that existed before a join keep working.
+
+## Webhooks
+
+A webhook belongs to a brand and hears only that brand's events. `data` says which:
+
+```json
+{
+  "event": "transaction.created",
+  "data": { "transaction_id": 918273, "shop_id": 7, "partner_brand_id": 1009 }
+}
+```
+
+When two brands share a card, `card.issued` and `tier.changed` are delivered to the
+webhooks of both. See [Webhooks](/docs/webhooks).
+
+## The partner API and the AI agent
+
+Calls made as a signed-in partner (the portal's own API, and the
+[AI agent](/docs/partner-ai-agent)) say which brand they mean with a header:
+
+```http
+X-Partner-Brand-Id: 1009
+```
+
+`all` reads across every brand the user may see. Creating and changing always needs one
+brand.
+
+| Status | `reason` | Meaning |
+|---|---|---|
+| `422` | `brand_required` | The partner has several brands and the call named none. `data.brands` lists them |
+| `403` | `brand_forbidden` | The brand is not one this user may work in |
+| `422` | `brand_invalid` | The header is neither a brand id nor `all` |
+
+## Next
+
+- [Authentication](/docs/api-reference/authentication) — keys and QR login
+- [Webhooks](/docs/webhooks) — events and the envelope
+- [Plan limits](/docs/api-reference/plan-limits) — what a call costs the partner

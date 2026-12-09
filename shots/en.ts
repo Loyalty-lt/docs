@@ -27,7 +27,7 @@ const en: Record<string, En> = {
     ['Till layout', 'control, keyboard, button size and basket side.'], ['Forget me on this device', 'here you will sign in with your code again.'], ['App Version', 'you see it here when asking for help.']]],
   'kasa-spausdintuvas': ['Printer settings with no printers yet: the buttons to add and to find a printer.'],
   'kasa-klavisai': ['The list of keyboard shortcuts.'],
-  'kasa-parduotuve': ['Choosing the shop: search and two shops.', [['Shop', 'choose the one you work in. The till remembers it.']]],
+  'kasa-parduotuve': ['Choosing the shop: search and the shops, grouped by brand.', [['Shop', 'choose the one you work in. Above the shops – their brand.']]],
   'kasa-klientas-paieska': ['Finding a customer by phone: the switch, the number field, the keypad and the find button.', [['Card', 'search by the 9-digit card number.'], ['Phone', 'search by phone number. The till remembers what you used last time.'], ['Find or register', 'an existing customer opens at once; a new one gets the registration window.']]],
   'kasa-klientas-naujas': ['Registering a new customer: phone, first and last name, email, two consent ticks, card number and SMS language.', [
     ['The customer agrees to receive news by SMS', 'tick only if the customer agrees.'], ['The customer agrees to receive news by email', 'the customer gets an email and confirms in it.'], ['Register', 'creates the customer and opens them at the till.']]],
@@ -46,10 +46,34 @@ const en: Record<string, En> = {
   'prisijungimas-slaptazodis': ['The password reset window with the email field.', [['Email', 'the one you sign in with.'], ['Send reset email', 'the email arrives within minutes.']]],
   registracija: ['The start of partner registration: finding the company by name and its details.', [['Steps', '6 in total.'], ['Search by name', 'the details fill in by themselves.']]],
   skydelis: ["The portal's start page: invoices, getting started, AI report, numbers and charts.", [['Invoices', 'whether any are unpaid.'], ['Getting started', 'what is still worth doing.'], ['The report in plain language', 'a question in your own words.'], ['Numbers', 'customers, cards, points, purchases.'], ['Charts', 'how it changed over the year.']], {'starts=1 neapmokėta': 'starts=1 unpaid'}],
-  'skydelis-meniu': ["The portal's menu on the left: search, sections, help, language and notifications.", [['Help', 'the guide page about this screen.'], ['Search', 'customers, purchases, pages.'], ['Sections', 'programme, customers, marketing, administration.']]],
-  'imone-duomenys': ['The company information page: names, codes, address, contacts.', [['Tabs', 'details, bank, brand.'], ['Display name', 'customers see it.'], ['Legal name', 'goes on invoices.'], ['Billing email', 'where we send invoices.']]],
-  'imone-zenklas': ['The brand tab: logo, colours and preview.', [['Upload logo', 'PNG, JPG or GIF, up to 2 MB.'], ['Colours', 'used in the app.'], ['Branding preview', 'how the colours will look.']]],
+  'skydelis-meniu': ["The portal's menu on the left: search, the current brand, sections, help, language and notifications.", [['Help', 'the guide page about this screen.'], ['Search', 'customers, purchases, pages.'], ['Current brand', 'the brand whose data you are working with.'], ['Sections', 'programme, customers, marketing, administration.']]],
+  'imone-duomenys': ['The company information page: names, codes, address, contacts.', [['Tabs', 'company details and bank.'], ['Account name', 'what the account is called in the portal.'], ['Legal name', 'goes on invoices.'], ['Billing email', 'where we send invoices.']]],
   'darbuotojai-sarasas': ['The staff list: role, position, last sign-in, till PIN and actions.', [['Add staff member', 'a new person.'], ['A4 QR sheet', "the ticked staff members' codes for printing."], ['Till PIN', 'set or not yet.'], ['Actions', 'QR code, view, edit, delete.']]],
+  'zenklai-sarasas': ['The list of brands: Demo salonas and Demo kavinė with the number of shops, the card, the status in the app and actions.', [
+    ['Add a brand', 'a new brand in the same account.'], ['Included in the plan', 'how many brands you have and what an extra one costs.'], ['Loyalty card', 'its own or shared with another brand.'],
+    ['In the app', 'whether customers already see the brand.'], ['Actions', 'the pencil – settings, the arrows – work in this brand.']], { 'starts=Aktyvių prekės ženklų': 'starts=Active brands' }],
+  'zenklai-perjungiklis': ['The brand switcher open at the top of the menu: Demo salonas, Demo kavinė, “All brands” and “Add a brand”.', [
+    ['Current brand', 'the brand whose data you are working with.'], ['Brands', 'press another one – the portal switches.'], ['All brands', 'the data of every brand together, for viewing only.'], ['Add a brand', 'a new brand.']],
+    { 'button[aria-label^="Dabartinis prekės ženklas"]': 'button[aria-label^="Current brand"]' }],
+  'zenklai-visi': ['The customer list with “All brands” selected: a notice that it is for viewing, and the “Brand” column.', [
+    ['View only', 'to change anything, select a specific brand.'], ['Brand', 'the brand the customer belongs to.']], { 'starts=Peržiūrite visų prekės ženklų duomenis': 'starts=You are looking at the data of all brands' }],
+  'zenklai-pasirinkite': ['The “Select a brand” page with two buttons: Demo salonas and Demo kavinė.'],
+  'zenklai-naujas': ['The new brand form: name, description, category, website and contacts for customers.', [
+    ['Brand name', 'what customers will see the brand as.'], ['Description', 'briefly, what you offer.'], ['Category', 'customers filter partners by it.'], ['Contacts for customers', 'shown in the app.']],
+    { 'starts=Šie kontaktai rodomi klientams': 'starts=These contacts are shown to customers' }],
+  'zenklai-nauja-kortele': ['The bottom of the new brand form: the choice of loyalty card and the “Create brand” button.', [
+    ['Own card', 'its own points and tiers.'], ['A card shared with another brand', 'the customer has one card for both brands.'], ['Use the card of this brand', 'the brand whose card you will use.'],
+    ['Create brand', 'saves it. It appears in the app after our review.']]],
+  'zenklai-informacija': ['The brand settings: the Information, Style and Loyalty card tabs, and the “Brand is active” switch.', [
+    ['Tabs', 'information, style and loyalty card.'], ['Work in this brand', 'switches the portal to this brand.'], ['Brand is active', 'customers do not see a switched-off brand.'],
+    ['Managed by', "the company customers see at the bottom of the brand's page."]], { 'starts=Valdo:': 'starts=Managed by:' }],
+  'zenklai-stilius': ['The “Style” tab of a brand: the logo, two colours and a preview.', [['Upload logo', 'PNG, JPG or GIF, up to 2 MB.'], ['Colours', 'used in the app.'], ['Branding preview', 'how the colours will look.']]],
+  'zenklai-kortele': ['The “Loyalty card” tab of a brand: the Demo café card, the “Own card” badge and the “Join cards” block.', [
+    ['Own card', 'the brand has its own points and tiers.'], ['Card settings', 'the points rules and the design.'], ['Use the card of this brand', 'choose the brand whose card you will use.'], ['Join cards', 'first shows what will change.']]],
+  'zenklai-sujungti': ['The “Join the cards?” confirmation: how many customers get the shared card, how many hold both cards and how many points are moved.', [
+    ['What will change', 'the numbers of customers and points before you confirm.'], ['Before you confirm', 'after separating, points are not divided back.'], ['Join cards', 'confirms. “Cancel” changes nothing.']]],
+  'darbuotojai-zenklai': ['The “Assigned Shops” tab of a new staff member: the choice of brands and the shops of the ticked brand.', [
+    ['All brands', 'switch it off to choose which brands the staff member sees.'], ['Brands', 'tick the ones the staff member works with.'], ['Shops', 'only the shops of the ticked brands are listed.']]],
   'darbuotojai-naujas': ['The new staff member form: name, email, position, department and role.', [['Name', 'first and last name.'], ['Role', 'staff member or manager.'], ['Needs NFC Card', 'if they will sign in by holding a card.'], ['Create', 'saves the staff member.']]],
   'darbuotojai-vienas': ["A staff member's page: details, till PIN, devices and the buttons at the top.", [['Tabs', 'overview, permissions, shops, sign-ins.'], ['Generate Card', 'a card with the sign-in code.'], ['Send an email', 'the code by email.'], ['Reset PIN', 'forgotten or learned by someone.'], ['Till PIN', 'status and devices.']]],
   'kasos-irenginiai': ['The till devices list: code, app, shop and who can sign in with a PIN.', [['Code', "the same as in the till's corner."], ['Name', 'write where the device stands.'], ['Shop', 'which shop it belongs to.'], ['Remove from device', 'the person will sign in with the code again.'], ['Delete', 'everyone will sign in with the code again.']]],
@@ -154,6 +178,7 @@ export const DATA: Record<string, string> = {
   Procedūros: 'Treatments',
   'Akcijos, abonementai': 'Promotions, memberships',
   'Dovanų kuponas': 'Gift voucher',
+  'Demo kavinės kortelė': 'Demo café card',
   'Demo salono kortelė': 'Demo salon card',
   'Demo salono klubas': 'Demo salon club',
   'Nemokamas manikiūras': 'Free manicure',

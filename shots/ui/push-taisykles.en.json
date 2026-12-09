@@ -1,6 +1,6 @@
 [
  "+370 37 282595",
- "2026-11-25",
+ "2026-12-06",
  "45d.",
  "AI agent keys",
  "API Credentials",
@@ -14,6 +14,7 @@
  "Automatic",
  "Automation",
  "Billing",
+ "Brands",
  "Campaigns",
  "Chemijos g. 27C-62, LT-51332 Kaunas",
  "Clear",
@@ -24,7 +25,8 @@
  "Contacts:",
  "Contacts:Email: info@loyalty.ltPhone: +370 37 282595Business hours: Mon–Sun: 9:00–22:00",
  "Coupons",
- "Current partner",
+ "Current brand",
+ "Current brand: Demo salonas",
  "Customers",
  "Customers & Operations",
  "D",
@@ -46,7 +48,7 @@
  "Loyalty Program",
  "Loyalty tiers",
  "Loyalty.lt",
- "Loyalty.ltv1.51.2Partners Panel",
+ "Loyalty.ltv1.52.0Partners Panel",
  "Marketing",
  "Name",
  "Notifications",
@@ -88,7 +90,7 @@
  "en",
  "enToggle language",
  "info@loyalty.lt",
- "v1.51.2",
+ "v1.52.0",
  "© 2025-2026 Loyalty.lt All rights reserved.",
  "⌘"
 ]

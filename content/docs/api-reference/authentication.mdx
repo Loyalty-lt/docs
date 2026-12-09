@@ -43,6 +43,10 @@ curl -X POST "https://api.loyalty.lt/lt/shop/validate-credentials" \
 A credential can also be restricted to specific IP addresses. Calls from anywhere else
 return `403`.
 
+A credential belongs to one brand of the partner. The answer to `validate-credentials`
+names it in `partner_brand`, and `partner_name` is that brand's name. A company with
+several brands creates a key in each. See [Brands](/docs/api-reference/brands).
+
 ## QR login
 
 QR login signs a customer in on a screen with no keyboard — a POS terminal or a checkout

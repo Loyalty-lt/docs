@@ -12,7 +12,9 @@ finding nothing 99% of the time, and still being a minute late on the 1%.
 A webhook flips that around: you give us an HTTPS URL, we POST to it the moment
 something happens. No polling loop, no lag, no rate limit to budget for.
 
-Webhooks are configured per partner, in the Partners Portal or over the partner API.
+Webhooks are configured per brand, in the Partners Portal or over the partner API. A
+partner with one brand has nothing to choose; one with several adds a webhook in each
+brand it wants to hear from. See [Brands](/docs/api-reference/brands).
 They are outbound only — nothing here changes how you call the Shop API.
 
 ## Events
@@ -45,6 +47,7 @@ Every delivery has the same shape, so you write one parser and switch on `event`
     "user_id": 4412,
     "loyalty_card_id": 8891,
     "shop_id": 31,
+    "partner_brand_id": 1009,
     "amount": 24.9,
     "currency": "EUR",
     "type": "purchase",
@@ -55,7 +58,8 @@ Every delivery has the same shape, so you write one parser and switch on `event`
 }
 ```
 
-Only `data` differs between events. `id` is the delivery id — the same value as the
+Only `data` differs between events. `partner_brand_id` is the brand the webhook belongs
+to. `id` is the delivery id — the same value as the
 `X-Loyalty-Delivery` header, and the key you should deduplicate on (see
 [Retries](#retries-and-failures)).
 

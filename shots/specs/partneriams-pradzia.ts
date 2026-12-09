@@ -25,22 +25,18 @@ const shots: Shot[] = [
     { n: 4, target: 'starts=Išduota taškų', closest: 'div.grid', label: 'Skaičiai', text: 'klientai, kortelės, taškai, pirkimai.' },
     { n: 5, target: 'text=Statistika ir grafikai', label: 'Grafikai', text: 'kaip keitėsi per metus.' },
   ]),
-  P('skydelis-meniu', '/shops', 'text=Demo salonas – Centras', 'Portalo meniu kairėje: paieška, skiltys, pagalba, kalba ir pranešimai.', [
+  P('skydelis-meniu', '/shops', 'text=Demo salonas – Centras', 'Portalo meniu kairėje: paieška, dabartinis prekės ženklas, skiltys, pagalba, kalba ir pranešimai.', [
     { n: 1, target: 'a[aria-label="Pagalba"]', label: 'Pagalba', text: 'vadovo puslapis apie šį ekraną.' },
     { n: 2, target: 'starts=Ieškoti ⌘K', nth: 1, label: 'Ieškoti', text: 'klientai, pirkimai, puslapiai.' },
-    { n: 3, target: 'text=Lojalumo programa', label: 'Skiltys', text: 'programa, klientai, marketingas, administravimas.' },
+    { n: 3, target: 'text=Dabartinis prekės ženklas', label: 'Dabartinis prekės ženklas', text: 'kurio prekės ženklo duomenis tvarkote.' },
+    { n: 4, target: 'text=Lojalumo programa', label: 'Skiltys', text: 'programa, klientai, marketingas, administravimas.' },
   ], { clip: 'viewport' }),
   P('imone-duomenys', '/business', '[id=legal_name]', 'Įmonės informacijos puslapis: pavadinimai, kodai, adresas, kontaktai.', [
-    { n: 1, target: 'main [role=tablist]', label: 'Skirtukai', text: 'duomenys, bankas, prekės ženklas.' },
-    { n: 2, target: '[id=name]', label: 'Rodomas pavadinimas', text: 'jį mato klientai.' },
+    { n: 1, target: 'main [role=tablist]', label: 'Skirtukai', text: 'įmonės duomenys ir bankas.' },
+    { n: 2, target: '[id=name]', label: 'Paskyros pavadinimas', text: 'taip paskyra vadinama portale.' },
     { n: 3, target: '[id=legal_name]', label: 'Juridinis pavadinimas', text: 'rašomas sąskaitose.' },
     { n: 4, target: '[id=billing_email]', label: 'Sąskaitų el. paštas', text: 'kam siunčiame sąskaitas.' },
   ]),
-  P('imone-zenklas', '/business', '[id=legal_name]', 'Prekės ženklo skirtukas: logotipas, spalvos ir peržiūra.', [
-    { n: 1, target: 'text=Įkelti logotipą', nth: 1, label: 'Įkelti logotipą', text: 'PNG, JPG ar GIF, iki 2 MB.' },
-    { n: 2, target: 'label=Pagrindinė spalva', to: 'label=Papildoma spalva', label: 'Spalvos', text: 'naudojamos programėlėje.' },
-    { n: 3, target: 'text=Prekės ženklo peržiūra', label: 'Prekės ženklo peržiūra', text: 'kaip spalvos atrodys.' },
-  ], { setup: [{ click: 'main [role=tab]:nth-child(3)' }, { wait: 'text=Prekės ženklo peržiūra' }] }),
   P('darbuotojai-sarasas', '/staff', 'text=Tomas Demas', 'Darbuotojų sąrašas: rolė, pareigos, paskutinis prisijungimas, kasos PIN ir veiksmai.', [
     { n: 1, target: 'main >> text=Pridėti darbuotoją', label: 'Pridėti darbuotoją', text: 'naujas žmogus.' },
     { n: 2, target: 'text=A4 QR lapas', label: 'A4 QR lapas', text: 'pažymėtų darbuotojų kodai spausdinimui.' },
@@ -53,6 +49,11 @@ const shots: Shot[] = [
     { n: 3, target: 'text=Reikalinga NFC kortelė', label: 'Reikalinga NFC kortelė', text: 'jei jungsis pridėdamas kortelę.' },
     { n: 4, target: 'main >> text=Sukurti', nth: 1, label: 'Sukurti', text: 'išsaugo darbuotoją.' },
   ]),
+  P('darbuotojai-zenklai', '/staff/add', '[id=position]', 'Naujo darbuotojo skirtukas „Priskirtos parduotuvės“: prekės ženklų pasirinkimas ir pažymėto prekės ženklo parduotuvės.', [
+    { n: 1, target: '[id=all_brands]', to: 'main >> text=Visi prekės ženklai', label: 'Visi prekės ženklai', text: 'išjungus pasirenkate, kuriuos prekės ženklus darbuotojas mato.' },
+    { n: 2, target: '[id=brand-1]', closest: 'div.grid', label: 'Prekės ženklai', text: 'pažymėkite, su kuriais darbuotojas dirba.' },
+    { n: 3, target: '[id=shop-1]', closest: 'div.grid', label: 'Parduotuvės', text: 'rodomos tik pažymėtų prekės ženklų parduotuvės.' },
+  ], { setup: [{ click: 'main [role=tab]:nth-child(3)' }, { wait: '[id=all_brands]' }, { click: '[id=all_brands]' }, { wait: '[id=brand-2]' }, { click: '[id=brand-1]' }, { click: '[id=all_shops_access]' }, { wait: '[id=shop-1]' }] }),
   P('darbuotojai-vienas', '/staff/3', 'text=Atstatyti PIN', 'Darbuotojo puslapis: duomenys, kasos PIN, įrenginiai ir mygtukai viršuje.', [
     { n: 1, target: 'main [role=tablist]', label: 'Skirtukai', text: 'apžvalga, teisės, parduotuvės, prisijungimai.' },
     { n: 2, target: 'text=Generuoti kortelę', label: 'Generuoti kortelę', text: 'kortelė su prisijungimo kodu.' },
