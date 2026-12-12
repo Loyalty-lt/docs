@@ -5,6 +5,8 @@
 // it marks, then draw the numbers, boxes and arrows over it on a page of its own. Fails on a target
 // that is missing, ambiguous, empty, outside the picture or covered. Every API request is answered
 // by the local API; nothing else on loyalty.lt can be reached (see gate and --host-resolver-rules).
+import { execFileSync } from 'node:child_process'
+import { createHmac, randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
@@ -25,6 +27,24 @@ const OUT = path.join(here, '../public/shots')
 const UI = path.join(here, 'ui')
 const MANIFEST = path.join(here, 'manifest.json')
 const SESSION = JSON.parse(readFileSync(path.join(here, '.session.json'), 'utf8')) as { owner: { token: string }; staffCode: string }
+// The demo online shops (shots/shops/<name>/start.sh): where each one answers and who signs in.
+// prepare: a program and its arguments, run once before the shop's first picture; the argument
+// "{lang}" is the run's language.
+type ShopSite = { base: string; admin: [string, string]; customer?: [string, string]; prepare?: string[] }
+const SHOPS_FILE = path.join(here, 'shops/shops.json')
+const SHOPS: Record<string, ShopSite> = existsSync(SHOPS_FILE) ? JSON.parse(readFileSync(SHOPS_FILE, 'utf8')) : {}
+const shopOf = (app: App) => {
+  const m = app.match(/^(woo|presta|opencart|shopify)(?:-(admin|guest))?$/)
+  return m ? { name: m[1]!, who: (m[2] ?? 'customer') as 'admin' | 'guest' | 'customer' } : null
+}
+const baseOf = (app: App) => {
+  const shop = shopOf(app)
+  if (!shop) return isTill(app) ? TILL : PORTAL
+  if (!SHOPS[shop.name]) throw new Error(`the demo shop "${shop.name}" is not in shots/shops/shops.json`)
+  return SHOPS[shop.name]!.base
+}
+// What an address of a shop needs besides itself: OpenCart's administration wants its token in every one.
+const shopTokens = new WeakMap<Page, string>()
 
 const args = process.argv.slice(2)
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1]!.split(',') : null
@@ -92,6 +112,8 @@ function english(v: string, prefix: boolean): string[] {
 function versions(target: string): string[] {
   if (LANG !== 'en') return [target]
   const own = current && EN[current.id]?.[2]?.[target]
+  // A shop's targets are selectors that hold in both languages; only an override changes one.
+  if (current && shopOf(current.app)) return [own ?? target]
   const cut = target.indexOf(' >> ')
   const scope = cut > 0 ? target.slice(0, cut) : ''
   const rest = cut > 0 ? target.slice(cut + 4) : target
@@ -182,6 +204,11 @@ async function gate(page: Page) {
     try {
       const url = new URL(req.url())
       if (url.protocol === 'data:' || url.protocol === 'blob:' || ['localhost', '127.0.0.1'].includes(url.hostname) || /(^|\.)(gstatic|googleapis)\.com$/.test(url.hostname) || url.hostname === 'cdn.loyalty.lt') return void (await req.continue())
+      // The support chat bubble the plugins put in a shop's administration: not in a still picture.
+      if (url.pathname.startsWith('/widget/')) return void (await req.abort())
+      // The Shopify app's pages are drawn with Shopify's components; its bridge to the Shopify
+      // administration would only send the page there.
+      if (url.hostname === 'cdn.shopify.com') return void (await (/app-bridge/.test(url.pathname) ? req.abort() : req.continue()))
       if (url.hostname !== 'api.loyalty.lt') {
         // A map of the real world cannot load; show a plain street drawing instead of the browser's error.
         if (req.resourceType() === 'document' && req.frame() !== page.mainFrame()) return void (await req.respond({ status: 200, contentType: 'text/html', body: MAP }))
@@ -243,6 +270,8 @@ class Contexts {
       }, SESSION.owner.token, JSON.stringify(me.data))
       if (s.brand) await page.evaluateOnNewDocument((brand: string) => localStorage.setItem('partner_brand', brand), String(s.brand))
     }
+    const shop = shopOf(s.app)
+    if (shop) await openShop(page, shop.name, shop.who, baseOf(s.app))
     this.pages.set(key, page)
     if (s.app === 'till') {
       try {
@@ -254,6 +283,65 @@ class Contexts {
       }
     }
     return page
+  }
+}
+
+// A demo shop in the run's language, with its administrator or its member signed in.
+const preparedShops = new Set<string>()
+async function openShop(page: Page, name: string, who: 'admin' | 'guest' | 'customer', base: string) {
+  const login = who === 'guest' ? undefined : SHOPS[name]![who]
+  if (who !== 'guest' && !login) throw new Error(`shots/shops/shops.json has no ${who} for "${name}"`)
+  const [program, ...args] = SHOPS[name]!.prepare ?? []
+  if (program && !preparedShops.has(name)) {
+    preparedShops.add(name)
+    execFileSync(program, args.map((a) => (a === '{lang}' ? LANG : a)), { cwd: path.join(here, '..'), stdio: 'inherit' })
+  }
+  const submit = async (fields: [string, string][], button: string) => {
+    for (const [selector, value] of fields) {
+      await page.waitForSelector(selector, { timeout: 30_000 })
+      await page.type(selector, value)
+    }
+    await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 60_000 }), page.click(button)])
+  }
+  if (name === 'woo') {
+    // The demo shop speaks the language this cookie names (shots/shops/woo/mu).
+    await page.setCookie({ name: 'shots_lang', value: LANG, url: base })
+    if (!login) return
+    await page.goto(`${base}/wp-login.php`, { waitUntil: 'domcontentloaded' })
+    await submit([['#user_login', login[0]], ['#user_pass', login[1]]], '#wp-submit')
+  }
+  if (name === 'presta' && who === 'admin') {
+    await page.goto(`${base}/admin-dev/`, { waitUntil: 'domcontentloaded', timeout: 120_000 })
+    await submit([['#email', login![0]], ['#passwd', login![1]]], '#submit_login')
+    // Every address of the back office carries this token.
+    await page.waitForSelector('a[href*="_token="]', { timeout: 60_000 })
+    shopTokens.set(page, await page.evaluate(() => new URL((document.querySelector('a[href*="_token="]') as HTMLAnchorElement).href).searchParams.get('_token') ?? ''))
+  }
+  if (name === 'presta' && who === 'customer') {
+    await page.goto(`${base}/index.php?controller=authentication`, { waitUntil: 'domcontentloaded', timeout: 120_000 })
+    await submit([['#field-email', login![0]], ['#field-password', login![1]]], '#submit-login')
+  }
+  if (name === 'shopify') {
+    // The app's pages outside Shopify: a browser, not a robot, with a session token signed with the
+    // app's own test secret (shots/shops/shopify/start.sh). `admin` holds that key and secret.
+    const shop = 'demo-salonas.myshopify.com'
+    await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36')
+    const b64 = (v: string) => Buffer.from(v).toString('base64url')
+    const now = Math.floor(Date.now() / 1000)
+    const claims = { iss: `https://${shop}/admin`, dest: `https://${shop}`, aud: login![0], sub: '1', exp: now + 7200, nbf: now - 60, iat: now - 60, jti: randomUUID(), sid: randomUUID() }
+    const signed = `${b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${b64(JSON.stringify(claims))}`
+    const token = `${signed}.${createHmac('sha256', login![1]).update(signed).digest('base64url')}`
+    shopTokens.set(page, `embedded=1&shop=${shop}&host=${b64('admin.shopify.com/store/demo-salonas')}&id_token=${token}`)
+  }
+  if (name === 'opencart' && who === 'admin') {
+    await page.goto(`${base}/admin/`, { waitUntil: 'networkidle2', timeout: 120_000 })
+    await submit([['#input-username', login![0]], ['#input-password', login![1]]], 'button[type="submit"]')
+    // Every address of the administration carries this token.
+    shopTokens.set(page, new URL(page.url()).searchParams.get('user_token') ?? '')
+  }
+  if (name === 'opencart' && who === 'customer') {
+    await page.goto(`${base}/index.php?route=account/login`, { waitUntil: 'networkidle2', timeout: 120_000 })
+    await submit([['#input-email', login![0]], ['#input-password', login![1]]], '#form-login button[type="submit"]')
   }
 }
 
@@ -415,8 +503,11 @@ async function hydrated(page: Page) {
   await page.waitForFunction(() => !document.querySelector('script[src*="/_next/"]') || Object.keys(document.querySelector('main') ?? document.body).some((k) => k.startsWith('__reactFiber')), { timeout: 60_000 })
 }
 
-async function step(page: Page, s: Step, till: boolean) {
-  if ('goto' in s) return void (await page.goto(`${till ? TILL : PORTAL}${inLang(s.goto, till)}`, { waitUntil: 'domcontentloaded' }))
+// The whole address of a place in a program.
+const addressOf = (page: Page, app: App, url: string) => `${baseOf(app)}${shopOf(app) ? url.replace('{token}', shopTokens.get(page) ?? '') : inLang(url, isTill(app))}`
+
+async function step(page: Page, s: Step, till: boolean, app: App) {
+  if ('goto' in s) return void (await page.goto(addressOf(page, app, s.goto), { waitUntil: 'domcontentloaded' }))
   if ('pause' in s) return sleep(s.pause) as Promise<void>
   if ('press' in s) {
     await page.keyboard.press(s.press as never)
@@ -489,23 +580,24 @@ const around = (a: Rect, b: Rect): Rect => {
 
 async function take(page: Page, s: Shot, browser: Browser) {
   const till = isTill(s.app)
+  const shop = !!shopOf(s.app)
   const [vw, vh] = s.viewport ?? [1440, 900]
   await viewport(page, s)
-  await page.goto(`${till ? TILL : PORTAL}${inLang(s.url, till)}`, { waitUntil: 'domcontentloaded' })
+  await page.goto(addressOf(page, s.app, s.url), { waitUntil: 'domcontentloaded' })
   if (till) {
     await semantics(page)
     if (s.app === 'till') await unlockTill(page)
     await waitFor(page, s.ready ?? (s.app === 'till' ? 'text=POS sistema' : 'starts=Įrenginys'), 1, 40_000)
     await sleep(2500)
   } else {
-    await waitFor(page, s.ready ?? 'main h1', 1, 60_000)
-    await hydrated(page)
+    await waitFor(page, s.ready ?? (shop ? 'body' : 'main h1'), 1, 60_000)
+    if (!shop) await hydrated(page)
     await page.waitForNetworkIdle({ idleTime: 600, timeout: 20_000 }).catch(() => {})
   }
-  for (const st of s.setup ?? []) await step(page, st, till)
+  for (const st of s.setup ?? []) await step(page, st, till, s.app)
   if (!till) {
     // Still pictures: no animation, no caret, no Next dev badge, no support chat bubble.
-    await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}nextjs-portal,[data-support-widget],#loyalty-support-widget{display:none!important}' })
+    await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}nextjs-portal,[data-support-widget],#loyalty-support-widget,s-app-nav{display:none!important}' })
   }
   const settle = () => page.evaluate(async () => {
     await document.fonts.ready
@@ -516,7 +608,7 @@ async function take(page: Page, s: Shot, browser: Browser) {
   })
   await settle()
   if (process.env.SHOTS_DUMP && !till) console.log(await page.evaluate(listTargets))
-  const clip = s.clip ?? (till ? 'viewport' : 'main')
+  const clip = s.clip ?? (till || shop ? 'viewport' : 'main')
   if (clip !== 'viewport' && !till) {
     // The whole page in one picture: a tall viewport, so nothing scrolls or repeats.
     const h = await page.evaluate(() => Math.ceil(Math.max(document.documentElement.scrollHeight, (document.querySelector('main')?.scrollHeight ?? 0) + 60)))

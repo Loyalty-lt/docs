@@ -20,6 +20,8 @@ In the WordPress dashboard open "Plugins → Add Plugin" and press "Upload Plugi
 
 Choose the zip file you downloaded and press "Install Now".
 
+<Shot id="woo-ikelti" />
+
 </Step>
 <Step>
 
@@ -42,15 +44,21 @@ Create an API key in the partner portal. See [API keys](/partners/api-keys).
 
 Open "Loyalty.lt → API settings". Enter the API key and the API secret, choose the environment and save.
 
+<Shot id="woo-api" />
+
 </Step>
 <Step>
 
 Open "General settings". Choose the shop and the loyalty card, then save.
 
+<Shot id="woo-parduotuve" />
+
 </Step>
 <Step>
 
 The "Overview" tab must say "Connected".
+
+<Shot id="woo-apzvalga" />
 
 </Step>
 </Steps>
@@ -62,6 +70,8 @@ A test key does not work with the live environment, and the other way round. If 
 ## Choose what the shopper sees
 
 In "General settings" you can switch every part on and off separately.
+
+<Shot id="woo-rodymas" />
 
 | Setting | What it does |
 | --- | --- |
@@ -75,14 +85,35 @@ In "General settings" you can switch every part on and off separately.
 | Stamp card | Every paid order adds a stamp. |
 | App invitation after an order | A customer without a card can get a link by text message. |
 | Floating points widget | Shows the balance in the corner of the page to a signed-in customer. |
+| SMS marketing consent checkbox at checkout | The customer can agree to get your text messages. |
 
 <Callout type="warn" title="The invitation costs money">
 Every invitation is charged as a text message.
 </Callout>
 
+## What the shopper sees
+
+On the sign-in and checkout pages the shopper sees a QR code. Scanning it in the app signs them in to the shop.
+
+<Shot id="woo-qr" />
+
+Next to a product's price the shopper sees how many points it brings. A signed-in shopper sees their points balance in the corner of the page.
+
+<Shot id="woo-preke" />
+
+In the cart and at checkout the shopper spends points and coupons.
+
+<Shot id="woo-krepselis" />
+
+On the account page the shopper sees their card, tier and stamps.
+
+<Shot id="woo-paskyra" />
+
 ## Set when points are awarded
 
 Choose three order statuses in the same tab.
+
+<Shot id="woo-busenos" />
 
 | Setting | Advice |
 | --- | --- |
@@ -92,9 +123,13 @@ Choose three order statuses in the same tab.
 
 Every order page has a "Loyalty.lt" box. It shows what was sent and how many points were awarded.
 
+<Shot id="woo-uzsakymas" />
+
 ## Export products to the app
 
 Open "Product export". Link the shop's categories to Loyalty.lt categories and run the export. The result is shown below.
+
+<Shot id="woo-eksportas" />
 
 See [Products](/partners/products).
 
@@ -104,6 +139,8 @@ See [Products](/partners/products).
 | --- | --- |
 | `[loyalty_qr_login]` | The QR sign-in or card linking. |
 | `[loyalty_points_badge id=""]` | The points badge of a product. |
+| `[loyalty_points_banner]` | The points banner of a product. |
+| `[loyalty_lt_tier]` | The name of the customer's tier. |
 
 ## If something went wrong
 

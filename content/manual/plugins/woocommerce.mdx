@@ -20,6 +20,8 @@ WordPress valdymo skydelyje atidarykite „Įskiepiai → Pridėti įskiepį“ 
 
 Pasirinkite atsisiųstą zip failą ir spauskite „Įdiegti dabar“.
 
+<Shot id="woo-ikelti" />
+
 </Step>
 <Step>
 
@@ -42,15 +44,21 @@ Partnerių portale sukurkite API raktą. Žr. [API raktai](/partners/api-keys).
 
 Atidarykite „Loyalty.lt → API nustatymai“. Įrašykite „API raktas“ ir „API slaptažodis“, pasirinkite „Aplinka“ ir išsaugokite.
 
+<Shot id="woo-api" />
+
 </Step>
 <Step>
 
 Atidarykite „Bendri nustatymai“. Pasirinkite parduotuvę ir lojalumo kortelę, tada išsaugokite.
 
+<Shot id="woo-parduotuve" />
+
 </Step>
 <Step>
 
 Skirtuke „Apžvalga“ turi būti parašyta „Prijungta“.
+
+<Shot id="woo-apzvalga" />
 
 </Step>
 </Steps>
@@ -62,6 +70,8 @@ Bandomosios aplinkos raktas neveikia su tikra aplinka ir atvirkščiai. Sumaiši
 ## Pasirinkti, kas rodoma pirkėjui
 
 Skirtuke „Bendri nustatymai“ kiekvieną dalį galite įjungti ir išjungti atskirai.
+
+<Shot id="woo-rodymas" />
 
 | Nustatymas | Ką daro |
 | --- | --- |
@@ -75,14 +85,35 @@ Skirtuke „Bendri nustatymai“ kiekvieną dalį galite įjungti ir išjungti a
 | Antspaudų kortelė | Kiekvienas apmokėtas užsakymas prideda antspaudą. |
 | Kvietimas į programėlę po užsakymo | Klientas be kortelės gali gauti nuorodą SMS žinute. |
 | Plaukiojantis taškų valdiklis | Prisijungusiam klientui rodo likutį puslapio kampe. |
+| SMS rinkodaros sutikimo varnelė atsiskaitant | Klientas gali sutikti gauti jūsų SMS žinutes. |
 
 <Callout type="warn" title="Kvietimas kainuoja">
 Kiekviena kvietimo žinutė apmokestinama kaip SMS.
 </Callout>
 
+## Ką mato pirkėjas
+
+Prisijungimo ir atsiskaitymo puslapiuose pirkėjas mato QR kodą. Nuskaitęs jį programėlėje, jis prisijungia prie parduotuvės.
+
+<Shot id="woo-qr" />
+
+Prie prekės kainos rodoma, kiek taškų pirkėjas gaus. Prisijungusiam pirkėjui puslapio kampe rodomas jo taškų likutis.
+
+<Shot id="woo-preke" />
+
+Krepšelyje ir atsiskaitydamas pirkėjas naudoja taškus ir kuponus.
+
+<Shot id="woo-krepselis" />
+
+Paskyros puslapyje pirkėjas mato savo kortelę, lygį ir antspaudus.
+
+<Shot id="woo-paskyra" />
+
 ## Nustatyti, kada skiriami taškai
 
 Tame pačiame skirtuke pasirinkite tris užsakymo būsenas.
+
+<Shot id="woo-busenos" />
 
 | Nustatymas | Patarimas |
 | --- | --- |
@@ -92,9 +123,13 @@ Tame pačiame skirtuke pasirinkite tris užsakymo būsenas.
 
 Kiekvieno užsakymo puslapyje yra langelis „Loyalty.lt“. Jame matote, kas išsiųsta ir kiek taškų skirta.
 
+<Shot id="woo-uzsakymas" />
+
 ## Eksportuoti prekes į programėlę
 
 Atidarykite „Produktų eksportas“. Susiekite parduotuvės kategorijas su Loyalty.lt kategorijomis ir paleiskite eksportą. Rezultatas rodomas žemiau.
+
+<Shot id="woo-eksportas" />
 
 Žr. [Prekės](/partners/products).
 
@@ -104,6 +139,8 @@ Atidarykite „Produktų eksportas“. Susiekite parduotuvės kategorijas su Loy
 | --- | --- |
 | `[loyalty_qr_login]` | QR prisijungimą arba kortelės susiejimą. |
 | `[loyalty_points_badge id=""]` | Prekės taškų ženkliuką. |
+| `[loyalty_points_banner]` | Prekės taškų juostą. |
+| `[loyalty_lt_tier]` | Kliento lygio pavadinimą. |
 
 ## Jei kas nors nepavyko
 

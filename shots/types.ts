@@ -5,7 +5,11 @@
 
 // portal: partners.loyalty.lt, signed in as the demo owner; guest: the portal, not signed in;
 // till: the staff app, signed in as a cashier; till-out: the staff app's sign-in screens.
-export type App = 'portal' | 'guest' | 'till' | 'till-out'
+// A demo online shop with the Loyalty.lt plugin (the plugin pages; shots/shops): `woo-admin` is the
+// shop's administration, `woo` the shop as a signed-in member sees it, `woo-guest` as a visitor.
+// Their targets are CSS selectors: the same picture is taken in Lithuanian and in English.
+export type Shop = 'woo' | 'presta' | 'opencart' | 'shopify'
+export type App = 'portal' | 'guest' | 'till' | 'till-out' | Shop | `${Shop}-admin` | `${Shop}-guest`
 
 // A target: a CSS selector (portal only), text=Exact visible text (a button, tab, heading, label…),
 // starts=Beginning of the text, or label=Field label (the whole field: its label, control and hint).

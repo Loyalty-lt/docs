@@ -1,0 +1,202 @@
+import type { Shot } from '../types.ts'
+
+// The demo salon's WooCommerce shop (shots/shops/woo): the plugin connected with the demo key, a
+// member (Simona) with two orders. Targets are selectors, so the English run needs no translation.
+const page = '/wp-admin/admin.php?page=loyalty-lt-setting'
+const field = '.loyalty-lt-field'
+const shopPanel = '.loyalty-lt-panel:has(#loyalty_shop_id)'
+const showPanel = '.loyalty-lt-panel:has(input[name="loyalty_enable_plugin"])'
+const toggle = (name: string) => `.loyalty-lt-switch:has(input[name="${name}"])`
+const statuses = (event: string) => `.loyalty-lt-checks:has(input[name="loyalty_${event}_statuses[]"])`
+
+const shots: Shot[] = [
+  {
+    id: 'woo-ikelti',
+    app: 'woo-admin',
+    url: '/wp-admin/plugin-install.php',
+    ready: '.upload-view-toggle',
+    alt: 'WordPress puslapis „Pridėti įskiepius“: mygtukas „Įkelti įskiepį“, failo pasirinkimas ir „Įdiegti dabar“.',
+    setup: [{ click: '.upload-view-toggle' }, { wait: '.upload-plugin .wp-upload-form' }],
+    clip: '.wrap .wp-heading-inline',
+    clipTo: '.upload-plugin',
+    pad: 10,
+    marks: [
+      { n: 1, target: '.upload-view-toggle', label: 'Įkelti įskiepį', text: 'atidaro failo įkėlimo langelį.' },
+      { n: 2, target: '.upload-plugin input[type="file"]', label: 'Failas', text: 'pasirinkite atsisiųstą zip failą.' },
+      { n: 3, target: '#install-plugin-submit', label: 'Įdiegti dabar', text: 'įdiegia įskiepį. Po to spauskite „Aktyvuoti įskiepį“.' },
+    ],
+  },
+  {
+    id: 'woo-apzvalga',
+    app: 'woo-admin',
+    url: page,
+    ready: '.loyalty-lt-steps',
+    viewport: [1440, 990],
+    alt: 'Įskiepio skirtukas „Apžvalga“: meniu punktas „Loyalty.lt“, būsena „Prijungta“, paruošimo žingsniai, ryšio duomenys ir taškų kaupimo taisyklė.',
+    marks: [
+      { n: 1, target: '#toplevel_page_loyalty-lt-setting > a', label: 'Loyalty.lt', text: 'įskiepio nustatymai WordPress meniu.' },
+      { n: 2, target: '.loyalty-lt-tabs', label: 'Skirtukai', text: 'apžvalga, API nustatymai, bendri nustatymai ir produktų eksportas.' },
+      { n: 3, target: '.loyalty-lt-admin__header .loyalty-lt-pill', label: 'Prijungta', text: 'parduotuvė susieta su Loyalty.lt.' },
+      { n: 4, target: '.loyalty-lt-panel', nth: 1, label: 'Paruošimas', text: 'ką jau padarėte ir kas dar liko.' },
+      { n: 5, target: '.loyalty-lt-panel', nth: 2, label: 'Ryšys', text: 'partneris, parduotuvė ir kortelė, su kuriais dirba įskiepis.' },
+      { n: 6, target: '.loyalty-lt-panel', nth: 3, label: 'Kaip kaupiami taškai', text: 'taisyklė iš partnerių portalo ir aktyvi antspaudų kortelė.' },
+    ],
+  },
+  {
+    id: 'woo-api',
+    app: 'woo-admin',
+    url: `${page}&tab=api_settings`,
+    ready: '#loyalty_api_key',
+    alt: 'Skirtukas „API nustatymai“: jungiklis „Integracija įjungta“, laukai „API raktas“ ir „API slaptažodis“, aplinka ir mygtukas „Išsaugoti ir patikrinti“.',
+    clip: '.loyalty-lt-tabs',
+    clipTo: '.loyalty-lt-panel',
+    pad: 20,
+    marks: [
+      { n: 1, target: '.loyalty-lt-tabs a[aria-current="page"]', label: 'API nustatymai', text: 'prisijungimo prie Loyalty.lt duomenys.' },
+      { n: 2, target: toggle('loyalty_api_enabled'), label: 'Integracija įjungta', text: 'išjungus parduotuvė su Loyalty.lt nebendrauja.' },
+      { n: 3, target: '#loyalty_api_key', closest: field, label: 'API raktas', text: 'raktas iš partnerių portalo.' },
+      { n: 4, target: '#loyalty_api_secret', closest: field, label: 'API slaptažodis', text: 'rodomas tik kuriant raktą. Išsaugotas čia nebematomas.' },
+      { n: 5, target: '#loyalty_environment', closest: field, label: 'Aplinka', text: 'gyva arba bandomoji – ta, kuriai sukurtas raktas.' },
+      { n: 6, target: '.loyalty-lt-panel button[type="submit"]', label: 'Išsaugoti ir patikrinti', text: 'įskiepis iškart patikrina raktą.' },
+      { n: 7, target: '.loyalty-lt-panel .loyalty-lt-notice', label: 'Prijungta kaip…', text: 'raktas priimtas; rodomas jūsų prekės ženklas.' },
+    ],
+  },
+  {
+    id: 'woo-parduotuve',
+    app: 'woo-admin',
+    url: `${page}&tab=general-setting`,
+    ready: '#loyalty_shop_id',
+    alt: 'Skirtuko „Bendri nustatymai“ dalis „Parduotuvė ir kortelė“: pasirinkta parduotuvė, lojalumo kortelė ir jos taisyklės.',
+    clip: shopPanel,
+    pad: 20,
+    marks: [
+      { n: 1, target: '#loyalty_shop_id', closest: field, label: 'Parduotuvė', text: 'jos vardu registruojami užsakymai.' },
+      { n: 2, target: '#loyalty_card_id', closest: field, label: 'Lojalumo kortelė', text: 'joje klientai kaupia taškus.' },
+      { n: 3, target: `${shopPanel} .loyalty-lt-facts`, label: 'Kaupimas ir panaudojimas', text: 'taisyklės iš partnerių portalo. Čia jos tik rodomos.' },
+      { n: 4, target: `${shopPanel} button[type="submit"]`, label: 'Išsaugoti ir atnaujinti taisykles', text: 'išsaugo pasirinkimą ir parsiunčia naujausias taisykles.' },
+    ],
+  },
+  {
+    id: 'woo-rodymas',
+    app: 'woo-admin',
+    url: `${page}&tab=general-setting`,
+    ready: '#loyalty_shop_id',
+    alt: 'Skirtuko „Bendri nustatymai“ dalis „Kas rodoma parduotuvėje“: jungikliai kiekvienai Loyalty.lt daliai.',
+    clip: `${showPanel} h2:first-of-type`,
+    clipTo: toggle('loyalty_enable_sms_consent'),
+    pad: 44,
+    marks: [
+      { n: 1, target: toggle('loyalty_enable_plugin'), label: 'Rodyti Loyalty.lt parduotuvėje', text: 'pagrindinis jungiklis. Išjungus klientai nieko nemato.' },
+      { n: 2, target: toggle('loyalty_qr_login'), to: toggle('loyalty_enable_widget'), label: 'Atskiros dalys', text: 'kiekvieną galite įjungti ir išjungti atskirai.' },
+      { n: 3, target: toggle('loyalty_enable_sms_consent'), label: 'SMS rinkodaros sutikimo varnelė atsiskaitant', text: 'klientas gali sutikti gauti jūsų SMS žinutes.' },
+    ],
+  },
+  {
+    id: 'woo-busenos',
+    app: 'woo-admin',
+    url: `${page}&tab=general-setting`,
+    ready: '#loyalty_shop_id',
+    alt: 'Skirtuko „Bendri nustatymai“ dalis „Užsakymų būsenos“: kada taškai skiriami, atšaukiami ir grąžinami.',
+    clip: `${showPanel} h2:last-of-type`,
+    clipTo: `${showPanel} button[type="submit"]`,
+    pad: 20,
+    marks: [
+      { n: 1, target: statuses('award'), label: 'Taškai skiriami, kai užsakymas tampa', text: 'paprastai – „Įvykdytas“.' },
+      { n: 2, target: statuses('cancel'), label: 'Atšaukimas, kai užsakymas tampa', text: 'skirti taškai atimami, panaudoti grąžinami.' },
+      { n: 3, target: statuses('refund'), label: 'Grąžinimas, kai užsakymas tampa', text: 'taškai atimami pagal grąžintą sumą.' },
+      { n: 4, target: `${showPanel} button[type="submit"]`, label: 'Išsaugoti', text: 'išsaugo jungiklius ir būsenas.' },
+    ],
+  },
+  {
+    id: 'woo-uzsakymas',
+    app: 'woo-admin',
+    url: '/wp-admin/post.php?post=16&action=edit',
+    ready: '#loyalty-lt-order .loyalty-lt-pill',
+    alt: 'WooCommerce užsakymo puslapis su langeliu „Loyalty.lt“ dešinėje: būsena „Užregistruota“, klientas, skirti taškai ir antspaudas.',
+    clip: '#order_data',
+    clipTo: '#loyalty-lt-order',
+    pad: 8,
+    marks: [
+      { n: 1, target: '#order_status', closest: 'p', label: 'Statusas', text: 'pasiekus pasirinktą būseną, taškai skiriami.' },
+      { n: 2, target: '#loyalty-lt-order .loyalty-lt-pill', label: 'Būsena', text: 'ar pirkimas užregistruotas Loyalty.lt.' },
+      { n: 3, target: '#loyalty-lt-order .loyalty-lt-facts', nth: 1, label: 'Klientas', text: 'ar paskyra susieta su Loyalty.lt ir kortelės numeris.' },
+      { n: 4, target: '#loyalty-lt-order .loyalty-lt-facts', nth: 2, label: 'Taškai', text: 'kiek taškų skirta ir ar pridėtas antspaudas.' },
+      { n: 5, target: '#loyalty-lt-order .loyalty-lt-facts', nth: 3, label: 'Įrašas Loyalty.lt', text: 'kada pirkimas išsiųstas.' },
+    ],
+  },
+  {
+    id: 'woo-eksportas',
+    app: 'woo-admin',
+    url: `${page}&tab=products-export`,
+    ready: '.loyalty-lt-table',
+    alt: 'Skirtukas „Produktų eksportas“: kiek prekių jau yra Loyalty.lt, automatinis eksportas, kategorijų susiejimo lentelė ir mygtukas „Eksportuoti dabar“.',
+    clip: '.loyalty-lt-stats',
+    clipTo: '.loyalty-lt-panel',
+    pad: 20,
+    marks: [
+      { n: 1, target: '.loyalty-lt-stats', label: 'Prekės Loyalty.lt', text: 'kiek prekių jau rodoma programėlėje.' },
+      { n: 2, target: toggle('export_enabled'), label: 'Eksportuoti automatiškai', text: 'prekės atnaujinamos pačios pasirinktu dažnumu.' },
+      { n: 3, target: '#export_frequency', closest: field, label: 'Dažnumas', text: 'kaip dažnai vyksta automatinis eksportas.' },
+      { n: 4, target: '.loyalty-lt-table', label: 'Kategorijos', text: 'kiekvienai parduotuvės kategorijai parinkite Loyalty.lt kategoriją.' },
+      { n: 5, target: '.loyalty-lt-actions button:not([name])', label: 'Išsaugoti', text: 'išsaugo susiejimą.' },
+      { n: 6, target: 'button[name="loyalty_lt_trigger_export"]', label: 'Eksportuoti dabar', text: 'paleidžia eksportą iškart.' },
+    ],
+  },
+  {
+    id: 'woo-preke',
+    app: 'woo',
+    url: '/?p=10',
+    ready: '.summary .loyalty-lt-badge',
+    viewport: [1440, 780],
+    alt: 'Prekės puslapis parduotuvėje: prie kainos ženkliukas „+12 taškų“, apačioje dešinėje kliento taškų likutis.',
+    marks: [
+      { n: 1, target: '.summary .loyalty-lt-badge', label: 'Taškų ženkliukas', text: 'kiek taškų klientas gaus už prekę.' },
+      { n: 2, target: '.loyalty-lt-widget', label: 'Taškų valdiklis', text: 'prisijungusio kliento likutis puslapio kampe.' },
+    ],
+  },
+  {
+    id: 'woo-krepselis',
+    app: 'woo',
+    url: '/?shots_cart=DS-101,DS-103',
+    ready: '.loyalty-lt-box__balance',
+    alt: 'Loyalty.lt langelis krepšelyje: kliento taškų likutis, laukas taškams panaudoti ir laukas kupono kodui.',
+    clip: '.loyalty-lt-box',
+    pad: 24,
+    marks: [
+      { n: 1, target: '.loyalty-lt-box__balance', label: 'Likutis', text: 'kiek taškų klientas turi.' },
+      { n: 2, target: '.loyalty-lt-box .loyalty-lt-row', nth: 1, label: 'Panaudoti taškus', text: 'klientas įrašo, kiek taškų panaudoti šiam krepšeliui.' },
+      { n: 3, target: '.loyalty-lt-coupons', label: 'Loyalty.lt kupono kodas', text: 'kuponas iš programėlės.' },
+    ],
+  },
+  {
+    id: 'woo-qr',
+    app: 'woo-guest',
+    url: '/my-account/',
+    ready: '.loyalty-lt-qr__code canvas, .loyalty-lt-qr__code img, .loyalty-lt-qr__code svg',
+    alt: 'Loyalty.lt langelis prisijungimo puslapyje: QR kodas, kodas įvedimui ranka ir nuorodos į programėlę.',
+    clip: '.loyalty-lt-qr',
+    pad: 24,
+    marks: [
+      { n: 1, target: '.loyalty-lt-qr__code', label: 'QR kodas', text: 'klientas nuskaito jį Loyalty.lt programėlėje ir patvirtina.' },
+      { n: 2, target: '.loyalty-lt-qr__manual', label: 'Kodas įvedimui ranka', text: 'jei nuskaityti nepavyksta.' },
+      { n: 3, target: '.loyalty-lt-qr__get', label: 'App Store ir Google Play', text: 'tiems, kas programėlės dar neturi.' },
+    ],
+  },
+  {
+    id: 'woo-paskyra',
+    app: 'woo',
+    url: '/my-account/',
+    ready: '.loyalty-lt-hero__balance',
+    alt: 'Loyalty.lt kortelė kliento paskyroje: taškų likutis, lygis, kelias iki kito lygio ir antspaudų kortelė.',
+    clip: '.loyalty-lt-account',
+    pad: 24,
+    marks: [
+      { n: 1, target: '.loyalty-lt-hero__balance', label: 'Taškai', text: 'kliento likutis, po juo – kortelės numeris.' },
+      { n: 2, target: '.loyalty-lt-hero__tier', label: 'Lygis', text: 'dabartinis kliento lygis.' },
+      { n: 3, target: '.loyalty-lt-progress', closest: '.loyalty-lt-card', label: 'Kitas lygis', text: 'kiek liko iki kito lygio.' },
+      { n: 4, target: '.loyalty-lt-stamps', closest: '.loyalty-lt-card', label: 'Antspaudų kortelė', text: 'kiek antspaudų jau surinkta.' },
+    ],
+  },
+]
+
+export default shots

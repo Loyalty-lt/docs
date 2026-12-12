@@ -168,6 +168,96 @@ const en: Record<string, En> = {
   'pasiulymai-sarasas': ['The product promotions list: prices, availability, status, dates and actions.', [['Create Offer', 'for one product.'], ['Category promotion', 'many products at once.'], ['Price', 'promotional, usual and the discount.'], ['Dates', 'when the promotion is valid.']]],
   'pasiulymai-nauja': ['The promotion form: product, price, discounted price, availability, validity and shops.', [['Product', 'which product.'], ['Price', 'the usual price.'], ['Discount', 'the discounted price or a percentage.'], ['Validity', 'from when until when.'], ['Create Offer', 'saves it.']]],
   'pasiulymai-kategorijai': ['The category promotion form: scope, category, discount and validity.', [['Apply to', 'a category or the whole catalogue.'], ['Category', 'its subcategories too.'], ['Discount, %', 'the same for all products.'], ['Validity', 'empty – from now until you turn it off.']]],
+  // ---------------------------------------------------------------- online shops: WooCommerce
+  'woo-ikelti': ['The WordPress “Add Plugins” page: the “Upload Plugin” button, the file chooser and “Install Now”.', [
+    ['Upload Plugin', 'opens the upload box.'], ['File', 'choose the zip file you downloaded.'], ['Install Now', 'installs the plugin. Then press “Activate Plugin”.']]],
+  'woo-apzvalga': ['The plugin\'s “Overview” tab: the “Loyalty.lt” menu item, the “Connected” status, the setup steps, the connection and the earning rule.', [
+    ['Loyalty.lt', 'the plugin\'s settings in the WordPress menu.'], ['Tabs', 'overview, API settings, general settings and product export.'], ['Connected', 'the shop is linked to Loyalty.lt.'],
+    ['Setup', 'what is done and what is left.'], ['Connection', 'the partner, shop and card the plugin works with.'], ['How points are earned', 'the rule from the partner portal and the active stamp card.']]],
+  'woo-api': ['The “API settings” tab: the “Integration enabled” switch, the “API key” and “API secret” fields, the environment and the “Save and verify” button.', [
+    ['API settings', 'how the shop signs in to Loyalty.lt.'], ['Integration enabled', 'turned off, the shop does not talk to Loyalty.lt.'], ['API key', 'the key from the partner portal.'],
+    ['API secret', 'shown only when the key is created. Once saved, it is not shown here.'], ['Environment', 'live or test – the one the key was created for.'], ['Save and verify', 'the plugin checks the key at once.'],
+    ['Connected as…', 'the key is accepted; your brand is shown.']]],
+  'woo-parduotuve': ['The “Shop and card” part of the “General settings” tab: the shop, the loyalty card and its rules.', [
+    ['Shop', 'orders are recorded in its name.'], ['Loyalty card', 'customers earn points on it.'], ['Earning and redemption', 'the rules from the partner portal. Here they are only shown.'], ['Save and refresh rules', 'saves the choice and fetches the latest rules.']]],
+  'woo-rodymas': ['The “What the store shows” part of the “General settings” tab: a switch for every Loyalty.lt part.', [
+    ['Show Loyalty.lt in the store', 'the main switch. Turned off, customers see nothing.'], ['The parts', 'each can be turned on and off on its own.'], ['SMS marketing consent checkbox at checkout', 'the customer can agree to get your SMS messages.']]],
+  'woo-busenos': ['The “Order statuses” part of the “General settings” tab: when points are awarded, cancelled and refunded.', [
+    ['Points are awarded when the order becomes', 'usually “Completed”.'], ['Cancellation when the order becomes', 'awarded points are taken back, spent ones returned.'], ['Refund when the order becomes', 'points are taken back by the refunded amount.'], ['Save', 'saves the switches and the statuses.']]],
+  'woo-uzsakymas': ['A WooCommerce order page with the “Loyalty.lt” box on the right: the “Recorded” status, the customer, the points awarded and the stamp.', [
+    ['Status', 'when the order reaches the chosen status, points are awarded.'], ['State', 'whether the purchase is recorded in Loyalty.lt.'], ['Customer', 'whether the account is linked to Loyalty.lt, and the card number.'],
+    ['Points', 'how many points were awarded and whether a stamp was added.'], ['Loyalty.lt record', 'when the purchase was sent.']]],
+  'woo-eksportas': ['The “Product export” tab: how many products are in Loyalty.lt already, automatic export, the category table and the “Export now” button.', [
+    ['Products in Loyalty.lt', 'how many products the app already shows.'], ['Export automatically', 'products update by themselves at the chosen frequency.'], ['Frequency', 'how often the automatic export runs.'],
+    ['Categories', 'choose a Loyalty.lt category for each shop category.'], ['Save', 'saves the mapping.'], ['Export now', 'starts the export at once.']]],
+  'woo-preke': ['A product page in the shop: a “+12 points” badge next to the price, the customer\'s points balance in the bottom right.', [
+    ['Points badge', 'how many points the customer gets for the product.'], ['Points widget', 'the signed-in customer\'s balance in the corner of the page.']]],
+  'woo-krepselis': ['The Loyalty.lt box in the cart: the customer\'s points balance, a field to spend points and a field for a coupon code.', [
+    ['Balance', 'how many points the customer has.'], ['Use points', 'the customer types how many points to spend on this cart.'], ['Loyalty.lt coupon code', 'a coupon from the app.']]],
+  'woo-qr': ['The Loyalty.lt box on the sign-in page: a QR code, a code to type by hand and links to the app.', [
+    ['QR code', 'the customer scans it in the Loyalty.lt app and confirms.'], ['Code for manual entry', 'when scanning does not work.'], ['App Store and Google Play', 'for those who do not have the app yet.']]],
+  'woo-paskyra': ['The Loyalty.lt card in the customer\'s account: the points balance, the tier, the way to the next tier and the stamp card.', [
+    ['Points', 'the customer\'s balance, the card number under it.'], ['Tier', 'the customer\'s tier now.'], ['Next tier', 'how far the next tier is.'], ['Stamp card', 'how many stamps are collected.']]],
+  // ---------------------------------------------------------------- online shops: PrestaShop
+  'presta-ikelti': ['The PrestaShop “Module manager” page: the “Modules → Module Manager” menu and the “Upload a module” button in the top right.', [
+    ['Module Manager', 'in the “Modules” menu.'], ['Upload a module', 'opens the window where you choose the zip file you downloaded.']]],
+  'presta-apzvalga': ['The module\'s “Overview” tab: the “Connected” status, the steps to get ready, the connection, the earning rule and the cron address.', [
+    ['Tabs', 'overview, API settings, general settings and product export.'], ['Connected', 'the shop is linked to Loyalty.lt.'], ['Getting ready', 'what is done and what is left.'],
+    ['Connection', 'the partner, shop and card the module works with.'], ['How points are earned', 'the rule from the partner portal and the active stamp card.'], ['Cron address', 'so that the export and waiting orders are handled by themselves.']]],
+  'presta-api': ['The “API settings” tab: the “Integration is on” switch, the “API key” and “API secret” fields, the environment and the “Save and check” button.', [
+    ['API settings', 'how the shop signs in to Loyalty.lt.'], ['Integration is on', 'turned off, the shop does not talk to Loyalty.lt.'], ['API key', 'the key from the partner portal.'],
+    ['API secret', 'shown only when the key is created. Once saved, it is not shown here.'], ['Environment', 'live or test – the one the key was created for.'], ['Save and check', 'the module checks the key at once.']]],
+  'presta-parduotuve': ['The “Shop and card” part of the “General settings” tab: the shop, the loyalty card and its rules.', [
+    ['Shop', 'orders are recorded in its name.'], ['Loyalty card', 'customers earn points on it.'], ['Earning and redemption', 'the rules from the partner portal. Here they are only shown.'], ['Save and refresh the rules', 'saves the choice and fetches the latest rules.']]],
+  'presta-rodymas': ['The “What is shown in the shop” part of the “General settings” tab: a switch for every Loyalty.lt part.', [
+    ['Loyalty.lt in the shop', 'the main switch. Turned off, customers see nothing.'], ['The parts', 'each can be turned on and off on its own.'], ['SMS marketing consent checkbox at checkout', 'the customer can agree to get your SMS messages.']]],
+  'presta-busenos': ['The “Order statuses” part of the “General settings” tab: when points are awarded, cancelled and refunded.', [
+    ['Points are awarded', 'usually when the order is delivered.'], ['Points are cancelled', 'awarded points are taken back, spent ones returned.'], ['Points are refunded', 'points are taken back by the refunded amount.'], ['Save', 'saves the switches and the statuses.']]],
+  'presta-uzsakymas': ['The “Loyalty.lt” panel on a PrestaShop order page: the “Registered” status, the customer, the points awarded and the stamp.', [
+    ['State', 'whether the purchase is recorded in Loyalty.lt.'], ['Customer', 'whether the account is linked to Loyalty.lt, and the card number.'], ['Points', 'how many points were awarded and whether a stamp was added.'], ['Record in Loyalty.lt', 'when the purchase was sent.']]],
+  'presta-eksportas': ['The “Product export” tab: how many products are in Loyalty.lt already, automatic export, the category table and the “Export now” button.', [
+    ['Products in Loyalty.lt', 'how many products the app already shows.'], ['Export automatically', 'products update by themselves at the chosen frequency.'], ['Categories', 'choose a Loyalty.lt category for each shop category.'], ['Save', 'saves the mapping.'], ['Export now', 'starts the export at once.']]],
+  'presta-krepselis': ['The Loyalty.lt box in the PrestaShop cart: the customer\'s points balance, a field to spend points and a field for a coupon code.', [
+    ['Balance', 'how many points the customer has.'], ['Use points', 'the customer types how many points to spend on this cart.'], ['Loyalty.lt coupon code', 'a coupon from the app.']]],
+  'presta-qr': ['The Loyalty.lt box on the PrestaShop sign-in page: a QR code, a code to enter by hand and links to the app.', [
+    ['QR code', 'the customer scans it in the Loyalty.lt app and confirms.'], ['Code to enter by hand', 'when scanning does not work.'], ['App Store and Google Play', 'for those who do not have the app yet.']]],
+  // ---------------------------------------------------------------- online shops: OpenCart
+  'opencart-ikelti': ['The OpenCart “Extension Installer” page: the “Extensions” menu, the upload button in the top right and the uploaded “Loyalty.lt” extension in the list.', [
+    ['Extensions', 'the menu. In it – “Installer” and “Extensions”.'], ['Upload button', 'choose the file you downloaded.'], ['Loyalty.lt', 'the uploaded extension. The green button installs it; once installed, it turns orange.']]],
+  'opencart-moduliai': ['The “Loyalty.lt” row of the OpenCart module list, with the edit and uninstall buttons.', [
+    ['Loyalty.lt', 'the extension in the list of modules.'], ['Edit button', 'opens the extension\'s settings.'], ['Uninstall button', 'until the extension is installed, a green install button is here.']]],
+  'opencart-apzvalga': ['The extension\'s “Overview” tab: the steps to get ready and a table with the connection, shop, card and rules.', [
+    ['Tabs', 'overview, API settings, general settings and product export.'], ['Getting ready', 'what is done and what is left.'], ['Connection', 'must say “Connected”.'], ['What the extension works with', 'the partner, shop, card and its rules.']]],
+  'opencart-api': ['The “API settings” tab: the integration switch, the “API key” and “API secret” fields, the environment and the “Save and check” button.', [
+    ['API settings', 'how the shop signs in to Loyalty.lt.'], ['Integration', 'turned off, the shop does not talk to Loyalty.lt.'], ['API key', 'the key from the partner portal.'],
+    ['API secret', 'shown only when the key is created. Once saved, it is not shown here.'], ['Environment', 'live or test – the one the key was created for.'], ['Save and check', 'the extension checks the key at once.']]],
+  'opencart-parduotuve': ['The “Shop and card” part of the “General settings” tab: the shop and the loyalty card.', [
+    ['Shop', 'orders are recorded in its name.'], ['Loyalty card', 'customers earn points on it.'], ['Save and refresh the rules', 'saves the choice and fetches the latest rules.']]],
+  'opencart-rodymas': ['The “What is shown in the shop” part of the “General settings” tab: a switch for every Loyalty.lt part.', [
+    ['Loyalty.lt in the shop', 'the main switch. Turned off, customers see nothing.'], ['The parts', 'from QR sign-in to the SMS consent – each can be turned on and off on its own.']]],
+  'opencart-busenos': ['The “Order statuses” part of the “General settings” tab: when points are awarded, cancelled and refunded.', [
+    ['Points are awarded', 'with nothing chosen – when the order is complete.'], ['Points are cancelled', 'awarded points are taken back, spent ones returned.'], ['Points are refunded', 'points are taken back by the refunded amount.'], ['Save', 'saves the switches and the statuses.']]],
+  'opencart-uzsakymas': ['The “Loyalty.lt” panel at the bottom of an OpenCart order page: the record is registered, the customer linked, points awarded and a stamp added.', [
+    ['Record in Loyalty.lt', 'whether the purchase is recorded.'], ['Customer and card', 'whether the customer is linked to Loyalty.lt.'], ['Awarded and stamp', 'how many points were awarded and whether a stamp was added.'], ['Sent', 'when the purchase was sent and under which number.']]],
+  'opencart-eksportas': ['The “Product export” tab: automatic export, the category mapping and the “Export now” button.', [
+    ['Export automatically', 'products update by themselves at the chosen frequency.'], ['How often', 'how often the automatic export runs.'], ['Categories', 'choose a Loyalty.lt category for each shop category.'], ['Export now', 'starts the export at once.']]],
+  'opencart-krepselis': ['The Loyalty.lt box in the OpenCart cart: the customer\'s points balance, a field to spend points and a field for a coupon code.', [
+    ['Balance', 'how many points the customer has.'], ['Use points', 'the customer types how many points to spend on this cart.'], ['Loyalty.lt coupon code', 'a coupon from the app.']]],
+  'opencart-qr': ['The Loyalty.lt box on the OpenCart sign-in page: a QR code, a code to enter by hand and links to the app.', [
+    ['QR code', 'the customer scans it in the Loyalty.lt app and confirms.'], ['Code to enter by hand', 'when scanning does not work.'], ['App Store and Google Play', 'for those who do not have the app yet.']]],
+  // ---------------------------------------------------------------- online shops: Shopify (the app's pages are in Lithuanian)
+  'shopify-suvestine': ['The app\'s “Suvestinė” (overview) page: the connection status “Prisijungta”, links to the other pages and the rules of the chosen card.', [
+    ['Ryšio statusas', 'the connection. It must say “Prisijungta” (connected) and “Modulis įjungtas” (module on).'], ['Pasirinktos kortelės taisyklės', 'the chosen card\'s rules: earning and redemption, as set in the partner portal.'], ['Atnaujinti', 'fetches the latest rules.']]],
+  'shopify-api': ['The “API prisijungimo duomenys” part of the “Nustatymai” (settings) page: the API key, the API secret, the environment and the “Patikrinti ir išsaugoti” button.', [
+    ['API raktas', 'the API key from the partner portal.'], ['API slaptažodis', 'the API secret. It is shown only when the key is created.'], ['Aplinka', 'the environment: “Produkcija” is live, “Testavimas” is test.'],
+    ['Patikrinti ir išsaugoti', 'check and save: the app checks the key at once.'], ['Partneris', 'the key is accepted; your brand is shown.']]],
+  'shopify-parduotuve': ['The “Parduotuvė ir lojalumo kortelė” part of the “Nustatymai” page: the chosen shop and loyalty card.', [
+    ['Parduotuvė', 'the shop. Orders are recorded in its name.'], ['Lojalumo kortelė', 'the loyalty card customers earn points on.'], ['Išsaugoti ir sinchronizuoti', 'saves the choice and fetches the card\'s rules.']]],
+  'shopify-elgsena': ['The “Elgsenos nustatymai” part of the “Nustatymai” page: the “Įjungti modulį” switch, the order statuses for points and switches for the separate parts.', [
+    ['Įjungti modulį', 'the main switch. Turned off, customers see nothing and orders are not sent.'], ['Taškų suteikimo statusai', 'the order statuses at which points are awarded.'], ['Atšaukimo statusai', 'when awarded points are taken back.'],
+    ['Grąžinimo statusai', 'when points are taken back by the refunded amount.'], ['The parts', 'from QR sign-in to product upload – each can be turned on and off on its own.'], ['Išsaugoti elgsenos nustatymus', 'saves this part.']]],
+  'shopify-transakcijos': ['The app\'s “Transakcijos” (transactions) page: the shop, the card, the number of linked customers and the list of transactions.', [
+    ['Summary', 'the shop, the card, the last sync and the linked customers.'], ['Transakcijos and Klientai', 'switch between transactions and customers.'], ['The list', 'date, type, points, order, customer and status.']]],
 }
 
 export default en

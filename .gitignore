@@ -31,3 +31,4 @@ npm-debug.log*
 
 # the manual as PDFs (npm run pdf): sent to the server by deploy/publish.sh, not kept in git
 /public/pdf/
+/shots/shops/

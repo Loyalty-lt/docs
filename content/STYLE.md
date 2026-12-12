@@ -41,3 +41,5 @@ Taisyklės kiekvienam `content/manual` puslapiui. `npm test` tikrina tai, ką ga
 - Duomenys – tik išgalvoti (`shots/seed`). Prieš perfotografuojant viską: `npm run shots:seed`.
 - Žyma = skaičius + ekrano žodžiai + ką tai daro (trumpa frazė su tašku).
 - Pasikeitė ekranas – perfotografuokite ir peržiūrėkite. Skriptas krenta, jei žymimo dalyko nebėra.
+- El. parduotuvių puslapių (`content/manual/plugins`) nuotraukos daromos iš demo parduotuvių su mūsų papildiniu. Jos prijungtos prie tos pačios lokalios demo sistemos. Paleidimas: `zsh shots/shops/<woo|presta|opencart|shopify>/start.sh`, tada `npm run shots -- --only 'woo-*'`. Aplankas `shots/shops` – tik lokaliai, kaip ir `shots/seed`.
+- Papildinių ekranų žodžiai tekste – kabutėse, ne `<Ui>`. Žymų taikiniai – CSS selektoriai: ta pati nuotrauka daroma lietuviškai ir angliškai.

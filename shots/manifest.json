@@ -3343,6 +3343,572 @@
    }
   ]
  },
+ "opencart-api": {
+  "file": "opencart-api.webp",
+  "w": 1120,
+  "h": 678,
+  "alt": "Skirtukas „API nustatymai“: integracijos jungiklis, laukai „API raktas“ ir „API slaptažodis“, aplinka ir mygtukas „Išsaugoti ir patikrinti“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API nustatymai",
+    "text": "prisijungimo prie Loyalty.lt duomenys."
+   },
+   {
+    "n": 2,
+    "label": "Integracija",
+    "text": "išjungus parduotuvė su Loyalty.lt nebendrauja."
+   },
+   {
+    "n": 3,
+    "label": "API raktas",
+    "text": "raktas iš partnerių portalo."
+   },
+   {
+    "n": 4,
+    "label": "API slaptažodis",
+    "text": "rodomas tik kuriant raktą. Išsaugotas čia nebematomas."
+   },
+   {
+    "n": 5,
+    "label": "Aplinka",
+    "text": "gyva arba bandomoji – ta, kuriai sukurtas raktas."
+   },
+   {
+    "n": 6,
+    "label": "Išsaugoti ir patikrinti",
+    "text": "plėtinys iškart patikrina raktą."
+   }
+  ]
+ },
+ "opencart-api.en": {
+  "file": "opencart-api.en.webp",
+  "w": 1120,
+  "h": 678,
+  "alt": "The “API settings” tab: the integration switch, the “API key” and “API secret” fields, the environment and the “Save and check” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API settings",
+    "text": "how the shop signs in to Loyalty.lt."
+   },
+   {
+    "n": 2,
+    "label": "Integration",
+    "text": "turned off, the shop does not talk to Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "API key",
+    "text": "the key from the partner portal."
+   },
+   {
+    "n": 4,
+    "label": "API secret",
+    "text": "shown only when the key is created. Once saved, it is not shown here."
+   },
+   {
+    "n": 5,
+    "label": "Environment",
+    "text": "live or test – the one the key was created for."
+   },
+   {
+    "n": 6,
+    "label": "Save and check",
+    "text": "the extension checks the key at once."
+   }
+  ]
+ },
+ "opencart-apzvalga": {
+  "file": "opencart-apzvalga.webp",
+  "w": 1168,
+  "h": 712,
+  "alt": "Plėtinio skirtukas „Apžvalga“: paruošimo žingsniai ir lentelė su ryšiu, parduotuve, kortele ir taisyklėmis.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Skirtukai",
+    "text": "apžvalga, API nustatymai, bendri nustatymai ir produktų eksportas."
+   },
+   {
+    "n": 2,
+    "label": "Paruošimas",
+    "text": "ką jau padarėte ir kas dar liko."
+   },
+   {
+    "n": 3,
+    "label": "Ryšys",
+    "text": "turi būti parašyta „Prijungta“."
+   },
+   {
+    "n": 4,
+    "label": "Su kuo dirba plėtinys",
+    "text": "partneris, parduotuvė, kortelė ir jos taisyklės."
+   }
+  ]
+ },
+ "opencart-apzvalga.en": {
+  "file": "opencart-apzvalga.en.webp",
+  "w": 1168,
+  "h": 712,
+  "alt": "The extension's “Overview” tab: the steps to get ready and a table with the connection, shop, card and rules.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Tabs",
+    "text": "overview, API settings, general settings and product export."
+   },
+   {
+    "n": 2,
+    "label": "Getting ready",
+    "text": "what is done and what is left."
+   },
+   {
+    "n": 3,
+    "label": "Connection",
+    "text": "must say “Connected”."
+   },
+   {
+    "n": 4,
+    "label": "What the extension works with",
+    "text": "the partner, shop, card and its rules."
+   }
+  ]
+ },
+ "opencart-busenos": {
+  "file": "opencart-busenos.webp",
+  "w": 1120,
+  "h": 771,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Užsakymų būsenos“: kada taškai skiriami, atšaukiami ir grąžinami.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Taškai skiriami",
+    "text": "nieko nepasirinkus – kai užsakymas įvykdytas."
+   },
+   {
+    "n": 2,
+    "label": "Taškai atšaukiami",
+    "text": "skirti taškai atimami, panaudoti grąžinami."
+   },
+   {
+    "n": 3,
+    "label": "Taškai grąžinami",
+    "text": "taškai atimami pagal grąžintą sumą."
+   },
+   {
+    "n": 4,
+    "label": "Išsaugoti",
+    "text": "išsaugo jungiklius ir būsenas."
+   }
+  ]
+ },
+ "opencart-busenos.en": {
+  "file": "opencart-busenos.en.webp",
+  "w": 1120,
+  "h": 771,
+  "alt": "The “Order statuses” part of the “General settings” tab: when points are awarded, cancelled and refunded.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Points are awarded",
+    "text": "with nothing chosen – when the order is complete."
+   },
+   {
+    "n": 2,
+    "label": "Points are cancelled",
+    "text": "awarded points are taken back, spent ones returned."
+   },
+   {
+    "n": 3,
+    "label": "Points are refunded",
+    "text": "points are taken back by the refunded amount."
+   },
+   {
+    "n": 4,
+    "label": "Save",
+    "text": "saves the switches and the statuses."
+   }
+  ]
+ },
+ "opencart-eksportas": {
+  "file": "opencart-eksportas.webp",
+  "w": 1120,
+  "h": 956,
+  "alt": "Skirtukas „Produktų eksportas“: automatinis eksportas, kategorijų susiejimas ir mygtukas „Eksportuoti dabar“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Automatinis eksportas",
+    "text": "prekės atnaujinamos pačios pasirinktu dažnumu."
+   },
+   {
+    "n": 2,
+    "label": "Dažnumas",
+    "text": "kaip dažnai vyksta automatinis eksportas."
+   },
+   {
+    "n": 3,
+    "label": "Kategorijos",
+    "text": "kiekvienai parduotuvės kategorijai parinkite Loyalty.lt kategoriją."
+   },
+   {
+    "n": 4,
+    "label": "Eksportuoti dabar",
+    "text": "paleidžia eksportą iškart."
+   }
+  ]
+ },
+ "opencart-eksportas.en": {
+  "file": "opencart-eksportas.en.webp",
+  "w": 1120,
+  "h": 956,
+  "alt": "The “Product export” tab: automatic export, the category mapping and the “Export now” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Export automatically",
+    "text": "products update by themselves at the chosen frequency."
+   },
+   {
+    "n": 2,
+    "label": "How often",
+    "text": "how often the automatic export runs."
+   },
+   {
+    "n": 3,
+    "label": "Categories",
+    "text": "choose a Loyalty.lt category for each shop category."
+   },
+   {
+    "n": 4,
+    "label": "Export now",
+    "text": "starts the export at once."
+   }
+  ]
+ },
+ "opencart-ikelti": {
+  "file": "opencart-ikelti.webp",
+  "w": 1440,
+  "h": 560,
+  "alt": "OpenCart puslapis „Extension Installer“: meniu „Extensions“, įkėlimo mygtukas viršuje dešinėje ir įkeltas plėtinys „Loyalty.lt“ sąraše.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Extensions",
+    "text": "meniu. Jame – „Installer“ ir „Extensions“."
+   },
+   {
+    "n": 2,
+    "label": "Įkėlimo mygtukas",
+    "text": "pasirinkite atsisiųstą failą."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt",
+    "text": "įkeltas plėtinys. Žalias mygtukas jį įdiegia, įdiegus jis tampa oranžiniu."
+   }
+  ]
+ },
+ "opencart-ikelti.en": {
+  "file": "opencart-ikelti.en.webp",
+  "w": 1440,
+  "h": 560,
+  "alt": "The OpenCart “Extension Installer” page: the “Extensions” menu, the upload button in the top right and the uploaded “Loyalty.lt” extension in the list.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Extensions",
+    "text": "the menu. In it – “Installer” and “Extensions”."
+   },
+   {
+    "n": 2,
+    "label": "Upload button",
+    "text": "choose the file you downloaded."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt",
+    "text": "the uploaded extension. The green button installs it; once installed, it turns orange."
+   }
+  ]
+ },
+ "opencart-krepselis": {
+  "file": "opencart-krepselis.webp",
+  "w": 1324,
+  "h": 292,
+  "alt": "Loyalty.lt langelis OpenCart krepšelyje: kliento taškų likutis, laukas taškams panaudoti ir laukas kupono kodui.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Likutis",
+    "text": "kiek taškų klientas turi."
+   },
+   {
+    "n": 2,
+    "label": "Panaudoti taškus",
+    "text": "klientas įrašo, kiek taškų panaudoti šiam krepšeliui."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt kupono kodas",
+    "text": "kuponas iš programėlės."
+   }
+  ]
+ },
+ "opencart-krepselis.en": {
+  "file": "opencart-krepselis.en.webp",
+  "w": 1324,
+  "h": 292,
+  "alt": "The Loyalty.lt box in the OpenCart cart: the customer's points balance, a field to spend points and a field for a coupon code.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Balance",
+    "text": "how many points the customer has."
+   },
+   {
+    "n": 2,
+    "label": "Use points",
+    "text": "the customer types how many points to spend on this cart."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt coupon code",
+    "text": "a coupon from the app."
+   }
+  ]
+ },
+ "opencart-moduliai": {
+  "file": "opencart-moduliai.webp",
+  "w": 1212,
+  "h": 142,
+  "alt": "OpenCart modulių sąrašo eilutė „Loyalty.lt“ su redagavimo ir išdiegimo mygtukais.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt",
+    "text": "plėtinys modulių sąraše."
+   },
+   {
+    "n": 2,
+    "label": "Redagavimo mygtukas",
+    "text": "atidaro plėtinio nustatymus."
+   },
+   {
+    "n": 3,
+    "label": "Išdiegimo mygtukas",
+    "text": "kol plėtinys neįdiegtas, čia yra žalias diegimo mygtukas."
+   }
+  ]
+ },
+ "opencart-moduliai.en": {
+  "file": "opencart-moduliai.en.webp",
+  "w": 1212,
+  "h": 142,
+  "alt": "The “Loyalty.lt” row of the OpenCart module list, with the edit and uninstall buttons.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt",
+    "text": "the extension in the list of modules."
+   },
+   {
+    "n": 2,
+    "label": "Edit button",
+    "text": "opens the extension's settings."
+   },
+   {
+    "n": 3,
+    "label": "Uninstall button",
+    "text": "until the extension is installed, a green install button is here."
+   }
+  ]
+ },
+ "opencart-parduotuve": {
+  "file": "opencart-parduotuve.webp",
+  "w": 1120,
+  "h": 325,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Parduotuvė ir kortelė“: pasirinkta parduotuvė ir lojalumo kortelė.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Parduotuvė",
+    "text": "jos vardu registruojami užsakymai."
+   },
+   {
+    "n": 2,
+    "label": "Lojalumo kortelė",
+    "text": "joje klientai kaupia taškus."
+   },
+   {
+    "n": 3,
+    "label": "Išsaugoti ir atnaujinti taisykles",
+    "text": "išsaugo pasirinkimą ir parsiunčia naujausias taisykles."
+   }
+  ]
+ },
+ "opencart-parduotuve.en": {
+  "file": "opencart-parduotuve.en.webp",
+  "w": 1120,
+  "h": 325,
+  "alt": "The “Shop and card” part of the “General settings” tab: the shop and the loyalty card.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Shop",
+    "text": "orders are recorded in its name."
+   },
+   {
+    "n": 2,
+    "label": "Loyalty card",
+    "text": "customers earn points on it."
+   },
+   {
+    "n": 3,
+    "label": "Save and refresh the rules",
+    "text": "saves the choice and fetches the latest rules."
+   }
+  ]
+ },
+ "opencart-qr": {
+  "file": "opencart-qr.webp",
+  "w": 994,
+  "h": 242,
+  "alt": "Loyalty.lt langelis OpenCart prisijungimo puslapyje: QR kodas, kodas įvedimui ranka ir nuorodos į programėlę.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "QR kodas",
+    "text": "klientas nuskaito jį Loyalty.lt programėlėje ir patvirtina."
+   },
+   {
+    "n": 2,
+    "label": "Kodas įvedimui ranka",
+    "text": "jei nuskaityti nepavyksta."
+   },
+   {
+    "n": 3,
+    "label": "App Store ir Google Play",
+    "text": "tiems, kas programėlės dar neturi."
+   }
+  ]
+ },
+ "opencart-qr.en": {
+  "file": "opencart-qr.en.webp",
+  "w": 994,
+  "h": 242,
+  "alt": "The Loyalty.lt box on the OpenCart sign-in page: a QR code, a code to enter by hand and links to the app.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "QR code",
+    "text": "the customer scans it in the Loyalty.lt app and confirms."
+   },
+   {
+    "n": 2,
+    "label": "Code to enter by hand",
+    "text": "when scanning does not work."
+   },
+   {
+    "n": 3,
+    "label": "App Store and Google Play",
+    "text": "for those who do not have the app yet."
+   }
+  ]
+ },
+ "opencart-rodymas": {
+  "file": "opencart-rodymas.webp",
+  "w": 1120,
+  "h": 1012,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Kas rodoma parduotuvėje“: jungikliai kiekvienai Loyalty.lt daliai.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt parduotuvėje",
+    "text": "pagrindinis jungiklis. Išjungus klientai nieko nemato."
+   },
+   {
+    "n": 2,
+    "label": "Atskiros dalys",
+    "text": "nuo QR prisijungimo iki SMS sutikimo – kiekvieną galite įjungti ir išjungti atskirai."
+   }
+  ]
+ },
+ "opencart-rodymas.en": {
+  "file": "opencart-rodymas.en.webp",
+  "w": 1120,
+  "h": 958,
+  "alt": "The “What is shown in the shop” part of the “General settings” tab: a switch for every Loyalty.lt part.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt in the shop",
+    "text": "the main switch. Turned off, customers see nothing."
+   },
+   {
+    "n": 2,
+    "label": "The parts",
+    "text": "from QR sign-in to the SMS consent – each can be turned on and off on its own."
+   }
+  ]
+ },
+ "opencart-uzsakymas": {
+  "file": "opencart-uzsakymas.webp",
+  "w": 1440,
+  "h": 356,
+  "alt": "Skydelis „Loyalty.lt“ OpenCart užsakymo puslapio apačioje: įrašas užregistruotas, klientas susietas, skirti taškai ir antspaudas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Įrašas Loyalty.lt",
+    "text": "ar pirkimas užregistruotas."
+   },
+   {
+    "n": 2,
+    "label": "Klientas ir kortelė",
+    "text": "ar klientas susietas su Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "Skirta ir antspaudas",
+    "text": "kiek taškų skirta ir ar pridėtas antspaudas."
+   },
+   {
+    "n": 4,
+    "label": "Išsiųsta",
+    "text": "kada pirkimas išsiųstas ir kokiu numeriu."
+   }
+  ]
+ },
+ "opencart-uzsakymas.en": {
+  "file": "opencart-uzsakymas.en.webp",
+  "w": 1440,
+  "h": 356,
+  "alt": "The “Loyalty.lt” panel at the bottom of an OpenCart order page: the record is registered, the customer linked, points awarded and a stamp added.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Record in Loyalty.lt",
+    "text": "whether the purchase is recorded."
+   },
+   {
+    "n": 2,
+    "label": "Customer and card",
+    "text": "whether the customer is linked to Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "Awarded and stamp",
+    "text": "how many points were awarded and whether a stamp was added."
+   },
+   {
+    "n": 4,
+    "label": "Sent",
+    "text": "when the purchase was sent and under which number."
+   }
+  ]
+ },
  "parduotuves-darbo-laikas": {
   "file": "parduotuves-darbo-laikas.webp",
   "w": 1102,
@@ -4706,6 +5272,566 @@
    }
   ]
  },
+ "presta-api": {
+  "file": "presta-api.webp",
+  "w": 800,
+  "h": 701,
+  "alt": "Skirtukas „API nustatymai“: jungiklis „Integracija įjungta“, laukai „API raktas“ ir „API slaptažodis“, aplinka ir mygtukas „Išsaugoti ir patikrinti“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API nustatymai",
+    "text": "prisijungimo prie Loyalty.lt duomenys."
+   },
+   {
+    "n": 2,
+    "label": "Integracija įjungta",
+    "text": "išjungus parduotuvė su Loyalty.lt nebendrauja."
+   },
+   {
+    "n": 3,
+    "label": "API raktas",
+    "text": "raktas iš partnerių portalo."
+   },
+   {
+    "n": 4,
+    "label": "API slaptažodis",
+    "text": "rodomas tik kuriant raktą. Išsaugotas čia nebematomas."
+   },
+   {
+    "n": 5,
+    "label": "Aplinka",
+    "text": "gyva arba bandomoji – ta, kuriai sukurtas raktas."
+   },
+   {
+    "n": 6,
+    "label": "Išsaugoti ir patikrinti",
+    "text": "modulis iškart patikrina raktą."
+   }
+  ]
+ },
+ "presta-api.en": {
+  "file": "presta-api.en.webp",
+  "w": 800,
+  "h": 701,
+  "alt": "The “API settings” tab: the “Integration is on” switch, the “API key” and “API secret” fields, the environment and the “Save and check” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API settings",
+    "text": "how the shop signs in to Loyalty.lt."
+   },
+   {
+    "n": 2,
+    "label": "Integration is on",
+    "text": "turned off, the shop does not talk to Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "API key",
+    "text": "the key from the partner portal."
+   },
+   {
+    "n": 4,
+    "label": "API secret",
+    "text": "shown only when the key is created. Once saved, it is not shown here."
+   },
+   {
+    "n": 5,
+    "label": "Environment",
+    "text": "live or test – the one the key was created for."
+   },
+   {
+    "n": 6,
+    "label": "Save and check",
+    "text": "the module checks the key at once."
+   }
+  ]
+ },
+ "presta-apzvalga": {
+  "file": "presta-apzvalga.webp",
+  "w": 1160,
+  "h": 1013,
+  "alt": "Modulio skirtukas „Apžvalga“: būsena „Prijungta“, paruošimo žingsniai, ryšio duomenys, taškų kaupimo taisyklė ir „Cron“ adresas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Skirtukai",
+    "text": "apžvalga, API nustatymai, bendri nustatymai ir produktų eksportas."
+   },
+   {
+    "n": 2,
+    "label": "Prijungta",
+    "text": "parduotuvė susieta su Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "Paruošimas",
+    "text": "ką jau padarėte ir kas dar liko."
+   },
+   {
+    "n": 4,
+    "label": "Ryšys",
+    "text": "partneris, parduotuvė ir kortelė, su kuriais dirba modulis."
+   },
+   {
+    "n": 5,
+    "label": "Kaip kaupiami taškai",
+    "text": "taisyklė iš partnerių portalo ir aktyvi antspaudų kortelė."
+   },
+   {
+    "n": 6,
+    "label": "„Cron“ adresas",
+    "text": "kad eksportas ir laukiantys užsakymai būtų tvarkomi patys."
+   }
+  ]
+ },
+ "presta-apzvalga.en": {
+  "file": "presta-apzvalga.en.webp",
+  "w": 1160,
+  "h": 1013,
+  "alt": "The module's “Overview” tab: the “Connected” status, the steps to get ready, the connection, the earning rule and the cron address.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Tabs",
+    "text": "overview, API settings, general settings and product export."
+   },
+   {
+    "n": 2,
+    "label": "Connected",
+    "text": "the shop is linked to Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "Getting ready",
+    "text": "what is done and what is left."
+   },
+   {
+    "n": 4,
+    "label": "Connection",
+    "text": "the partner, shop and card the module works with."
+   },
+   {
+    "n": 5,
+    "label": "How points are earned",
+    "text": "the rule from the partner portal and the active stamp card."
+   },
+   {
+    "n": 6,
+    "label": "Cron address",
+    "text": "so that the export and waiting orders are handled by themselves."
+   }
+  ]
+ },
+ "presta-busenos": {
+  "file": "presta-busenos.webp",
+  "w": 538,
+  "h": 1134,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Užsakymų būsenos“: kada taškai skiriami, atšaukiami ir grąžinami.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Taškai skiriami",
+    "text": "paprastai – kai užsakymas pristatytas."
+   },
+   {
+    "n": 2,
+    "label": "Taškai atšaukiami",
+    "text": "skirti taškai atimami, panaudoti grąžinami."
+   },
+   {
+    "n": 3,
+    "label": "Taškai grąžinami",
+    "text": "taškai atimami pagal grąžintą sumą."
+   },
+   {
+    "n": 4,
+    "label": "Išsaugoti",
+    "text": "išsaugo jungiklius ir būsenas."
+   }
+  ]
+ },
+ "presta-busenos.en": {
+  "file": "presta-busenos.en.webp",
+  "w": 538,
+  "h": 1032,
+  "alt": "The “Order statuses” part of the “General settings” tab: when points are awarded, cancelled and refunded.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Points are awarded",
+    "text": "usually when the order is delivered."
+   },
+   {
+    "n": 2,
+    "label": "Points are cancelled",
+    "text": "awarded points are taken back, spent ones returned."
+   },
+   {
+    "n": 3,
+    "label": "Points are refunded",
+    "text": "points are taken back by the refunded amount."
+   },
+   {
+    "n": 4,
+    "label": "Save",
+    "text": "saves the switches and the statuses."
+   }
+  ]
+ },
+ "presta-eksportas": {
+  "file": "presta-eksportas.webp",
+  "w": 1160,
+  "h": 847,
+  "alt": "Skirtukas „Produktų eksportas“: kiek prekių jau yra Loyalty.lt, automatinis eksportas, kategorijų susiejimo lentelė ir mygtukas „Eksportuoti dabar“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Prekės Loyalty.lt",
+    "text": "kiek prekių jau rodoma programėlėje."
+   },
+   {
+    "n": 2,
+    "label": "Eksportuoti automatiškai",
+    "text": "prekės atnaujinamos pačios pasirinktu dažnumu."
+   },
+   {
+    "n": 3,
+    "label": "Kategorijos",
+    "text": "kiekvienai parduotuvės kategorijai parinkite Loyalty.lt kategoriją."
+   },
+   {
+    "n": 4,
+    "label": "Išsaugoti",
+    "text": "išsaugo susiejimą."
+   },
+   {
+    "n": 5,
+    "label": "Eksportuoti dabar",
+    "text": "paleidžia eksportą iškart."
+   }
+  ]
+ },
+ "presta-eksportas.en": {
+  "file": "presta-eksportas.en.webp",
+  "w": 1160,
+  "h": 847,
+  "alt": "The “Product export” tab: how many products are in Loyalty.lt already, automatic export, the category table and the “Export now” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Products in Loyalty.lt",
+    "text": "how many products the app already shows."
+   },
+   {
+    "n": 2,
+    "label": "Export automatically",
+    "text": "products update by themselves at the chosen frequency."
+   },
+   {
+    "n": 3,
+    "label": "Categories",
+    "text": "choose a Loyalty.lt category for each shop category."
+   },
+   {
+    "n": 4,
+    "label": "Save",
+    "text": "saves the mapping."
+   },
+   {
+    "n": 5,
+    "label": "Export now",
+    "text": "starts the export at once."
+   }
+  ]
+ },
+ "presta-ikelti": {
+  "file": "presta-ikelti.webp",
+  "w": 1440,
+  "h": 780,
+  "alt": "PrestaShop puslapis „Modulio valdymas“: meniu „Moduliai → Modulių valdymas“ ir mygtukas „Įkelti modulį“ viršuje dešinėje.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Modulių valdymas",
+    "text": "meniu „Moduliai“."
+   },
+   {
+    "n": 2,
+    "label": "Įkelti modulį",
+    "text": "atidaro langą, kuriame pasirenkate atsisiųstą zip failą."
+   }
+  ]
+ },
+ "presta-ikelti.en": {
+  "file": "presta-ikelti.en.webp",
+  "w": 1440,
+  "h": 780,
+  "alt": "The PrestaShop “Module manager” page: the “Modules → Module Manager” menu and the “Upload a module” button in the top right.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Module Manager",
+    "text": "in the “Modules” menu."
+   },
+   {
+    "n": 2,
+    "label": "Upload a module",
+    "text": "opens the window where you choose the zip file you downloaded."
+   }
+  ]
+ },
+ "presta-krepselis": {
+  "file": "presta-krepselis.webp",
+  "w": 884,
+  "h": 292,
+  "alt": "Loyalty.lt langelis PrestaShop krepšelyje: kliento taškų likutis, laukas taškams panaudoti ir laukas kupono kodui.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Likutis",
+    "text": "kiek taškų klientas turi."
+   },
+   {
+    "n": 2,
+    "label": "Panaudoti taškus",
+    "text": "klientas įrašo, kiek taškų panaudoti šiam krepšeliui."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt kupono kodas",
+    "text": "kuponas iš programėlės."
+   }
+  ]
+ },
+ "presta-krepselis.en": {
+  "file": "presta-krepselis.en.webp",
+  "w": 884,
+  "h": 292,
+  "alt": "The Loyalty.lt box in the PrestaShop cart: the customer's points balance, a field to spend points and a field for a coupon code.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Balance",
+    "text": "how many points the customer has."
+   },
+   {
+    "n": 2,
+    "label": "Use points",
+    "text": "the customer types how many points to spend on this cart."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt coupon code",
+    "text": "a coupon from the app."
+   }
+  ]
+ },
+ "presta-parduotuve": {
+  "file": "presta-parduotuve.webp",
+  "w": 588,
+  "h": 526,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Parduotuvė ir kortelė“: pasirinkta parduotuvė, lojalumo kortelė ir jos taisyklės.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Parduotuvė",
+    "text": "jos vardu registruojami užsakymai."
+   },
+   {
+    "n": 2,
+    "label": "Lojalumo kortelė",
+    "text": "joje klientai kaupia taškus."
+   },
+   {
+    "n": 3,
+    "label": "Kaupimas ir panaudojimas",
+    "text": "taisyklės iš partnerių portalo. Čia jos tik rodomos."
+   },
+   {
+    "n": 4,
+    "label": "Išsaugoti ir atnaujinti taisykles",
+    "text": "išsaugo pasirinkimą ir parsiunčia naujausias taisykles."
+   }
+  ]
+ },
+ "presta-parduotuve.en": {
+  "file": "presta-parduotuve.en.webp",
+  "w": 588,
+  "h": 526,
+  "alt": "The “Shop and card” part of the “General settings” tab: the shop, the loyalty card and its rules.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Shop",
+    "text": "orders are recorded in its name."
+   },
+   {
+    "n": 2,
+    "label": "Loyalty card",
+    "text": "customers earn points on it."
+   },
+   {
+    "n": 3,
+    "label": "Earning and redemption",
+    "text": "the rules from the partner portal. Here they are only shown."
+   },
+   {
+    "n": 4,
+    "label": "Save and refresh the rules",
+    "text": "saves the choice and fetches the latest rules."
+   }
+  ]
+ },
+ "presta-qr": {
+  "file": "presta-qr.webp",
+  "w": 544,
+  "h": 462,
+  "alt": "Loyalty.lt langelis PrestaShop prisijungimo puslapyje: QR kodas, kodas įvedimui ranka ir nuorodos į programėlę.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "QR kodas",
+    "text": "klientas nuskaito jį Loyalty.lt programėlėje ir patvirtina."
+   },
+   {
+    "n": 2,
+    "label": "Kodas įvedimui ranka",
+    "text": "jei nuskaityti nepavyksta."
+   },
+   {
+    "n": 3,
+    "label": "App Store ir Google Play",
+    "text": "tiems, kas programėlės dar neturi."
+   }
+  ]
+ },
+ "presta-qr.en": {
+  "file": "presta-qr.en.webp",
+  "w": 544,
+  "h": 462,
+  "alt": "The Loyalty.lt box on the PrestaShop sign-in page: a QR code, a code to enter by hand and links to the app.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "QR code",
+    "text": "the customer scans it in the Loyalty.lt app and confirms."
+   },
+   {
+    "n": 2,
+    "label": "Code to enter by hand",
+    "text": "when scanning does not work."
+   },
+   {
+    "n": 3,
+    "label": "App Store and Google Play",
+    "text": "for those who do not have the app yet."
+   }
+  ]
+ },
+ "presta-rodymas": {
+  "file": "presta-rodymas.webp",
+  "w": 586,
+  "h": 780,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Kas rodoma parduotuvėje“: jungikliai kiekvienai Loyalty.lt daliai.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt parduotuvėje",
+    "text": "pagrindinis jungiklis. Išjungus klientai nieko nemato."
+   },
+   {
+    "n": 2,
+    "label": "Atskiros dalys",
+    "text": "kiekvieną galite įjungti ir išjungti atskirai."
+   },
+   {
+    "n": 3,
+    "label": "SMS rinkodaros sutikimo varnelė atsiskaitant",
+    "text": "klientas gali sutikti gauti jūsų SMS žinutes."
+   }
+  ]
+ },
+ "presta-rodymas.en": {
+  "file": "presta-rodymas.en.webp",
+  "w": 586,
+  "h": 763,
+  "alt": "The “What is shown in the shop” part of the “General settings” tab: a switch for every Loyalty.lt part.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt in the shop",
+    "text": "the main switch. Turned off, customers see nothing."
+   },
+   {
+    "n": 2,
+    "label": "The parts",
+    "text": "each can be turned on and off on its own."
+   },
+   {
+    "n": 3,
+    "label": "SMS marketing consent checkbox at checkout",
+    "text": "the customer can agree to get your SMS messages."
+   }
+  ]
+ },
+ "presta-uzsakymas": {
+  "file": "presta-uzsakymas.webp",
+  "w": 448,
+  "h": 476,
+  "alt": "Skydelis „Loyalty.lt“ PrestaShop užsakymo puslapyje: būsena „Užregistruota“, klientas, skirti taškai ir antspaudas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Būsena",
+    "text": "ar pirkimas užregistruotas Loyalty.lt."
+   },
+   {
+    "n": 2,
+    "label": "Klientas",
+    "text": "ar paskyra susieta su Loyalty.lt ir kortelės numeris."
+   },
+   {
+    "n": 3,
+    "label": "Taškai",
+    "text": "kiek taškų skirta ir ar pridėtas antspaudas."
+   },
+   {
+    "n": 4,
+    "label": "Įrašas Loyalty.lt",
+    "text": "kada pirkimas išsiųstas."
+   }
+  ]
+ },
+ "presta-uzsakymas.en": {
+  "file": "presta-uzsakymas.en.webp",
+  "w": 448,
+  "h": 476,
+  "alt": "The “Loyalty.lt” panel on a PrestaShop order page: the “Registered” status, the customer, the points awarded and the stamp.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "State",
+    "text": "whether the purchase is recorded in Loyalty.lt."
+   },
+   {
+    "n": 2,
+    "label": "Customer",
+    "text": "whether the account is linked to Loyalty.lt, and the card number."
+   },
+   {
+    "n": 3,
+    "label": "Points",
+    "text": "how many points were awarded and whether a stamp was added."
+   },
+   {
+    "n": 4,
+    "label": "Record in Loyalty.lt",
+    "text": "when the purchase was sent."
+   }
+  ]
+ },
  "prisijungimas": {
   "file": "prisijungimas.webp",
   "w": 1440,
@@ -5217,6 +6343,286 @@
     "n": 3,
     "label": "Amount due",
     "text": "the final amount."
+   }
+  ]
+ },
+ "shopify-api": {
+  "file": "shopify-api.webp",
+  "w": 1014,
+  "h": 464,
+  "alt": "Puslapio „Nustatymai“ dalis „API prisijungimo duomenys“: API raktas, API slaptažodis, aplinka ir mygtukas „Patikrinti ir išsaugoti“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API raktas",
+    "text": "raktas iš partnerių portalo."
+   },
+   {
+    "n": 2,
+    "label": "API slaptažodis",
+    "text": "rodomas tik kuriant raktą."
+   },
+   {
+    "n": 3,
+    "label": "Aplinka",
+    "text": "„Produkcija“ – tikra aplinka, „Testavimas“ – bandomoji."
+   },
+   {
+    "n": 4,
+    "label": "Patikrinti ir išsaugoti",
+    "text": "programėlė iškart patikrina raktą."
+   },
+   {
+    "n": 5,
+    "label": "Partneris",
+    "text": "raktas priimtas; rodomas jūsų prekės ženklas."
+   }
+  ]
+ },
+ "shopify-api.en": {
+  "file": "shopify-api.en.webp",
+  "w": 1014,
+  "h": 464,
+  "alt": "The “API prisijungimo duomenys” part of the “Nustatymai” (settings) page: the API key, the API secret, the environment and the “Patikrinti ir išsaugoti” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API raktas",
+    "text": "the API key from the partner portal."
+   },
+   {
+    "n": 2,
+    "label": "API slaptažodis",
+    "text": "the API secret. It is shown only when the key is created."
+   },
+   {
+    "n": 3,
+    "label": "Aplinka",
+    "text": "the environment: “Produkcija” is live, “Testavimas” is test."
+   },
+   {
+    "n": 4,
+    "label": "Patikrinti ir išsaugoti",
+    "text": "check and save: the app checks the key at once."
+   },
+   {
+    "n": 5,
+    "label": "Partneris",
+    "text": "the key is accepted; your brand is shown."
+   }
+  ]
+ },
+ "shopify-elgsena": {
+  "file": "shopify-elgsena.webp",
+  "w": 1014,
+  "h": 1290,
+  "alt": "Puslapio „Nustatymai“ dalis „Elgsenos nustatymai“: jungiklis „Įjungti modulį“, užsakymo statusai taškams ir jungikliai atskiroms dalims.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Įjungti modulį",
+    "text": "išjungus klientai nieko nemato, o užsakymai nesiunčiami."
+   },
+   {
+    "n": 2,
+    "label": "Taškų suteikimo statusai",
+    "text": "kokios būsenos užsakymams skiriami taškai."
+   },
+   {
+    "n": 3,
+    "label": "Atšaukimo statusai",
+    "text": "kada skirti taškai atimami."
+   },
+   {
+    "n": 4,
+    "label": "Grąžinimo statusai",
+    "text": "kada taškai atimami pagal grąžintą sumą."
+   },
+   {
+    "n": 5,
+    "label": "Atskiros dalys",
+    "text": "nuo QR prisijungimo iki produktų kėlimo – kiekvieną galite įjungti ir išjungti atskirai."
+   },
+   {
+    "n": 6,
+    "label": "Išsaugoti elgsenos nustatymus",
+    "text": "išsaugo šią dalį."
+   }
+  ]
+ },
+ "shopify-elgsena.en": {
+  "file": "shopify-elgsena.en.webp",
+  "w": 1014,
+  "h": 1290,
+  "alt": "The “Elgsenos nustatymai” part of the “Nustatymai” page: the “Įjungti modulį” switch, the order statuses for points and switches for the separate parts.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Įjungti modulį",
+    "text": "the main switch. Turned off, customers see nothing and orders are not sent."
+   },
+   {
+    "n": 2,
+    "label": "Taškų suteikimo statusai",
+    "text": "the order statuses at which points are awarded."
+   },
+   {
+    "n": 3,
+    "label": "Atšaukimo statusai",
+    "text": "when awarded points are taken back."
+   },
+   {
+    "n": 4,
+    "label": "Grąžinimo statusai",
+    "text": "when points are taken back by the refunded amount."
+   },
+   {
+    "n": 5,
+    "label": "The parts",
+    "text": "from QR sign-in to product upload – each can be turned on and off on its own."
+   },
+   {
+    "n": 6,
+    "label": "Išsaugoti elgsenos nustatymus",
+    "text": "saves this part."
+   }
+  ]
+ },
+ "shopify-parduotuve": {
+  "file": "shopify-parduotuve.webp",
+  "w": 1014,
+  "h": 358,
+  "alt": "Puslapio „Nustatymai“ dalis „Parduotuvė ir lojalumo kortelė“: pasirinkta parduotuvė ir kortelė.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Parduotuvė",
+    "text": "jos vardu registruojami užsakymai."
+   },
+   {
+    "n": 2,
+    "label": "Lojalumo kortelė",
+    "text": "joje klientai kaupia taškus."
+   },
+   {
+    "n": 3,
+    "label": "Išsaugoti ir sinchronizuoti",
+    "text": "išsaugo pasirinkimą ir parsiunčia kortelės taisykles."
+   }
+  ]
+ },
+ "shopify-parduotuve.en": {
+  "file": "shopify-parduotuve.en.webp",
+  "w": 1014,
+  "h": 358,
+  "alt": "The “Parduotuvė ir lojalumo kortelė” part of the “Nustatymai” page: the chosen shop and loyalty card.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Parduotuvė",
+    "text": "the shop. Orders are recorded in its name."
+   },
+   {
+    "n": 2,
+    "label": "Lojalumo kortelė",
+    "text": "the loyalty card customers earn points on."
+   },
+   {
+    "n": 3,
+    "label": "Išsaugoti ir sinchronizuoti",
+    "text": "saves the choice and fetches the card's rules."
+   }
+  ]
+ },
+ "shopify-suvestine": {
+  "file": "shopify-suvestine.webp",
+  "w": 990,
+  "h": 618,
+  "alt": "Programėlės puslapis „Suvestinė“: ryšio statusas „Prisijungta“, nuorodos į kitus puslapius ir pasirinktos kortelės taisyklės.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Ryšio statusas",
+    "text": "turi būti „Prisijungta“ ir „Modulis įjungtas“."
+   },
+   {
+    "n": 2,
+    "label": "Pasirinktos kortelės taisyklės",
+    "text": "taškų kaupimas ir panaudojimas, kaip nustatyta partnerių portale."
+   },
+   {
+    "n": 3,
+    "label": "Atnaujinti",
+    "text": "parsiunčia naujausias taisykles."
+   }
+  ]
+ },
+ "shopify-suvestine.en": {
+  "file": "shopify-suvestine.en.webp",
+  "w": 990,
+  "h": 618,
+  "alt": "The app's “Suvestinė” (overview) page: the connection status “Prisijungta”, links to the other pages and the rules of the chosen card.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Ryšio statusas",
+    "text": "the connection. It must say “Prisijungta” (connected) and “Modulis įjungtas” (module on)."
+   },
+   {
+    "n": 2,
+    "label": "Pasirinktos kortelės taisyklės",
+    "text": "the chosen card's rules: earning and redemption, as set in the partner portal."
+   },
+   {
+    "n": 3,
+    "label": "Atnaujinti",
+    "text": "fetches the latest rules."
+   }
+  ]
+ },
+ "shopify-transakcijos": {
+  "file": "shopify-transakcijos.webp",
+  "w": 1014,
+  "h": 652,
+  "alt": "Programėlės puslapis „Transakcijos“: parduotuvė, kortelė, susietų klientų skaičius ir transakcijų sąrašas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Suvestinė",
+    "text": "parduotuvė, kortelė, paskutinė sinchronizacija ir susieti klientai."
+   },
+   {
+    "n": 2,
+    "label": "Transakcijos ir Klientai",
+    "text": "perjungia sąrašą."
+   },
+   {
+    "n": 3,
+    "label": "Sąrašas",
+    "text": "data, tipas, taškai, užsakymas, klientas ir statusas."
+   }
+  ]
+ },
+ "shopify-transakcijos.en": {
+  "file": "shopify-transakcijos.en.webp",
+  "w": 1014,
+  "h": 652,
+  "alt": "The app's “Transakcijos” (transactions) page: the shop, the card, the number of linked customers and the list of transactions.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Summary",
+    "text": "the shop, the card, the last sync and the linked customers."
+   },
+   {
+    "n": 2,
+    "label": "Transakcijos and Klientai",
+    "text": "switch between transactions and customers."
+   },
+   {
+    "n": 3,
+    "label": "The list",
+    "text": "date, type, points, order, customer and status."
    }
   ]
  },
@@ -6816,6 +8222,698 @@
     "n": 2,
     "label": "Close ticket",
     "text": "when the problem is solved."
+   }
+  ]
+ },
+ "woo-api": {
+  "file": "woo-api.webp",
+  "w": 800,
+  "h": 664,
+  "alt": "Skirtukas „API nustatymai“: jungiklis „Integracija įjungta“, laukai „API raktas“ ir „API slaptažodis“, aplinka ir mygtukas „Išsaugoti ir patikrinti“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API nustatymai",
+    "text": "prisijungimo prie Loyalty.lt duomenys."
+   },
+   {
+    "n": 2,
+    "label": "Integracija įjungta",
+    "text": "išjungus parduotuvė su Loyalty.lt nebendrauja."
+   },
+   {
+    "n": 3,
+    "label": "API raktas",
+    "text": "raktas iš partnerių portalo."
+   },
+   {
+    "n": 4,
+    "label": "API slaptažodis",
+    "text": "rodomas tik kuriant raktą. Išsaugotas čia nebematomas."
+   },
+   {
+    "n": 5,
+    "label": "Aplinka",
+    "text": "gyva arba bandomoji – ta, kuriai sukurtas raktas."
+   },
+   {
+    "n": 6,
+    "label": "Išsaugoti ir patikrinti",
+    "text": "įskiepis iškart patikrina raktą."
+   },
+   {
+    "n": 7,
+    "label": "Prijungta kaip…",
+    "text": "raktas priimtas; rodomas jūsų prekės ženklas."
+   }
+  ]
+ },
+ "woo-api.en": {
+  "file": "woo-api.en.webp",
+  "w": 800,
+  "h": 664,
+  "alt": "The “API settings” tab: the “Integration enabled” switch, the “API key” and “API secret” fields, the environment and the “Save and verify” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "API settings",
+    "text": "how the shop signs in to Loyalty.lt."
+   },
+   {
+    "n": 2,
+    "label": "Integration enabled",
+    "text": "turned off, the shop does not talk to Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "API key",
+    "text": "the key from the partner portal."
+   },
+   {
+    "n": 4,
+    "label": "API secret",
+    "text": "shown only when the key is created. Once saved, it is not shown here."
+   },
+   {
+    "n": 5,
+    "label": "Environment",
+    "text": "live or test – the one the key was created for."
+   },
+   {
+    "n": 6,
+    "label": "Save and verify",
+    "text": "the plugin checks the key at once."
+   },
+   {
+    "n": 7,
+    "label": "Connected as…",
+    "text": "the key is accepted; your brand is shown."
+   }
+  ]
+ },
+ "woo-apzvalga": {
+  "file": "woo-apzvalga.webp",
+  "w": 1440,
+  "h": 990,
+  "alt": "Įskiepio skirtukas „Apžvalga“: meniu punktas „Loyalty.lt“, būsena „Prijungta“, paruošimo žingsniai, ryšio duomenys ir taškų kaupimo taisyklė.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt",
+    "text": "įskiepio nustatymai WordPress meniu."
+   },
+   {
+    "n": 2,
+    "label": "Skirtukai",
+    "text": "apžvalga, API nustatymai, bendri nustatymai ir produktų eksportas."
+   },
+   {
+    "n": 3,
+    "label": "Prijungta",
+    "text": "parduotuvė susieta su Loyalty.lt."
+   },
+   {
+    "n": 4,
+    "label": "Paruošimas",
+    "text": "ką jau padarėte ir kas dar liko."
+   },
+   {
+    "n": 5,
+    "label": "Ryšys",
+    "text": "partneris, parduotuvė ir kortelė, su kuriais dirba įskiepis."
+   },
+   {
+    "n": 6,
+    "label": "Kaip kaupiami taškai",
+    "text": "taisyklė iš partnerių portalo ir aktyvi antspaudų kortelė."
+   }
+  ]
+ },
+ "woo-apzvalga.en": {
+  "file": "woo-apzvalga.en.webp",
+  "w": 1440,
+  "h": 990,
+  "alt": "The plugin's “Overview” tab: the “Loyalty.lt” menu item, the “Connected” status, the setup steps, the connection and the earning rule.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Loyalty.lt",
+    "text": "the plugin's settings in the WordPress menu."
+   },
+   {
+    "n": 2,
+    "label": "Tabs",
+    "text": "overview, API settings, general settings and product export."
+   },
+   {
+    "n": 3,
+    "label": "Connected",
+    "text": "the shop is linked to Loyalty.lt."
+   },
+   {
+    "n": 4,
+    "label": "Setup",
+    "text": "what is done and what is left."
+   },
+   {
+    "n": 5,
+    "label": "Connection",
+    "text": "the partner, shop and card the plugin works with."
+   },
+   {
+    "n": 6,
+    "label": "How points are earned",
+    "text": "the rule from the partner portal and the active stamp card."
+   }
+  ]
+ },
+ "woo-busenos": {
+  "file": "woo-busenos.webp",
+  "w": 538,
+  "h": 457,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Užsakymų būsenos“: kada taškai skiriami, atšaukiami ir grąžinami.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Taškai skiriami, kai užsakymas tampa",
+    "text": "paprastai – „Įvykdytas“."
+   },
+   {
+    "n": 2,
+    "label": "Atšaukimas, kai užsakymas tampa",
+    "text": "skirti taškai atimami, panaudoti grąžinami."
+   },
+   {
+    "n": 3,
+    "label": "Grąžinimas, kai užsakymas tampa",
+    "text": "taškai atimami pagal grąžintą sumą."
+   },
+   {
+    "n": 4,
+    "label": "Išsaugoti",
+    "text": "išsaugo jungiklius ir būsenas."
+   }
+  ]
+ },
+ "woo-busenos.en": {
+  "file": "woo-busenos.en.webp",
+  "w": 538,
+  "h": 457,
+  "alt": "The “Order statuses” part of the “General settings” tab: when points are awarded, cancelled and refunded.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Points are awarded when the order becomes",
+    "text": "usually “Completed”."
+   },
+   {
+    "n": 2,
+    "label": "Cancellation when the order becomes",
+    "text": "awarded points are taken back, spent ones returned."
+   },
+   {
+    "n": 3,
+    "label": "Refund when the order becomes",
+    "text": "points are taken back by the refunded amount."
+   },
+   {
+    "n": 4,
+    "label": "Save",
+    "text": "saves the switches and the statuses."
+   }
+  ]
+ },
+ "woo-eksportas": {
+  "file": "woo-eksportas.webp",
+  "w": 1160,
+  "h": 623,
+  "alt": "Skirtukas „Produktų eksportas“: kiek prekių jau yra Loyalty.lt, automatinis eksportas, kategorijų susiejimo lentelė ir mygtukas „Eksportuoti dabar“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Prekės Loyalty.lt",
+    "text": "kiek prekių jau rodoma programėlėje."
+   },
+   {
+    "n": 2,
+    "label": "Eksportuoti automatiškai",
+    "text": "prekės atnaujinamos pačios pasirinktu dažnumu."
+   },
+   {
+    "n": 3,
+    "label": "Dažnumas",
+    "text": "kaip dažnai vyksta automatinis eksportas."
+   },
+   {
+    "n": 4,
+    "label": "Kategorijos",
+    "text": "kiekvienai parduotuvės kategorijai parinkite Loyalty.lt kategoriją."
+   },
+   {
+    "n": 5,
+    "label": "Išsaugoti",
+    "text": "išsaugo susiejimą."
+   },
+   {
+    "n": 6,
+    "label": "Eksportuoti dabar",
+    "text": "paleidžia eksportą iškart."
+   }
+  ]
+ },
+ "woo-eksportas.en": {
+  "file": "woo-eksportas.en.webp",
+  "w": 1160,
+  "h": 623,
+  "alt": "The “Product export” tab: how many products are in Loyalty.lt already, automatic export, the category table and the “Export now” button.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Products in Loyalty.lt",
+    "text": "how many products the app already shows."
+   },
+   {
+    "n": 2,
+    "label": "Export automatically",
+    "text": "products update by themselves at the chosen frequency."
+   },
+   {
+    "n": 3,
+    "label": "Frequency",
+    "text": "how often the automatic export runs."
+   },
+   {
+    "n": 4,
+    "label": "Categories",
+    "text": "choose a Loyalty.lt category for each shop category."
+   },
+   {
+    "n": 5,
+    "label": "Save",
+    "text": "saves the mapping."
+   },
+   {
+    "n": 6,
+    "label": "Export now",
+    "text": "starts the export at once."
+   }
+  ]
+ },
+ "woo-ikelti": {
+  "file": "woo-ikelti.webp",
+  "w": 1258,
+  "h": 344,
+  "alt": "WordPress puslapis „Pridėti įskiepius“: mygtukas „Įkelti įskiepį“, failo pasirinkimas ir „Įdiegti dabar“.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Įkelti įskiepį",
+    "text": "atidaro failo įkėlimo langelį."
+   },
+   {
+    "n": 2,
+    "label": "Failas",
+    "text": "pasirinkite atsisiųstą zip failą."
+   },
+   {
+    "n": 3,
+    "label": "Įdiegti dabar",
+    "text": "įdiegia įskiepį. Po to spauskite „Aktyvuoti įskiepį“."
+   }
+  ]
+ },
+ "woo-ikelti.en": {
+  "file": "woo-ikelti.en.webp",
+  "w": 1258,
+  "h": 344,
+  "alt": "The WordPress “Add Plugins” page: the “Upload Plugin” button, the file chooser and “Install Now”.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Upload Plugin",
+    "text": "opens the upload box."
+   },
+   {
+    "n": 2,
+    "label": "File",
+    "text": "choose the zip file you downloaded."
+   },
+   {
+    "n": 3,
+    "label": "Install Now",
+    "text": "installs the plugin. Then press “Activate Plugin”."
+   }
+  ]
+ },
+ "woo-krepselis": {
+  "file": "woo-krepselis.webp",
+  "w": 1112,
+  "h": 312,
+  "alt": "Loyalty.lt langelis krepšelyje: kliento taškų likutis, laukas taškams panaudoti ir laukas kupono kodui.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Likutis",
+    "text": "kiek taškų klientas turi."
+   },
+   {
+    "n": 2,
+    "label": "Panaudoti taškus",
+    "text": "klientas įrašo, kiek taškų panaudoti šiam krepšeliui."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt kupono kodas",
+    "text": "kuponas iš programėlės."
+   }
+  ]
+ },
+ "woo-krepselis.en": {
+  "file": "woo-krepselis.en.webp",
+  "w": 1112,
+  "h": 312,
+  "alt": "The Loyalty.lt box in the cart: the customer's points balance, a field to spend points and a field for a coupon code.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Balance",
+    "text": "how many points the customer has."
+   },
+   {
+    "n": 2,
+    "label": "Use points",
+    "text": "the customer types how many points to spend on this cart."
+   },
+   {
+    "n": 3,
+    "label": "Loyalty.lt coupon code",
+    "text": "a coupon from the app."
+   }
+  ]
+ },
+ "woo-parduotuve": {
+  "file": "woo-parduotuve.webp",
+  "w": 588,
+  "h": 489,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Parduotuvė ir kortelė“: pasirinkta parduotuvė, lojalumo kortelė ir jos taisyklės.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Parduotuvė",
+    "text": "jos vardu registruojami užsakymai."
+   },
+   {
+    "n": 2,
+    "label": "Lojalumo kortelė",
+    "text": "joje klientai kaupia taškus."
+   },
+   {
+    "n": 3,
+    "label": "Kaupimas ir panaudojimas",
+    "text": "taisyklės iš partnerių portalo. Čia jos tik rodomos."
+   },
+   {
+    "n": 4,
+    "label": "Išsaugoti ir atnaujinti taisykles",
+    "text": "išsaugo pasirinkimą ir parsiunčia naujausias taisykles."
+   }
+  ]
+ },
+ "woo-parduotuve.en": {
+  "file": "woo-parduotuve.en.webp",
+  "w": 588,
+  "h": 470,
+  "alt": "The “Shop and card” part of the “General settings” tab: the shop, the loyalty card and its rules.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Shop",
+    "text": "orders are recorded in its name."
+   },
+   {
+    "n": 2,
+    "label": "Loyalty card",
+    "text": "customers earn points on it."
+   },
+   {
+    "n": 3,
+    "label": "Earning and redemption",
+    "text": "the rules from the partner portal. Here they are only shown."
+   },
+   {
+    "n": 4,
+    "label": "Save and refresh rules",
+    "text": "saves the choice and fetches the latest rules."
+   }
+  ]
+ },
+ "woo-paskyra": {
+  "file": "woo-paskyra.webp",
+  "w": 862,
+  "h": 508,
+  "alt": "Loyalty.lt kortelė kliento paskyroje: taškų likutis, lygis, kelias iki kito lygio ir antspaudų kortelė.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Taškai",
+    "text": "kliento likutis, po juo – kortelės numeris."
+   },
+   {
+    "n": 2,
+    "label": "Lygis",
+    "text": "dabartinis kliento lygis."
+   },
+   {
+    "n": 3,
+    "label": "Kitas lygis",
+    "text": "kiek liko iki kito lygio."
+   },
+   {
+    "n": 4,
+    "label": "Antspaudų kortelė",
+    "text": "kiek antspaudų jau surinkta."
+   }
+  ]
+ },
+ "woo-paskyra.en": {
+  "file": "woo-paskyra.en.webp",
+  "w": 862,
+  "h": 508,
+  "alt": "The Loyalty.lt card in the customer's account: the points balance, the tier, the way to the next tier and the stamp card.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Points",
+    "text": "the customer's balance, the card number under it."
+   },
+   {
+    "n": 2,
+    "label": "Tier",
+    "text": "the customer's tier now."
+   },
+   {
+    "n": 3,
+    "label": "Next tier",
+    "text": "how far the next tier is."
+   },
+   {
+    "n": 4,
+    "label": "Stamp card",
+    "text": "how many stamps are collected."
+   }
+  ]
+ },
+ "woo-preke": {
+  "file": "woo-preke.webp",
+  "w": 1440,
+  "h": 780,
+  "alt": "Prekės puslapis parduotuvėje: prie kainos ženkliukas „+12 taškų“, apačioje dešinėje kliento taškų likutis.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Taškų ženkliukas",
+    "text": "kiek taškų klientas gaus už prekę."
+   },
+   {
+    "n": 2,
+    "label": "Taškų valdiklis",
+    "text": "prisijungusio kliento likutis puslapio kampe."
+   }
+  ]
+ },
+ "woo-preke.en": {
+  "file": "woo-preke.en.webp",
+  "w": 1440,
+  "h": 780,
+  "alt": "A product page in the shop: a “+12 points” badge next to the price, the customer's points balance in the bottom right.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Points badge",
+    "text": "how many points the customer gets for the product."
+   },
+   {
+    "n": 2,
+    "label": "Points widget",
+    "text": "the signed-in customer's balance in the corner of the page."
+   }
+  ]
+ },
+ "woo-qr": {
+  "file": "woo-qr.webp",
+  "w": 1112,
+  "h": 262,
+  "alt": "Loyalty.lt langelis prisijungimo puslapyje: QR kodas, kodas įvedimui ranka ir nuorodos į programėlę.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "QR kodas",
+    "text": "klientas nuskaito jį Loyalty.lt programėlėje ir patvirtina."
+   },
+   {
+    "n": 2,
+    "label": "Kodas įvedimui ranka",
+    "text": "jei nuskaityti nepavyksta."
+   },
+   {
+    "n": 3,
+    "label": "App Store ir Google Play",
+    "text": "tiems, kas programėlės dar neturi."
+   }
+  ]
+ },
+ "woo-qr.en": {
+  "file": "woo-qr.en.webp",
+  "w": 1112,
+  "h": 262,
+  "alt": "The Loyalty.lt box on the sign-in page: a QR code, a code to type by hand and links to the app.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "QR code",
+    "text": "the customer scans it in the Loyalty.lt app and confirms."
+   },
+   {
+    "n": 2,
+    "label": "Code for manual entry",
+    "text": "when scanning does not work."
+   },
+   {
+    "n": 3,
+    "label": "App Store and Google Play",
+    "text": "for those who do not have the app yet."
+   }
+  ]
+ },
+ "woo-rodymas": {
+  "file": "woo-rodymas.webp",
+  "w": 586,
+  "h": 708,
+  "alt": "Skirtuko „Bendri nustatymai“ dalis „Kas rodoma parduotuvėje“: jungikliai kiekvienai Loyalty.lt daliai.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Rodyti Loyalty.lt parduotuvėje",
+    "text": "pagrindinis jungiklis. Išjungus klientai nieko nemato."
+   },
+   {
+    "n": 2,
+    "label": "Atskiros dalys",
+    "text": "kiekvieną galite įjungti ir išjungti atskirai."
+   },
+   {
+    "n": 3,
+    "label": "SMS rinkodaros sutikimo varnelė atsiskaitant",
+    "text": "klientas gali sutikti gauti jūsų SMS žinutes."
+   }
+  ]
+ },
+ "woo-rodymas.en": {
+  "file": "woo-rodymas.en.webp",
+  "w": 586,
+  "h": 708,
+  "alt": "The “What the store shows” part of the “General settings” tab: a switch for every Loyalty.lt part.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Show Loyalty.lt in the store",
+    "text": "the main switch. Turned off, customers see nothing."
+   },
+   {
+    "n": 2,
+    "label": "The parts",
+    "text": "each can be turned on and off on its own."
+   },
+   {
+    "n": 3,
+    "label": "SMS marketing consent checkbox at checkout",
+    "text": "the customer can agree to get your SMS messages."
+   }
+  ]
+ },
+ "woo-uzsakymas": {
+  "file": "woo-uzsakymas.webp",
+  "w": 1255,
+  "h": 399,
+  "alt": "WooCommerce užsakymo puslapis su langeliu „Loyalty.lt“ dešinėje: būsena „Užregistruota“, klientas, skirti taškai ir antspaudas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Statusas",
+    "text": "pasiekus pasirinktą būseną, taškai skiriami."
+   },
+   {
+    "n": 2,
+    "label": "Būsena",
+    "text": "ar pirkimas užregistruotas Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "Klientas",
+    "text": "ar paskyra susieta su Loyalty.lt ir kortelės numeris."
+   },
+   {
+    "n": 4,
+    "label": "Taškai",
+    "text": "kiek taškų skirta ir ar pridėtas antspaudas."
+   },
+   {
+    "n": 5,
+    "label": "Įrašas Loyalty.lt",
+    "text": "kada pirkimas išsiųstas."
+   }
+  ]
+ },
+ "woo-uzsakymas.en": {
+  "file": "woo-uzsakymas.en.webp",
+  "w": 1255,
+  "h": 387,
+  "alt": "A WooCommerce order page with the “Loyalty.lt” box on the right: the “Recorded” status, the customer, the points awarded and the stamp.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Status",
+    "text": "when the order reaches the chosen status, points are awarded."
+   },
+   {
+    "n": 2,
+    "label": "State",
+    "text": "whether the purchase is recorded in Loyalty.lt."
+   },
+   {
+    "n": 3,
+    "label": "Customer",
+    "text": "whether the account is linked to Loyalty.lt, and the card number."
+   },
+   {
+    "n": 4,
+    "label": "Points",
+    "text": "how many points were awarded and whether a stamp was added."
+   },
+   {
+    "n": 5,
+    "label": "Loyalty.lt record",
+    "text": "when the purchase was sent."
    }
   ]
  },
