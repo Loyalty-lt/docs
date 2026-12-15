@@ -5963,13 +5963,13 @@
  "push-nauja": {
   "file": "push-nauja.webp",
   "w": 1132,
-  "h": 1002,
-  "alt": "Push kampanijos forma: pavadinimas, antraštė, tekstas, paveikslėlis, nuoroda, auditorija; dešinėje gavėjų skaičius.",
+  "h": 1576,
+  "alt": "Push kampanijos forma: pavadinimas, AI tekstas, antraštė, tekstas, paveikslėlis, nuoroda, gavėjai ir planavimas; dešinėje peržiūra ir pateikimas.",
   "marks": [
    {
     "n": 1,
-    "label": "Kampanijos pavadinimas",
-    "text": "klientai jo nemato."
+    "label": "Sugeneruoti tekstą su AI",
+    "text": "pasiūlo antraštę ir tekstą."
    },
    {
     "n": 2,
@@ -5978,36 +5978,36 @@
    },
    {
     "n": 3,
-    "label": "Nuoroda paspaudus",
-    "text": "kur klientas pateks."
+    "label": "Paveikslėlis",
+    "text": "rodomas pačiame pranešime."
    },
    {
     "n": 4,
-    "label": "Tikslinė auditorija",
-    "text": "kam siųsti."
+    "label": "Gavėjai",
+    "text": "visi, pagal filtrus ar iš sąrašo."
    },
    {
     "n": 5,
-    "label": "Gavėjų skaičius",
-    "text": "kiek gaus ir kiek liko plane."
+    "label": "Planavimas",
+    "text": "siųsti vėliau."
    },
    {
     "n": 6,
-    "label": "Siųsti ar išsaugoti",
-    "text": "išsiųsto atšaukti negalima."
+    "label": "Pateikti ar išsaugoti",
+    "text": "Loyalty.lt peržiūri prieš siunčiant."
    }
   ]
  },
  "push-nauja.en": {
   "file": "push-nauja.en.webp",
   "w": 1132,
-  "h": 1002,
-  "alt": "The push campaign form: name, title, text, image, link, audience; the number of recipients on the right.",
+  "h": 1576,
+  "alt": "The push campaign form: name, AI text, title, text, image, link, recipients and scheduling; preview and submitting on the right.",
   "marks": [
    {
     "n": 1,
-    "label": "Campaign name",
-    "text": "customers do not see it."
+    "label": "Generate text with AI",
+    "text": "suggests a title and text."
    },
    {
     "n": 2,
@@ -6016,23 +6016,23 @@
    },
    {
     "n": 3,
-    "label": "Click URL",
-    "text": "where the customer goes."
+    "label": "Image",
+    "text": "shown in the notification itself."
    },
    {
     "n": 4,
-    "label": "Target audience",
-    "text": "who to send to."
+    "label": "Recipients",
+    "text": "everyone, by filters or from a list."
    },
    {
     "n": 5,
-    "label": "Recipients",
-    "text": "how many will get it and how much is left in the plan."
+    "label": "Scheduling",
+    "text": "send later."
    },
    {
     "n": 6,
-    "label": "Send or save",
-    "text": "a sent notification cannot be recalled."
+    "label": "Submit or save",
+    "text": "Loyalty.lt reviews it before sending."
    }
   ]
  },

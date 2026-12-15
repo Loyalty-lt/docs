@@ -11,13 +11,13 @@ const shots: Shot[] = [
     { n: 2, target: 'table thead th:nth-child(3)', to: 'table thead th:nth-child(5)', label: 'Rezultatai', text: 'gavėjai, išsiųsta, pristatymo rodiklis.' },
     { n: 3, target: 'button[aria-label="Peržiūrėti"]', nth: 1, label: 'Peržiūrėti', text: 'kampanijos puslapis.' },
   ]),
-  P('push-nauja', '/push/campaigns/add', 'text=Siųsti kampaniją', 'Push kampanijos forma: pavadinimas, antraštė, tekstas, paveikslėlis, nuoroda, auditorija; dešinėje gavėjų skaičius.', [
-    { n: 1, target: '[id=name]', label: 'Kampanijos pavadinimas', text: 'klientai jo nemato.' },
-    { n: 2, target: '[id=title]', to: '[id=body]', label: 'Antraštė ir tekstas', text: 'ką klientas mato telefone.' },
-    { n: 3, target: '[id=action_url]', label: 'Nuoroda paspaudus', text: 'kur klientas pateks.' },
-    { n: 4, target: 'text=Tikslinė auditorija', closest: card, label: 'Tikslinė auditorija', text: 'kam siųsti.' },
-    { n: 5, target: 'text=Gavėjų skaičius', closest: card, label: 'Gavėjų skaičius', text: 'kiek gaus ir kiek liko plane.' },
-    { n: 6, target: 'text=Siųsti kampaniją', to: 'text=Išsaugoti juodraštį', label: 'Siųsti ar išsaugoti', text: 'išsiųsto atšaukti negalima.' },
+  P('push-nauja', '/push/campaigns/add', 'text=Pateikti patvirtinimui', 'Push kampanijos forma: pavadinimas, AI tekstas, antraštė, tekstas, paveikslėlis, nuoroda, gavėjai ir planavimas; dešinėje peržiūra ir pateikimas.', [
+    { n: 1, target: 'text=Sugeneruoti tekstą su AI', closest: 'div.border', label: 'Sugeneruoti tekstą su AI', text: 'pasiūlo antraštę ir tekstą.' },
+    { n: 2, target: '[id=push-title]', to: '[id=push-body]', label: 'Antraštė ir tekstas', text: 'ką klientas mato telefone.' },
+    { n: 3, target: 'text=Įkelti paveikslėlį', label: 'Paveikslėlis', text: 'rodomas pačiame pranešime.' },
+    { n: 4, target: 'text=Pasirinkite, kam siųsti pranešimą', closest: card, label: 'Gavėjai', text: 'visi, pagal filtrus ar iš sąrašo.' },
+    { n: 5, target: 'text=Suplanuoti vėlesniam laikui', closest: card, label: 'Planavimas', text: 'siųsti vėliau.' },
+    { n: 6, target: 'text=Pateikti patvirtinimui', to: 'text=Išsaugoti juodraštį', label: 'Pateikti ar išsaugoti', text: 'Loyalty.lt peržiūri prieš siunčiant.' },
   ]),
   P('push-viena', '/push/campaigns/1', 'text=Statistika', 'Išsiųstos push kampanijos puslapis: pranešimo peržiūra, informacija ir statistika.', [
     { n: 1, target: 'text=Pranešimo peržiūra', closest: card, label: 'Pranešimo peržiūra', text: 'ką gavo klientas.' },
