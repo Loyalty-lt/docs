@@ -6833,8 +6833,8 @@
  "sms-nauja": {
   "file": "sms-nauja.webp",
   "w": 1132,
-  "h": 1558,
-  "alt": "SMS kampanijos forma: pavadinimas, siuntėjas, šablonas, tekstas, gavėjai, planavimas; dešinėje kaina ir peržiūra.",
+  "h": 1516,
+  "alt": "SMS kampanijos forma: pavadinimas, siuntėjas, šablonas, tekstas, gavėjų pasirinkimas, planavimas; dešinėje kaina ir peržiūra.",
   "marks": [
    {
     "n": 1,
@@ -6853,8 +6853,8 @@
    },
    {
     "n": 4,
-    "label": "Iš sutikimų",
-    "text": "tie, kurie sutiko."
+    "label": "Gavėjai",
+    "text": "visi su sutikimu, iš sąrašo arba numeriai."
    },
    {
     "n": 5,
@@ -6876,8 +6876,8 @@
  "sms-nauja.en": {
   "file": "sms-nauja.en.webp",
   "w": 1132,
-  "h": 1558,
-  "alt": "The SMS campaign form: name, sender, template, text, recipients, scheduling; cost and preview on the right.",
+  "h": 1536,
+  "alt": "The SMS campaign form: name, sender, template, text, choice of recipients, scheduling; cost and preview on the right.",
   "marks": [
    {
     "n": 1,
@@ -6896,8 +6896,8 @@
    },
    {
     "n": 4,
-    "label": "From consents",
-    "text": "those who agreed."
+    "label": "Recipients",
+    "text": "everyone with consent, a pick from the list or numbers."
    },
    {
     "n": 5,

@@ -43,11 +43,11 @@ const shots: Shot[] = [
     { n: 3, target: 'button[title="Dubliuoti"]', nth: 1, label: 'Dubliuoti', text: 'kopija naujai kampanijai.' },
     { n: 4, target: 'button[title="Atšaukti kampaniją"]', label: 'Atšaukti kampaniją', text: 'kol dar neišsiųsta.' },
   ]),
-  P('sms-nauja', '/sms/campaigns/add', 'text=Pateikti patvirtinimui', 'SMS kampanijos forma: pavadinimas, siuntėjas, šablonas, tekstas, gavėjai, planavimas; dešinėje kaina ir peržiūra.', [
+  P('sms-nauja', '/sms/campaigns/add', 'text=Pateikti patvirtinimui', 'SMS kampanijos forma: pavadinimas, siuntėjas, šablonas, tekstas, gavėjų pasirinkimas, planavimas; dešinėje kaina ir peržiūra.', [
     { n: 1, target: 'label=Siuntėjo vardas *', label: 'Siuntėjo vardas', text: 'ką klientas mato vietoj numerio.' },
     { n: 2, target: 'text=Generuoti su AI', closest: 'div.border', label: 'Generuoti su AI', text: 'pasiūlo tekstą.' },
     { n: 3, target: 'text=Žinutės turinys *', closest: 'div.space-y-2', label: 'Žinutės turinys', text: 'po juo – ženklai ir dalys.' },
-    { n: 4, target: 'starts=Iš sutikimų', label: 'Iš sutikimų', text: 'tie, kurie sutiko.' },
+    { n: 4, target: 'text=Visi su sutikimu', closest: card, label: 'Gavėjai', text: 'visi su sutikimu, iš sąrašo arba numeriai.' },
     { n: 5, target: 'text=Planavimas', closest: card, label: 'Planavimas', text: 'siųsti vėliau.' },
     { n: 6, target: 'text=Numatoma kaina', closest: card, label: 'Numatoma kaina', text: 'kiek kainuos.' },
     { n: 7, target: 'text=Pateikti patvirtinimui', label: 'Pateikti patvirtinimui', text: 'Loyalty.lt peržiūri prieš siunčiant.' },
