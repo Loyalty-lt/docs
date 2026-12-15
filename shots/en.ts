@@ -120,7 +120,7 @@ const en: Record<string, En> = {
   'sms-zinutes': ['The SMS messages list: date, recipient, sender, content, status and cost.', [['Search', 'number, text or ID.'], ['Cost', 'what the message cost.']]],
   'sms-analitika': ['SMS analytics: tabs, period and figures.', [['Tabs', 'performance, automation, insights.']]],
   'pastas-kampanijos': ['The email campaigns list: a draft, a scheduled and a sent one.', [['Create Campaign', 'a new email.'], ['Campaign list', 'status, recipients and results.']]],
-  'pastas-nauja': ['The steps of a new email campaign: name, to, from, subject, sending time, content, tracking.', [['To', 'the recipients and their number.'], ['Subject', 'what the customer sees in the inbox.'], ['Content', "the email's design."], ['Finish later', 'saves a draft.'], ['Send now', 'cannot be undone.']]],
+  'pastas-nauja': ['The steps of a new email campaign: name, to, from, subject, sending time, content, tracking.', [['To', 'the recipients and their number.'], ['Subject', 'what the customer sees in the inbox.'], ['Content', "the email's design."], ['Finish later', 'saves a draft.'], ['Submit for approval', 'Loyalty.lt reviews it before sending.']]],
   'pastas-viena': ['A sent email campaign: recipients, opened, clicked, bounced and the email content.', [['Results', 'opened, clicked, bounced, unsubscribed.'], ['Links', 'what people clicked.'], ['Send to non-openers', 'a follow-up email.']]],
   'pastas-sablonai': ['The email templates list.', [['Create template', 'opens the builder.'], ['Actions', 'edit, delete.']]],
   'pastas-auditorijos': ['The email audiences list with the number of recipients.', [['Create audience', 'a new saved filter.'], ['Recipients', 'how many people match now.']]],

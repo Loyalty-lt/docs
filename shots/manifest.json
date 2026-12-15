@@ -4725,7 +4725,7 @@
  "pastas-nauja": {
   "file": "pastas-nauja.webp",
   "w": 1132,
-  "h": 834,
+  "h": 932,
   "alt": "Naujos el. pašto kampanijos žingsniai: pavadinimas, kam, nuo, tema, siuntimo laikas, turinys, sekimas.",
   "marks": [
    {
@@ -4750,15 +4750,15 @@
    },
    {
     "n": 5,
-    "label": "Siųsti dabar",
-    "text": "neatšaukiama."
+    "label": "Pateikti patvirtinimui",
+    "text": "Loyalty.lt peržiūri prieš siunčiant."
    }
   ]
  },
  "pastas-nauja.en": {
   "file": "pastas-nauja.en.webp",
   "w": 1132,
-  "h": 834,
+  "h": 932,
   "alt": "The steps of a new email campaign: name, to, from, subject, sending time, content, tracking.",
   "marks": [
    {
@@ -4783,8 +4783,8 @@
    },
    {
     "n": 5,
-    "label": "Send now",
-    "text": "cannot be undone."
+    "label": "Submit for approval",
+    "text": "Loyalty.lt reviews it before sending."
    }
   ]
  },

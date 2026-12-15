@@ -112,7 +112,7 @@ const shots: Shot[] = [
     { n: 2, target: 'text=Tema', label: 'Tema', text: 'ką klientas mato pašto dėžutėje.' },
     { n: 3, target: 'text=Turinys', label: 'Turinys', text: 'laiško dizainas.' },
     { n: 4, target: 'text=Baigti vėliau', label: 'Baigti vėliau', text: 'išsaugo juodraštį.' },
-    { n: 5, target: 'text=Siųsti dabar', label: 'Siųsti dabar', text: 'neatšaukiama.' },
+    { n: 5, target: 'main >> text=Pateikti patvirtinimui', label: 'Pateikti patvirtinimui', text: 'Loyalty.lt peržiūri prieš siunčiant.' },
   ]),
   P('pastas-viena', '/email/campaigns/1', 'text=Laiško turinys', 'Išsiųstos el. pašto kampanijos puslapis: gavėjai, atidaryta, paspausta, atmesta ir laiško turinys.', [
     { n: 1, target: 'text=Gavėjai', nth: 1, closest: 'div.grid', label: 'Rezultatai', text: 'atidaryta, paspausta, atmesta, atsisakė.' },
