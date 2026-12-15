@@ -23,6 +23,12 @@ const shots: Shot[] = [
     { n: 1, target: 'text=Pranešimo peržiūra', closest: card, label: 'Pranešimo peržiūra', text: 'ką gavo klientas.' },
     { n: 2, target: 'text=Statistika', closest: card, label: 'Statistika', text: 'gavėjai, sėkmingi ir nesėkmingi siuntimai.' },
   ]),
+  P('push-analize', '/push/analytics', 'text=Siuntimai ir atidarymai', 'Push analizė: išsiųsta, pristatyta, atidaryta ir pasiekta klientų su palyginimu, programėlės pasiekiamumas ir siuntimų bei atidarymų grafikas.', [
+    { n: 1, target: 'text=Paskutinės 30 dienų', label: 'Laikotarpis', text: 'skaičiai lyginami su ankstesniu.' },
+    { n: 2, target: 'text=Atidarymų rodiklis', closest: card, label: 'Atidarymų rodiklis', text: 'kiek gavusių atidarė.' },
+    { n: 3, target: 'text=Klientai su Loyalty.lt programėle', closest: card, label: 'Pasiekiamumas', text: 'kiek klientų gauna push.' },
+    { n: 4, target: '[role=tablist]', label: 'Skirtukai', text: 'kampanijos, automatizacija, laikas, įžvalgos.' },
+  ]),
   P('push-taisykles', '/push/automations', 'text=Seniai nesilankė', 'Push automatizavimo taisyklės: gimtadienio sveikinimas ir priminimas seniai nesilankiusiems.', [
     { n: 1, target: 'main >> text=Pridėti taisyklę', label: 'Pridėti taisyklę', text: 'nauja taisyklė.' },
     { n: 2, target: 'table thead th:nth-child(2)', label: 'Tipas', text: 'kada siunčiama.' },

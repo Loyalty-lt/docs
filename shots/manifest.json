@@ -5914,6 +5914,62 @@
    }
   ]
  },
+ "push-analize": {
+  "file": "push-analize.webp",
+  "w": 1132,
+  "h": 1052,
+  "alt": "Push analizė: išsiųsta, pristatyta, atidaryta ir pasiekta klientų su palyginimu, programėlės pasiekiamumas ir siuntimų bei atidarymų grafikas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Laikotarpis",
+    "text": "skaičiai lyginami su ankstesniu."
+   },
+   {
+    "n": 2,
+    "label": "Atidarymų rodiklis",
+    "text": "kiek gavusių atidarė."
+   },
+   {
+    "n": 3,
+    "label": "Pasiekiamumas",
+    "text": "kiek klientų gauna push."
+   },
+   {
+    "n": 4,
+    "label": "Skirtukai",
+    "text": "kampanijos, automatizacija, laikas, įžvalgos."
+   }
+  ]
+ },
+ "push-analize.en": {
+  "file": "push-analize.en.webp",
+  "w": 1132,
+  "h": 1052,
+  "alt": "Push analytics: sent, delivered, opened and customers reached with comparison, app reach and the chart of sends and opens.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Period",
+    "text": "numbers compared with the previous one."
+   },
+   {
+    "n": 2,
+    "label": "Open rate",
+    "text": "how many recipients opened it."
+   },
+   {
+    "n": 3,
+    "label": "Reach",
+    "text": "how many customers get push."
+   },
+   {
+    "n": 4,
+    "label": "Tabs",
+    "text": "campaigns, automation, timing, insights."
+   }
+  ]
+ },
  "push-kampanijos": {
   "file": "push-kampanijos.webp",
   "w": 1132,
