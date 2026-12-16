@@ -169,47 +169,77 @@
  },
  "akcijos-statistika": {
   "file": "akcijos-statistika.webp",
-  "w": 1132,
-  "h": 1862,
-  "alt": "Akcijos statistika: peržiūros, paspaudimai, CTR, rodymo mokestis ir 30 dienų grafikas.",
+  "w": 1440,
+  "h": 3037,
+  "alt": "Akcijos puslapis: kaip ji atrodo programėlėje, būsena, mokestis ir statistika pasirinktu laikotarpiu.",
   "marks": [
    {
     "n": 1,
-    "label": "Peržiūros",
-    "text": "kiek kartų kortelė buvo matoma."
+    "label": "Redaguoti",
+    "text": "pakeitimai vėl tvirtinami."
    },
    {
     "n": 2,
-    "label": "CTR",
-    "text": "paspaudimai iš peržiūrų."
+    "label": "Peržiūra",
+    "text": "kaip akciją mato klientai."
    },
    {
     "n": 3,
     "label": "Mokestis",
     "text": "įtrauktas į mėnesio sąskaitą."
+   },
+   {
+    "n": 4,
+    "label": "Laikotarpis",
+    "text": "7, 30 ar 90 dienų."
+   },
+   {
+    "n": 5,
+    "label": "Pasiekta žmonių",
+    "text": "skirtingi naudotojai, matę akciją."
+   },
+   {
+    "n": 6,
+    "label": "Paros valandos",
+    "text": "kada žiūri ir spaudžia dažniausiai."
    }
   ]
  },
  "akcijos-statistika.en": {
   "file": "akcijos-statistika.en.webp",
-  "w": 1132,
-  "h": 1826,
-  "alt": "A promotion's statistics: views, clicks, CTR, placement fee and a 30-day chart.",
+  "w": 1440,
+  "h": 3037,
+  "alt": "A promotion's page: how it looks in the app, its status, the fee and statistics for the chosen period.",
   "marks": [
    {
     "n": 1,
-    "label": "Views",
-    "text": "how often the card was on screen."
+    "label": "Edit",
+    "text": "changes are approved again."
    },
    {
     "n": 2,
-    "label": "CTR",
-    "text": "clicks out of views."
+    "label": "Preview",
+    "text": "how customers see the promotion."
    },
    {
     "n": 3,
     "label": "Fee",
     "text": "added to the monthly invoice."
+   },
+   {
+    "n": 4,
+    "label": "Period",
+    "text": "7, 30 or 90 days."
+   },
+   {
+    "n": 5,
+    "label": "People reached",
+    "text": "different users who saw it."
+   },
+   {
+    "n": 6,
+    "label": "Hours of the day",
+    "text": "when it is seen and tapped most."
    }
   ]
  },
