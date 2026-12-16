@@ -48,8 +48,8 @@
  "akcijos-nauja": {
   "file": "akcijos-nauja.webp",
   "w": 1132,
-  "h": 1134,
-  "alt": "Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda, vieta, rodymo laikas ir kaina.",
+  "h": 1586,
+  "alt": "Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda, vieta, rodymo laikas, kaina ir programėlės vaizdas.",
   "marks": [
    {
     "n": 1,
@@ -85,14 +85,19 @@
     "n": 7,
     "label": "Pateikti tvirtinti",
     "text": "Loyalty.lt peržiūrės akciją."
+   },
+   {
+    "n": 8,
+    "label": "Kaip atrodys",
+    "text": "kortelė tarp kitų akcijų, šviesi ar tamsi."
    }
   ]
  },
  "akcijos-nauja.en": {
   "file": "akcijos-nauja.en.webp",
   "w": 1132,
-  "h": 1114,
-  "alt": "The promotion form: title, description, picture, button text, link, screen, display time and price.",
+  "h": 1586,
+  "alt": "The promotion form: title, description, picture, button text, link, screen, display time, price and the app view.",
   "marks": [
    {
     "n": 1,
@@ -128,6 +133,11 @@
     "n": 7,
     "label": "Submit for approval",
     "text": "Loyalty.lt reviews the promotion."
+   },
+   {
+    "n": 8,
+    "label": "How it will look",
+    "text": "the card between other promotions, light or dark."
    }
   ]
  },
@@ -170,7 +180,7 @@
  "akcijos-statistika": {
   "file": "akcijos-statistika.webp",
   "w": 1440,
-  "h": 3037,
+  "h": 3249,
   "alt": "Akcijos puslapis: kaip ji atrodo programėlėje, būsena, mokestis ir statistika pasirinktu laikotarpiu.",
   "marks": [
    {
@@ -181,7 +191,7 @@
    {
     "n": 2,
     "label": "Peržiūra",
-    "text": "kaip akciją mato klientai."
+    "text": "tikslus programėlės vaizdas."
    },
    {
     "n": 3,
@@ -208,7 +218,7 @@
  "akcijos-statistika.en": {
   "file": "akcijos-statistika.en.webp",
   "w": 1440,
-  "h": 3037,
+  "h": 3249,
   "alt": "A promotion's page: how it looks in the app, its status, the fee and statistics for the chosen period.",
   "marks": [
    {
@@ -219,7 +229,7 @@
    {
     "n": 2,
     "label": "Preview",
-    "text": "how customers see the promotion."
+    "text": "the exact app view."
    },
    {
     "n": 3,

@@ -251,7 +251,7 @@ const shots: Shot[] = [
     app: 'portal',
     url: '/lt/promotions/add',
     ready: 'text=Pateikti tvirtinti',
-    alt: 'Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda, vieta, rodymo laikas ir kaina.',
+    alt: 'Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda, vieta, rodymo laikas, kaina ir programėlės vaizdas.',
     marks: [
       { n: 1, target: 'label=Pavadinimas (lietuviškai) *', label: 'Pavadinimas', text: 'lietuviškai privalomas.' },
       { n: 2, target: 'text=Pasirinkite nuotrauką', closest: 'button, label, div.border-dashed', label: 'Nuotrauka', text: 'JPG ar PNG, iki 2 MB.' },
@@ -260,6 +260,7 @@ const shots: Shot[] = [
       { n: 5, target: 'label=Rodyti nuo', to: 'label=Rodyti iki', label: 'Rodymo laikas', text: 'nuo jo priklauso kaina.' },
       { n: 6, target: 'text=Rodymo kaina', label: 'Rodymo kaina', text: 'pagal aktyvius vartotojus ir savaites.' },
       { n: 7, target: 'text=Pateikti tvirtinti', label: 'Pateikti tvirtinti', text: 'Loyalty.lt peržiūrės akciją.' },
+      { n: 8, target: 'text=Kaip atrodys programėlėje', label: 'Kaip atrodys', text: 'kortelė tarp kitų akcijų, šviesi ar tamsi.' },
     ],
   },
   {
@@ -271,7 +272,7 @@ const shots: Shot[] = [
     alt: 'Akcijos puslapis: kaip ji atrodo programėlėje, būsena, mokestis ir statistika pasirinktu laikotarpiu.',
     marks: [
       { n: 1, target: 'main >> text=Redaguoti', label: 'Redaguoti', text: 'pakeitimai vėl tvirtinami.' },
-      { n: 2, target: 'text=Kaip atrodo programėlėje', label: 'Peržiūra', text: 'kaip akciją mato klientai.' },
+      { n: 2, target: 'text=Kaip atrodys programėlėje', label: 'Peržiūra', text: 'tikslus programėlės vaizdas.' },
       { n: 3, target: 'text=Rodymo mokestis', label: 'Mokestis', text: 'įtrauktas į mėnesio sąskaitą.' },
       { n: 4, target: 'text=Paskutinės 30 dienų', label: 'Laikotarpis', text: '7, 30 ar 90 dienų.' },
       { n: 5, target: 'text=Pasiekta žmonių', label: 'Pasiekta žmonių', text: 'skirtingi naudotojai, matę akciją.' },
