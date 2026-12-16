@@ -1,11 +1,11 @@
 ---
 title: Akcijos
-description: Kaip pateikti reklaminį banerį Loyalty.lt programėlės pradžiai.
+description: Kaip pateikti mokamą reklaminį banerį Loyalty.lt programėlei, kiek jis kainuoja ir kaip sekti rezultatus.
 icon: Megaphone
 screen: [/promotions, /promotions/add, "/promotions/[id]"]
 ---
 
-Akcija – reklaminis baneris Loyalty.lt programėlės pradžioje. Jį mato visi programėlės naudotojai, todėl prieš rodydama jį peržiūri Loyalty.lt.
+Akcija – mokamas reklaminis baneris Loyalty.lt programėlėje: pradžios „Naujienose“, pasiūlymų tabe arba abiejose vietose. Jį mato visi programėlės naudotojai, todėl prieš rodant jį peržiūri Loyalty.lt.
 
 Atidarykite <Path>Akcijos</Path>.
 
@@ -28,10 +28,36 @@ Spauskite <Ui>Pateikti akciją</Ui>, įrašykite pavadinimą ir pridėkite nuotr
 </Step>
 <Step>
 
-Jei reikia, nurodykite, nuo kada ir iki kada rodyti. Spauskite <Ui>Pateikti tvirtinti</Ui>.
+Pasirinkite <Ui>Kur rodyti</Ui> ir, jei reikia, nuo kada iki kada. Dešinėje <Ui>Rodymo kaina</Ui> iškart parodo, kiek tai kainuos.
+
+</Step>
+<Step>
+
+Spauskite <Ui>Pateikti tvirtinti</Ui>.
 
 </Step>
 </Steps>
+
+## Kiek kainuoja
+
+Akcijos rodymas – vienkartinis mokestis, skaičiuojamas pagal tai, kiek žmonių iš tikrųjų naudoja programėlę:
+
+**aktyvūs vartotojai (30 d.) ÷ 1000 × įkainis už savaitę × savaičių skaičius × vietos koeficientas**
+
+- **Aktyvūs vartotojai** – per paskutines 30 dienų prisijungę, atidarę programėlę, skenavę kortelę ar žiūrėję prekes ir akcijas. Neaktyvūs nesiskaičiuoja, todėl kaina neišpūsta.
+- **Savaitės** – nuo rodymo pradžios iki pabaigos, pradėta savaitė skaičiuojama visa. Be pabaigos datos skaičiuojamos 4 savaitės.
+- **Vietos koeficientas** – pradžia ×1, pasiūlymų tabas ×0,7, abi vietos ×1,5.
+- Kaina neviršija didžiausios ir nebūna mažesnė už mažiausią – jos rodomos formoje.
+
+Mokestis įtraukiamas į [mėnesio sąskaitą](/partners/invoices), kai Loyalty.lt patvirtina akciją. Jei patvirtinta akcija vėliau pratęsiama ar rodoma daugiau vietų, pridedamas tik skirtumas. Atmesta akcija nekainuoja nieko.
+
+Peržiūros ir paspaudimai įskaitomi į plano <Ui>Prekių rodymai</Ui> kvotą, kaip prekių paspaudimai. Skaičiuojama viena peržiūra ir vienas paspaudimas tam pačiam žmogui per 24 val., todėl to paties kliento slinkimas pirmyn atgal jūsų kvotos nedidina.
+
+## Rezultatai
+
+Atidarykite akciją – apačioje matysite peržiūras, paspaudimus, CTR (kiek peržiūrėjusių paspaudė), rodymo mokestį ir paskutinių 30 dienų grafiką. Peržiūra skaičiuojama tik tada, kai kortelė iš tikrųjų matoma ekrane.
+
+<Shot id="akcijos-statistika" />
 
 <Callout title="Pakeitus reikia tvirtinti iš naujo">
 Pakeista akcija programėlėje nerodoma, kol ją vėl patvirtinsime.

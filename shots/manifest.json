@@ -48,8 +48,8 @@
  "akcijos-nauja": {
   "file": "akcijos-nauja.webp",
   "w": 1132,
-  "h": 1014,
-  "alt": "Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda ir rodymo laikas.",
+  "h": 1134,
+  "alt": "Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda, vieta, rodymo laikas ir kaina.",
   "marks": [
    {
     "n": 1,
@@ -68,11 +68,21 @@
    },
    {
     "n": 4,
-    "label": "Rodymo laikas",
-    "text": "nebūtinas."
+    "label": "Kur rodyti",
+    "text": "pradžia, pasiūlymai ar abu."
    },
    {
     "n": 5,
+    "label": "Rodymo laikas",
+    "text": "nuo jo priklauso kaina."
+   },
+   {
+    "n": 6,
+    "label": "Rodymo kaina",
+    "text": "pagal aktyvius vartotojus ir savaites."
+   },
+   {
+    "n": 7,
     "label": "Pateikti tvirtinti",
     "text": "Loyalty.lt peržiūrės akciją."
    }
@@ -81,8 +91,8 @@
  "akcijos-nauja.en": {
   "file": "akcijos-nauja.en.webp",
   "w": 1132,
-  "h": 994,
-  "alt": "The promotion form: title, description, picture, button text, link and display time.",
+  "h": 1114,
+  "alt": "The promotion form: title, description, picture, button text, link, screen, display time and price.",
   "marks": [
    {
     "n": 1,
@@ -101,11 +111,21 @@
    },
    {
     "n": 4,
-    "label": "Display time",
-    "text": "optional."
+    "label": "Where to show",
+    "text": "home, offers or both."
    },
    {
     "n": 5,
+    "label": "Display time",
+    "text": "the price depends on it."
+   },
+   {
+    "n": 6,
+    "label": "Placement price",
+    "text": "by active users and weeks."
+   },
+   {
+    "n": 7,
     "label": "Submit for approval",
     "text": "Loyalty.lt reviews the promotion."
    }
@@ -114,7 +134,7 @@
  "akcijos-sarasas": {
   "file": "akcijos-sarasas.webp",
   "w": 1132,
-  "h": 412,
+  "h": 462,
   "alt": "Akcijų sąrašas: viena laukia patvirtinimo, kita patvirtinta.",
   "marks": [
    {
@@ -132,7 +152,7 @@
  "akcijos-sarasas.en": {
   "file": "akcijos-sarasas.en.webp",
   "w": 1132,
-  "h": 412,
+  "h": 460,
   "alt": "The promotions list: one waiting for approval, one approved.",
   "marks": [
    {
@@ -144,6 +164,52 @@
     "n": 2,
     "label": "Status",
     "text": "customers see only an approved one."
+   }
+  ]
+ },
+ "akcijos-statistika": {
+  "file": "akcijos-statistika.webp",
+  "w": 1132,
+  "h": 1862,
+  "alt": "Akcijos statistika: peržiūros, paspaudimai, CTR, rodymo mokestis ir 30 dienų grafikas.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Peržiūros",
+    "text": "kiek kartų kortelė buvo matoma."
+   },
+   {
+    "n": 2,
+    "label": "CTR",
+    "text": "paspaudimai iš peržiūrų."
+   },
+   {
+    "n": 3,
+    "label": "Mokestis",
+    "text": "įtrauktas į mėnesio sąskaitą."
+   }
+  ]
+ },
+ "akcijos-statistika.en": {
+  "file": "akcijos-statistika.en.webp",
+  "w": 1132,
+  "h": 1826,
+  "alt": "A promotion's statistics: views, clicks, CTR, placement fee and a 30-day chart.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Views",
+    "text": "how often the card was on screen."
+   },
+   {
+    "n": 2,
+    "label": "CTR",
+    "text": "clicks out of views."
+   },
+   {
+    "n": 3,
+    "label": "Fee",
+    "text": "added to the monthly invoice."
    }
   ]
  },
