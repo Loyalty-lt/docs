@@ -48,7 +48,7 @@
  "akcijos-nauja": {
   "file": "akcijos-nauja.webp",
   "w": 1132,
-  "h": 1586,
+  "h": 1673,
   "alt": "Akcijos forma: pavadinimas, aprašymas, nuotrauka, mygtuko tekstas, nuoroda, vieta, rodymo laikas, kaina ir programėlės vaizdas.",
   "marks": [
    {
@@ -96,7 +96,7 @@
  "akcijos-nauja.en": {
   "file": "akcijos-nauja.en.webp",
   "w": 1132,
-  "h": 1586,
+  "h": 1673,
   "alt": "The promotion form: title, description, picture, button text, link, screen, display time, price and the app view.",
   "marks": [
    {
@@ -144,7 +144,7 @@
  "akcijos-sarasas": {
   "file": "akcijos-sarasas.webp",
   "w": 1132,
-  "h": 462,
+  "h": 732,
   "alt": "Akcijų sąrašas: viena laukia patvirtinimo, kita patvirtinta.",
   "marks": [
    {
@@ -162,7 +162,7 @@
  "akcijos-sarasas.en": {
   "file": "akcijos-sarasas.en.webp",
   "w": 1132,
-  "h": 460,
+  "h": 732,
   "alt": "The promotions list: one waiting for approval, one approved.",
   "marks": [
    {
@@ -180,7 +180,7 @@
  "akcijos-statistika": {
   "file": "akcijos-statistika.webp",
   "w": 1440,
-  "h": 3249,
+  "h": 3204,
   "alt": "Akcijos puslapis: kaip ji atrodo programėlėje, būsena, mokestis ir statistika pasirinktu laikotarpiu.",
   "marks": [
    {
@@ -218,7 +218,7 @@
  "akcijos-statistika.en": {
   "file": "akcijos-statistika.en.webp",
   "w": 1440,
-  "h": 3249,
+  "h": 3204,
   "alt": "A promotion's page: how it looks in the app, its status, the fee and statistics for the chosen period.",
   "marks": [
    {
