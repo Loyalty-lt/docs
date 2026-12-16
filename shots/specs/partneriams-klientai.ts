@@ -9,7 +9,7 @@ const shots: Shot[] = [
     app: 'portal',
     url: '/lt/customers',
     ready: 'text=puslapis 1 iš 4',
-    alt: 'Klientų puslapis: paieška, filtrai, AI paieška žodžiais ir klientų sąrašas su lygiu bei taškais.',
+    alt: 'Klientų puslapis: paieška, filtrai (taip pat pagal trūkstamus ar neteisingus duomenis), AI paieška žodžiais ir klientų sąrašas su lygiu bei taškais.',
     marks: [
       { n: 1, target: 'input[placeholder^="Ieškoti pagal vardą"]', label: 'Paieška', text: 'vardas, el. paštas ar telefonas.' },
       { n: 2, target: 'text=Rasti klientus žodžiais', closest: 'div.border', label: 'Rasti klientus žodžiais', text: 'AI parenka filtrus pagal jūsų sakinį.' },
@@ -17,18 +17,20 @@ const shots: Shot[] = [
       { n: 4, target: 'text=Eksportuoti', label: 'Eksportuoti', text: 'sąrašas CSV arba Excel faile.' },
       { n: 5, target: 'table', label: 'Klientų sąrašas', text: 'akis – kliento puslapis, pieštukas – keisti duomenis.' },
       { n: 6, target: 'text=Importuoti korteles', label: 'Importuoti korteles', text: 'įkelti turimą klientų sąrašą.' },
+      { n: 7, target: 'main [role=combobox]', nth: 2, label: 'Duomenys', text: 'trūkstami ar neteisingi kontaktai.' },
     ],
   },
   {
     id: 'klientai-vienas',
     ...one,
-    alt: 'Kliento puslapis: kontaktai, lygis ir taškai, kortelė su QR kodu, sutikimai ir pirkimai.',
+    alt: 'Kliento puslapis: kontaktai, lygis ir taškai, kortelė su QR kodu, sutikimai, komunikacija ir pirkimai.',
     marks: [
       { n: 1, target: 'text=Redaguoti', label: 'Redaguoti', text: 'keisti kliento duomenis.' },
       { n: 2, target: 'text=Priskirti lygį', label: 'Priskirti lygį', text: 'lygis ranka.' },
       { n: 3, target: 'text=Kortelės ID:', closest: 'div.border', label: 'QR kodas', text: 'tas pats, kurį klientas rodo kasoje.' },
       { n: 4, target: 'text=Sutikimai', closest: 'div.shadow-card', label: 'Sutikimai', text: 'SMS ir el. laiškų.' },
-      { n: 5, target: 'table', label: 'Transakcijų istorija', text: 'visi pirkimai; akis – pirkimo puslapis.' },
+      { n: 5, target: 'text=Komunikacija', closest: 'div.shadow-card', label: 'Komunikacija', text: 'gauti SMS, push, laiškai ir negautos kampanijos.' },
+      { n: 6, target: 'table', label: 'Transakcijų istorija', text: 'visi pirkimai; akis – pirkimo puslapis.' },
     ],
   },
   {

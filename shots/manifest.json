@@ -2278,8 +2278,8 @@
  "klientai-sarasas": {
   "file": "klientai-sarasas.webp",
   "w": 1132,
-  "h": 1278,
-  "alt": "Klientų puslapis: paieška, filtrai, AI paieška žodžiais ir klientų sąrašas su lygiu bei taškais.",
+  "h": 1326,
+  "alt": "Klientų puslapis: paieška, filtrai (taip pat pagal trūkstamus ar neteisingus duomenis), AI paieška žodžiais ir klientų sąrašas su lygiu bei taškais.",
   "marks": [
    {
     "n": 1,
@@ -2310,14 +2310,19 @@
     "n": 6,
     "label": "Importuoti korteles",
     "text": "įkelti turimą klientų sąrašą."
+   },
+   {
+    "n": 7,
+    "label": "Duomenys",
+    "text": "trūkstami ar neteisingi kontaktai."
    }
   ]
  },
  "klientai-sarasas.en": {
   "file": "klientai-sarasas.en.webp",
   "w": 1132,
-  "h": 1278,
-  "alt": "The customers page: search, filters, AI search in words and the customer list with tier and points.",
+  "h": 1326,
+  "alt": "The customers page: search, filters (also by missing or wrong data), AI search in words and the customer list with tier and points.",
   "marks": [
    {
     "n": 1,
@@ -2348,14 +2353,19 @@
     "n": 6,
     "label": "Import cards",
     "text": "upload an existing customer list."
+   },
+   {
+    "n": 7,
+    "label": "Data",
+    "text": "missing or wrong contact details."
    }
   ]
  },
  "klientai-vienas": {
   "file": "klientai-vienas.webp",
   "w": 1132,
-  "h": 1856,
-  "alt": "Kliento puslapis: kontaktai, lygis ir taškai, kortelė su QR kodu, sutikimai ir pirkimai.",
+  "h": 2176,
+  "alt": "Kliento puslapis: kontaktai, lygis ir taškai, kortelė su QR kodu, sutikimai, komunikacija ir pirkimai.",
   "marks": [
    {
     "n": 1,
@@ -2379,6 +2389,11 @@
    },
    {
     "n": 5,
+    "label": "Komunikacija",
+    "text": "gauti SMS, push, laiškai ir negautos kampanijos."
+   },
+   {
+    "n": 6,
     "label": "Transakcijų istorija",
     "text": "visi pirkimai; akis – pirkimo puslapis."
    }
@@ -2387,8 +2402,8 @@
  "klientai-vienas.en": {
   "file": "klientai-vienas.en.webp",
   "w": 1132,
-  "h": 1856,
-  "alt": "A customer's page: contacts, tier and points, the card with its QR code, consents and purchases.",
+  "h": 2176,
+  "alt": "A customer's page: contacts, tier and points, the card with its QR code, consents, communication and purchases.",
   "marks": [
    {
     "n": 1,
@@ -2412,6 +2427,11 @@
    },
    {
     "n": 5,
+    "label": "Communication",
+    "text": "SMS, push and e-mails received, and campaigns missed."
+   },
+   {
+    "n": 6,
     "label": "Transaction history",
     "text": "all purchases; the eye – the purchase page."
    }
