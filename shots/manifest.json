@@ -5973,8 +5973,8 @@
  "push-kampanijos": {
   "file": "push-kampanijos.webp",
   "w": 1132,
-  "h": 769,
-  "alt": "Push kampanijų sąrašas: skaičiai, filtrai ir trys kampanijos su gavėjais bei pristatymu.",
+  "h": 817,
+  "alt": "Push kampanijų sąrašas kaip SMS: skaičiai, filtrai (būsena, patvirtinimas, datos) ir kampanijos su patvirtinimu, gavėjais, rezultatais ir veiksmais.",
   "marks": [
    {
     "n": 1,
@@ -5983,21 +5983,26 @@
    },
    {
     "n": 2,
-    "label": "Rezultatai",
-    "text": "gavėjai, išsiųsta, pristatymo rodiklis."
+    "label": "Būsena",
+    "text": "kampanijos būsena ir Loyalty.lt patvirtinimas."
    },
    {
     "n": 3,
-    "label": "Peržiūrėti",
-    "text": "kampanijos puslapis."
+    "label": "Rezultatai",
+    "text": "gavėjai, pristatyta ir nepavyko, siuntimo laikas."
+   },
+   {
+    "n": 4,
+    "label": "Veiksmai",
+    "text": "peržiūrėti, redaguoti, kopijuoti, atšaukti, ištrinti."
    }
   ]
  },
  "push-kampanijos.en": {
   "file": "push-kampanijos.en.webp",
   "w": 1132,
-  "h": 769,
-  "alt": "The push campaigns list: numbers, filters and three campaigns with recipients and delivery.",
+  "h": 817,
+  "alt": "The push campaigns list, like SMS: numbers, filters (status, approval, dates) and campaigns with approval, recipients, results and actions.",
   "marks": [
    {
     "n": 1,
@@ -6006,13 +6011,18 @@
    },
    {
     "n": 2,
-    "label": "Results",
-    "text": "recipients, sent, delivery rate."
+    "label": "Status",
+    "text": "campaign status and Loyalty.lt approval."
    },
    {
     "n": 3,
-    "label": "View",
-    "text": "the campaign's page."
+    "label": "Results",
+    "text": "recipients, delivered and failed, send time."
+   },
+   {
+    "n": 4,
+    "label": "Actions",
+    "text": "view, edit, copy, cancel, delete."
    }
   ]
  },

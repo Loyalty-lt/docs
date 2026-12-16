@@ -6,10 +6,11 @@ const P = (id: string, url: string, ready: string, alt: string, marks: Shot['mar
 const head = { clip: 'main h1', clipTo: 'table tbody tr:nth-child(6)', pad: 30 }
 
 const shots: Shot[] = [
-  P('push-kampanijos', '/push/campaigns', 'text=Advento dovanos', 'Push kampanijų sąrašas: skaičiai, filtrai ir trys kampanijos su gavėjais bei pristatymu.', [
+  P('push-kampanijos', '/push/campaigns', 'text=Adventas', 'Push kampanijų sąrašas kaip SMS: skaičiai, filtrai (būsena, patvirtinimas, datos) ir kampanijos su patvirtinimu, gavėjais, rezultatais ir veiksmais.', [
     { n: 1, target: 'main >> text=Sukurti kampaniją', label: 'Sukurti kampaniją', text: 'naujas pranešimas.' },
-    { n: 2, target: 'table thead th:nth-child(3)', to: 'table thead th:nth-child(5)', label: 'Rezultatai', text: 'gavėjai, išsiųsta, pristatymo rodiklis.' },
-    { n: 3, target: 'button[aria-label="Peržiūrėti"]', nth: 1, label: 'Peržiūrėti', text: 'kampanijos puslapis.' },
+    { n: 2, target: 'table thead th:nth-child(2)', to: 'table thead th:nth-child(3)', label: 'Būsena', text: 'kampanijos būsena ir Loyalty.lt patvirtinimas.' },
+    { n: 3, target: 'table thead th:nth-child(4)', to: 'table thead th:nth-child(6)', label: 'Rezultatai', text: 'gavėjai, pristatyta ir nepavyko, siuntimo laikas.' },
+    { n: 4, target: 'button[aria-label="Peržiūrėti"]', nth: 1, label: 'Veiksmai', text: 'peržiūrėti, redaguoti, kopijuoti, atšaukti, ištrinti.' },
   ]),
   P('push-nauja', '/push/campaigns/add', 'text=Pateikti patvirtinimui', 'Push kampanijos forma: pavadinimas, AI tekstas, antraštė, tekstas, paveikslėlis, nuoroda, gavėjai ir planavimas; dešinėje peržiūra ir pateikimas.', [
     { n: 1, target: 'text=Sugeneruoti tekstą su AI', closest: 'div.border', label: 'Sugeneruoti tekstą su AI', text: 'pasiūlo antraštę ir tekstą.' },
