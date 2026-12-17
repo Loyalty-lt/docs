@@ -60,8 +60,8 @@ FRONTENDS=(
 # užklausą atsiuntęs partneris.
 # vietinis katalogas | nuotolinis katalogas | pm2 vardas | GitHub repo | sveikatos adresas
 MCP_SERVERS=(
-  "mcp.loyalty.lt|mcp.loyalty.lt|mcp.loyalty.lt|https://github.com/Loyalty-lt/mcp.git|https://mcp.loyalty.lt/health"
-  "mcp-admin.loyalty.lt|mcp-admin.loyalty.lt|mcp-admin.loyalty.lt|https://github.com/Loyalty-lt/mcp-admin.git|https://mcp-admin.loyalty.lt/health"
+  "mcp/mcp.loyalty.lt|mcp.loyalty.lt|mcp.loyalty.lt|https://github.com/Loyalty-lt/mcp.git|https://mcp.loyalty.lt/health"
+  "mcp/mcp-admin.loyalty.lt|mcp-admin.loyalty.lt|mcp-admin.loyalty.lt|https://github.com/Loyalty-lt/mcp-admin.git|https://mcp-admin.loyalty.lt/health"
 )
 
 # Ką galima deployinti atskirai. `staging` visada eina su `api` - jie privalo
