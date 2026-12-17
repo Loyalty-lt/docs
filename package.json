@@ -1,6 +1,6 @@
 {
   "name": "loyalty-lt-docs-next",
-  "version": "1.5.23",
+  "version": "1.5.24",
   "private": true,
   "scripts": {
     "predev": "npm run gen:openapi",
