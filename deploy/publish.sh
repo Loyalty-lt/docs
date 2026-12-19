@@ -400,6 +400,12 @@ else
     php artisan route:clear
     php artisan config:clear
     php artisan l5-swagger:generate
+    # Without these caches every request re-read all config and ~2700 routes (~0.3 s on this box).
+    # Built as the vhost user so the files and any log line they write are not root's.
+    u=\$(stat -c %U .)
+    runuser -u \"\$u\" -- php artisan config:cache >/dev/null
+    runuser -u \"\$u\" -- php artisan route:cache >/dev/null
+    runuser -u \"\$u\" -- php artisan event:cache >/dev/null
     php artisan queue:restart" | tail -4
 fi
 
