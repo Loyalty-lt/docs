@@ -4,7 +4,7 @@
  *
  * api.loyalty.lt's /docs endpoint serves the whole platform spec — every route the
  * Laravel app annotates, including the admin dashboard, the partner portal backend
- * (billing, Stripe payouts, staff, campaigns) and the marketing site's content feeds.
+ * (billing, staff, campaigns) and the marketing site's content feeds.
  * None of that is a third-party integration surface.
  *
  * What integrators actually call is two prefixes:

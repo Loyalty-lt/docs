@@ -99,18 +99,5 @@ const shots: Shot[] = [
       { n: 5, target: 'main >> text=Kasa', closest: 'div.shadow-card', label: 'Kasa', text: 'kokiu įrenginiu.' },
     ],
   },
-  {
-    id: 'mokejimu-surinkimas',
-    app: 'portal',
-    url: '/lt/payment-collection',
-    ready: 'text=Mokesčių skaičiuoklė',
-    alt: 'Mokėjimų surinkimo puslapis: kaip veikia, kainos, skaičiuoklė, nustatymai ir Stripe paskyros susiejimas.',
-    marks: [
-      { n: 1, target: 'text=Kainų struktūra', closest: 'div.shadow-card', label: 'Kainų struktūra', text: 'Stripe ir platformos mokesčiai.' },
-      { n: 2, target: 'text=Mokesčių skaičiuoklė', closest: 'div.shadow-card', label: 'Mokesčių skaičiuoklė', text: 'kiek liks nuo sumos.' },
-      { n: 3, target: 'text=Prieinami nuolaidų kodai', closest: 'div.shadow-card', label: 'Nuolaidos kodas', text: 'jei jį turite.' },
-      { n: 4, target: 'text=Sukurti Stripe paskyrą', label: 'Sukurti Stripe paskyrą', text: 'nuo čia pradedama.' },
-    ],
-  },
 ]
 export default shots

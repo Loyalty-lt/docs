@@ -3367,62 +3367,6 @@
    }
   ]
  },
- "mokejimu-surinkimas": {
-  "file": "mokejimu-surinkimas.webp",
-  "w": 1132,
-  "h": 2108,
-  "alt": "Mokėjimų surinkimo puslapis: kaip veikia, kainos, skaičiuoklė, nustatymai ir Stripe paskyros susiejimas.",
-  "marks": [
-   {
-    "n": 1,
-    "label": "Kainų struktūra",
-    "text": "Stripe ir platformos mokesčiai."
-   },
-   {
-    "n": 2,
-    "label": "Mokesčių skaičiuoklė",
-    "text": "kiek liks nuo sumos."
-   },
-   {
-    "n": 3,
-    "label": "Nuolaidos kodas",
-    "text": "jei jį turite."
-   },
-   {
-    "n": 4,
-    "label": "Sukurti Stripe paskyrą",
-    "text": "nuo čia pradedama."
-   }
-  ]
- },
- "mokejimu-surinkimas.en": {
-  "file": "mokejimu-surinkimas.en.webp",
-  "w": 1132,
-  "h": 2108,
-  "alt": "The payment collection page: how it works, prices, calculator, settings and linking a Stripe account.",
-  "marks": [
-   {
-    "n": 1,
-    "label": "Pricing",
-    "text": "Stripe and platform fees."
-   },
-   {
-    "n": 2,
-    "label": "Fee calculator",
-    "text": "what is left from an amount."
-   },
-   {
-    "n": 3,
-    "label": "Discount code",
-    "text": "if you have one."
-   },
-   {
-    "n": 4,
-    "label": "Create a Stripe account",
-    "text": "start here."
-   }
-  ]
- },
  "nustatymai": {
   "file": "nustatymai.webp",
   "w": 1132,
