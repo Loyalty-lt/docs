@@ -8,6 +8,14 @@
 #   ./deploy/publish.sh --skip mcp   # everything except one target
 #   ./deploy/publish.sh --list       # what the target names are
 #   ./deploy/publish.sh --dry-run    # say what it would do, touch nothing
+#   ./deploy/publish.sh --no-backup  # skip the database backup before the API deploy
+#   ./deploy/publish.sh rollback admin   # back to the version before the last deploy
+#                                       # (api | admin | partners | web)
+#
+# Before an API deploy the production database is dumped and the dump is restored into a
+# throwaway container to prove it works (deploy/db-backup.sh, kept 7 days in /root/db-backups).
+# Before every deploy the previous commit is written to .deploy-state/<target>.prev and a
+# frontend's previous build is kept as .next.prev, which is what `rollback` goes back to.
 #
 # Naming a target skips everything else, including its verification. The order
 # below never changes: `api docs` and `docs api` both deploy the API first,
@@ -70,6 +78,8 @@ TARGETS_ALL=(api admin partners web mcp docs)
 
 DRY_RUN=0
 RESTART_ALL=0
+BACKUP=1
+ROLLBACK=
 SELECTED=()
 SKIPPED=()
 
@@ -85,6 +95,12 @@ while (( $# )); do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
     --restart-all) RESTART_ALL=1 ;;
+    --no-backup) BACKUP=0 ;;
+    rollback)
+      shift
+      [[ $# -gt 0 ]] || { echo "rollback be taikinio (api | admin | partners | web)" >&2; exit 2; }
+      ROLLBACK="$1"
+      ;;
     --list)
       printf 'Taikiniai: %s\n' "${TARGETS_ALL[*]}"
       printf '  api      api.loyalty.lt + staging + OpenAPI spec\n'
@@ -152,6 +168,55 @@ run() {
     "$@"
   fi
 }
+
+STATE_DIR="$REMOTE_ROOT/.deploy-state"
+
+# ------------------------------------------------------------------ rollback
+#
+# Back to the commit (and, for a frontend, the build) from before the last deploy. Migrations
+# are additive only, so the code can go back without touching the database.
+rollback_api() {
+  remote "set -e
+    prev=\$(cat $STATE_DIR/api.prev)
+    for app in api.loyalty.lt staging-api.loyalty.lt; do
+      cd $REMOTE_ROOT/\$app
+      git checkout -- storage/api-docs/api-docs.json 2>/dev/null || true
+      git stash push -m 'rollback \$(date -Iseconds)' >/dev/null 2>&1 || true
+      git reset --hard -q \$prev
+      composer install --no-dev --no-interaction --optimize-autoloader --quiet
+      php artisan route:clear >/dev/null && php artisan config:clear >/dev/null
+      php artisan queue:restart >/dev/null
+      echo \"    \$app -> \$(git log --oneline -1 | cut -c1-70)\"
+    done"
+}
+
+rollback_frontend() {
+  local target="$1" entry local_dir remote_dir pm2_name _url t
+  for entry in "${FRONTENDS[@]}"; do
+    IFS='|' read -r local_dir remote_dir pm2_name _url t <<< "$entry"
+    [[ "$t" == "$target" ]] || continue
+    remote_node "set -e
+      cd $REMOTE_ROOT/$remote_dir
+      prev=\$(cat $STATE_DIR/$target.prev)
+      git stash push -m 'rollback \$(date -Iseconds)' >/dev/null 2>&1 || true
+      git reset --hard -q \$prev
+      npm ci --silent
+      if [ -d .next.prev ]; then rm -rf .next.rolledback; mv .next .next.rolledback; mv .next.prev .next; else npm run build >/dev/null; fi
+      pm2 reload ecosystem.config.cjs --update-env >/dev/null
+      echo \"    $remote_dir -> \$(git log --oneline -1 | cut -c1-70)\""
+    return 0
+  done
+  die "nežinomas taikinys rollback'ui: $target"
+}
+
+if [[ -n "$ROLLBACK" ]]; then
+  bold "Rolling back $ROLLBACK"
+  case "$ROLLBACK" in
+    api) rollback_api ;;
+    *) rollback_frontend "$ROLLBACK" ;;
+  esac
+  exit 0
+fi
 
 # ---------------------------------------------------------------- preflight
 
@@ -315,8 +380,14 @@ if want api; then
 bold "Deploying api.loyalty.lt"
 
 if (( DRY_RUN )); then
-  warn "would pull, clear caches and regenerate the spec on the server"
+  warn "would back up the database, pull, clear caches and regenerate the spec on the server"
 else
+  if (( BACKUP )); then
+    remote "bash -s" < "$DOCS_LOCAL/deploy/db-backup.sh" || die "database backup or its restore check failed — nothing deployed"
+  else
+    warn "--no-backup: no database backup before this deploy"
+  fi
+  remote "mkdir -p $STATE_DIR && git -C $REMOTE_ROOT/api.loyalty.lt rev-parse HEAD > $STATE_DIR/api.prev"
   remote "set -e
     cd $REMOTE_ROOT/api.loyalty.lt
     # l5-swagger rewrites this tracked file in place on every deploy, so the tree is
@@ -488,14 +559,22 @@ for entry in "${FRONTENDS[@]}"; do
 
   echo "    $local_dir -> $remote_dir"
 
-  # Medis sulyginamas su GitHub (žr. sync_from_github), tada npm ci pagal
-  # atsiųstą package-lock.json ir build. Jei build'as lūžta, senas .next lieka
-  # veikti, kol procesas neperkrautas — todėl pm2 reload tik po jo.
-  remote_node "$(sync_from_github "$dest" "$remote_dir")
-    npm ci --silent
-    npm run build" 2>&1 | grep -iE 'compiled|error|failed|warn|files changed|stash|backup|github' | tail -8
+  # The commit and the build before this deploy are what `rollback` returns to.
+  remote "mkdir -p $STATE_DIR && git -C $dest rev-parse HEAD > $STATE_DIR/$target.prev"
 
-  remote_node "cd $dest && pm2 reload ecosystem.config.cjs --update-env" >/dev/null
+  # Medis sulyginamas su GitHub (žr. sync_from_github), tada npm ci pagal
+  # atsiųstą package-lock.json ir build. An app whose next.config reads NEXT_DIST_DIR (admin)
+  # builds next to the live .next and is swapped in only after a good build; the others still
+  # build in place. A failed build stops here, before pm2 is reloaded.
+  if out=$(remote_node "$(sync_from_github "$dest" "$remote_dir")
+    npm ci --silent
+    rm -rf .next-build
+    NEXT_DIST_DIR=.next-build npm run build" 2>&1); then build_ok=1; else build_ok=0; fi
+  echo "$out" | grep -iE 'compiled|error|failed|warn|files changed|stash|backup|github' | tail -8
+  (( build_ok )) || die "$local_dir build failed — not reloaded (the live version keeps running)"
+
+  remote_node "cd $dest && if [ -d .next-build ]; then rm -rf .next.prev; [ -d .next ] && mv .next .next.prev; mv .next-build .next; fi
+    pm2 reload ecosystem.config.cjs --update-env" >/dev/null
   echo "    pm2 reloaded $pm2_name"
 done
 
