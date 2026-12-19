@@ -569,6 +569,9 @@ for entry in "${FRONTENDS[@]}"; do
   if out=$(remote_node "$(sync_from_github "$dest" "$remote_dir")
     npm ci --silent
     rm -rf .next-build
+    # tsconfig includes .next/types: the live build's route types point at pages a deploy may
+    # have removed and fail the new build's type check. The running server never reads them.
+    rm -rf .next/types
     NEXT_DIST_DIR=.next-build npm run build" 2>&1); then build_ok=1; else build_ok=0; fi
   echo "$out" | grep -iE 'compiled|error|failed|warn|files changed|stash|backup|github' | tail -8
   (( build_ok )) || die "$local_dir build failed — not reloaded (the live version keeps running)"
