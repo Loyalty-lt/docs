@@ -4740,6 +4740,52 @@
    }
   ]
  },
+ "pastas-dizainai": {
+  "file": "pastas-dizainai.webp",
+  "w": 1440,
+  "h": 900,
+  "alt": "Dizainų pasirinkimas: rekomenduojami pagal prekės ženklą ir paruošti dizainai jo spalvomis.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Rekomenduojami jums",
+    "text": "sukurti pagal jūsų prekės ženklą ir šablonus."
+   },
+   {
+    "n": 2,
+    "label": "Sugeneruoti iš naujo",
+    "text": "nauji pasiūlymai."
+   },
+   {
+    "n": 3,
+    "label": "Paruošti dizainai",
+    "text": "nuspalvinti jūsų spalvomis."
+   }
+  ]
+ },
+ "pastas-dizainai.en": {
+  "file": "pastas-dizainai.en.webp",
+  "w": 1440,
+  "h": 900,
+  "alt": "The design picker: designs recommended for the brand and ready-made designs in its colours.",
+  "marks": [
+   {
+    "n": 1,
+    "label": "Recommended for you",
+    "text": "drafted from your brand and templates."
+   },
+   {
+    "n": 2,
+    "label": "Generate again",
+    "text": "new suggestions."
+   },
+   {
+    "n": 3,
+    "label": "Ready-made designs",
+    "text": "painted in your colours."
+   }
+  ]
+ },
  "pastas-domenai": {
   "file": "pastas-domenai.webp",
   "w": 1132,

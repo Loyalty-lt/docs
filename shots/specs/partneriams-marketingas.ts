@@ -124,6 +124,11 @@ const shots: Shot[] = [
     { n: 1, target: 'main >> text=Sukurti šabloną', label: 'Sukurti šabloną', text: 'atidaro redaktorių.' },
     { n: 2, target: 'table tbody tr:first-child td:last-child', label: 'Veiksmai', text: 'redaguoti, ištrinti.' },
   ]),
+  P('pastas-dizainai', '/email/templates', 'text=Padėka už apsilankymą', 'Dizainų pasirinkimas: rekomenduojami pagal prekės ženklą ir paruošti dizainai jo spalvomis.', [
+    { n: 1, target: '[data-recommended] h3', label: 'Rekomenduojami jums', text: 'sukurti pagal jūsų prekės ženklą ir šablonus.' },
+    { n: 2, target: '[data-recommended] >> text=Sugeneruoti iš naujo', label: 'Sugeneruoti iš naujo', text: 'nauji pasiūlymai.' },
+    { n: 3, target: '[data-starter=newsletter]', label: 'Paruošti dizainai', text: 'nuspalvinti jūsų spalvomis.' },
+  ], { setup: [{ click: 'main >> text=Sukurti šabloną' }, { click: 'text=Paruošti dizainai' }, { wait: '[data-recommended] iframe', nth: 1 }, { wait: '[data-starter=winback] iframe' }, { pause: 1500 }], clip: 'viewport' }),
   P('pastas-auditorijos', '/email/segments', 'text=Nesilankė 60 dienų', 'El. pašto auditorijų sąrašas su gavėjų skaičiumi.', [
     { n: 1, target: 'main >> text=Sukurti auditoriją', label: 'Sukurti auditoriją', text: 'naujas išsaugotas filtras.' },
     { n: 2, target: 'table thead th:nth-child(3)', label: 'Gavėjai', text: 'kiek žmonių atitinka dabar.' },
