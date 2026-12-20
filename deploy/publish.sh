@@ -72,9 +72,13 @@ MCP_SERVERS=(
   "mcp/mcp-admin.loyalty.lt|mcp-admin.loyalty.lt|mcp-admin.loyalty.lt|https://github.com/Loyalty-lt/mcp-admin.git|https://mcp-admin.loyalty.lt/health"
 )
 
+# Pašto tarpininkas (admin pašto klientui): toks pat node procesas kaip MCP, viešai
+# pasiekiamas per admin.loyalty.lt/mail-gateway/ (nginx proxy į 127.0.0.1:3094).
+MAIL_GATEWAY="mail-gateway.loyalty.lt|mail-gateway.loyalty.lt|mail-gateway.loyalty.lt|https://github.com/Loyalty-lt/mail-gateway.git|https://admin.loyalty.lt/mail-gateway/health"
+
 # Ką galima deployinti atskirai. `staging` visada eina su `api` - jie privalo
 # turėti tą patį commit'ą, kitaip integratoriai testuoja API, kurio nebėra.
-TARGETS_ALL=(api admin partners web mcp docs)
+TARGETS_ALL=(api admin partners web mcp mail docs)
 
 DRY_RUN=0
 RESTART_ALL=0
@@ -108,6 +112,7 @@ while (( $# )); do
       printf '  partners partners.loyalty.lt\n'
       printf '  web      loyalty.lt\n'
       printf '  mcp      mcp.loyalty.lt ir mcp-admin.loyalty.lt\n'
+      printf '  mail     mail-gateway.loyalty.lt (admin pašto tarpininkas)\n'
       printf '  docs     docs.loyalty.lt\n'
       exit 0
       ;;
@@ -235,8 +240,11 @@ done
 # MCP serveris gali būti dar nesuklonuotas į šį laptopą - tada jo tiesiog
 # nedeployinam, o ne stabdom visą grandinę.
 MCP_PRESENT=()
-if want mcp; then
-  for entry in "${MCP_SERVERS[@]}"; do
+NODE_SERVICES=()
+if want mcp; then NODE_SERVICES+=("${MCP_SERVERS[@]}"); fi
+if want mail; then NODE_SERVICES+=("$MAIL_GATEWAY"); fi
+if [[ -n "${NODE_SERVICES[*]+x}" ]]; then
+  for entry in "${NODE_SERVICES[@]}"; do
     IFS='|' read -r local_dir _rest <<< "$entry"
     if [[ -d "$DOCS_LOCAL/../$local_dir/.git" ]]; then
       MCP_PRESENT+=("$entry")
@@ -599,8 +607,8 @@ fi
 
 # --------------------------------------------------- 5b. deploy the MCPs
 
-if want mcp; then
-bold "Deploying the MCP servers"
+if want mcp || want mail; then
+bold "Deploying the node services (MCP, mail gateway)"
 
 # Tuščias masyvas su `set -u` bash 3.2 (macOS) laikomas neapibrėžtu, todėl sąlyga.
 for entry in ${MCP_PRESENT[@]+"${MCP_PRESENT[@]}"}; do
@@ -773,7 +781,7 @@ fi
 
 # MCP serveriai atsako tik per /health - / ten nėra, o /mcp be JSON-RPC
 # užklausos grąžina 405. 000 reiškia, kad domenas dar nenukreiptas.
-if want mcp && ! (( DRY_RUN )); then
+if { want mcp || want mail; } && ! (( DRY_RUN )); then
   for entry in ${MCP_PRESENT[@]+"${MCP_PRESENT[@]}"}; do
     IFS='|' read -r _local _remote pm2_name _repo health <<< "$entry"
     code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$health" || echo 000)
