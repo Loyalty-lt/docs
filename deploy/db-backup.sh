@@ -40,7 +40,8 @@ cleanup() { docker rm -f "$container" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 docker image inspect "$IMAGE" >/dev/null 2>&1 || docker pull -q "$IMAGE" >/dev/null
 docker run -d --name "$container" --network none -e POSTGRES_PASSWORD=restorecheck -v "$DIR:/backups:ro" "$IMAGE" >/dev/null
-for _ in $(seq 1 60); do docker exec "$container" pg_isready -U postgres -q && break; sleep 1; done
+# Over TCP: while initialising, the image runs a temporary server on the socket only, then restarts.
+for _ in $(seq 1 60); do docker exec "$container" pg_isready -h 127.0.0.1 -U postgres -q && break; sleep 1; done
 docker exec "$container" createdb -U postgres restore_check
 start=$(date +%s)
 if ! docker exec "$container" pg_restore -U postgres -d restore_check --no-owner --no-privileges --exit-on-error "/backups/$(basename "$dump")"; then
