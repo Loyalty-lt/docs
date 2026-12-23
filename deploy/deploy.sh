@@ -17,7 +17,7 @@ echo "==> Pulling latest"
 git pull --ff-only origin main
 
 echo "==> Installing dependencies"
-npm ci
+npm ci --no-audit --no-fund --prefer-offline
 
 # openapi/full.json is a local cache of the upstream spec, kept so local builds work
 # offline. On a deploy we always want the live one — a stale cache here silently

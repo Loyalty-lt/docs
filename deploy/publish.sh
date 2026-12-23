@@ -205,7 +205,7 @@ rollback_frontend() {
       prev=\$(cat $STATE_DIR/$target.prev)
       git stash push -m 'rollback \$(date -Iseconds)' >/dev/null 2>&1 || true
       git reset --hard -q \$prev
-      npm ci --silent
+      npm ci --no-audit --no-fund --prefer-offline --silent
       if [ -d .next.prev ]; then rm -rf .next.rolledback; mv .next .next.rolledback; mv .next.prev .next; else npm run build >/dev/null; fi
       pm2 reload ecosystem.config.cjs --update-env >/dev/null
       echo \"    $remote_dir -> \$(git log --oneline -1 | cut -c1-70)\""
@@ -581,7 +581,7 @@ for entry in "${FRONTENDS[@]}"; do
   # builds next to the live .next and is swapped in only after a good build; the others still
   # build in place. A failed build stops here, before pm2 is reloaded.
   if out=$(remote_node "$(sync_from_github "$dest" "$remote_dir")
-    npm ci --silent
+    npm ci --no-audit --no-fund --prefer-offline --silent
     rm -rf .next-build
     # tsconfig includes .next/types and .next/dev/types: the live (or a dev)  build's route types point at pages a deploy may
     # have removed and fail the new build's type check. The running server never reads them.
@@ -645,7 +645,7 @@ for entry in ${MCP_PRESENT[@]+"${MCP_PRESENT[@]}"}; do
 
   remote_node "set -e
     cd $dest
-    npm ci --silent
+    npm ci --no-audit --no-fund --prefer-offline --silent
     npm run build" 2>&1 | grep -iE 'error|failed|warn' | tail -5 || true
 
   # `startOrReload`, ne `reload`: pirmą kartą procesas dar neregistruotas.
@@ -680,7 +680,7 @@ else
     # again two lines down — kitaip jis be reikalo atsidurtų stash'e.
     git checkout -- openapi/loyalty.json 2>/dev/null || true
 $(sync_from_github "$REMOTE_ROOT/docs.loyalty.lt" "docs.loyalty.lt")
-    npm ci --silent
+    npm ci --no-audit --no-fund --prefer-offline --silent
     rm -f openapi/full.json
     npm run build" 2>&1 | grep -E 'fetching|scoped|Compiled|Generating static|error|stash|backup|GitHub' | tail -8
 
