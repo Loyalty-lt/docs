@@ -8,6 +8,9 @@ module.exports = {
       script: 'node_modules/.bin/next',
       args: 'start --port 3098 --hostname 0.0.0.0',
       cwd: '/var/www/vhosts/loyalty.lt/docs.loyalty.lt',
+      // Not root: a hole in the app must not be a hole in the server.
+      uid: 'svc-loyalty',
+      gid: 'svc-loyalty',
       instances: 1,
       exec_mode: 'fork',
       watch: false,
