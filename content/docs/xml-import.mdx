@@ -118,6 +118,31 @@ reported; the rest of the feed still imports.
 </product>
 ```
 
+## Gift cards and other digital products
+
+Send a gift card as **one** product with the amounts as options, not as a product per
+amount. The app then shows "from 20 €" and the list of amounts, and says it is delivered
+by email instead of showing stock.
+
+```xml
+<product>
+  <id>gift-card</id>
+  <name>Gift card</name>
+  <image>https://cdn.example.com/gift-card.png</image>
+  <url>https://example.com/shop/gift-card</url>
+  <price>20</price>
+  <digital>true</digital>
+  <options>
+    <option><name>Dovanų kuponas</name><name_en>Gift card</name_en><price>20</price></option>
+    <option><name>Dovanų kuponas</name><name_en>Gift card</name_en><price>50</price></option>
+  </options>
+</product>
+```
+
+`price` is the lowest amount. `name` of an option is the Lithuanian text, `name_en` the
+English one. An option without a price is skipped. Leave both elements out for ordinary
+products.
+
 ## Field names
 
 You do not have to rename anything in your feed — each field accepts several spellings.
